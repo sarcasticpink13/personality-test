@@ -109,7 +109,7 @@ h1, h2, h3 { line-height: 1.3; margin: 0; }
 button:focus-visible { outline: 3px solid #8fb3d1; outline-offset: 2px; }
 
 /* ── 문항 화면 ── */
-.quiz-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.quiz-top { display: flex; justify-content: flex-end; align-items: center; margin-bottom: 10px; }
 .quiz-count { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 .progress { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin-bottom: 28px; }
@@ -121,8 +121,10 @@ button:focus-visible { outline: 3px solid #8fb3d1; outline-offset: 2px; }
   margin: -8px 0 18px; padding: 10px 12px; border-radius: 10px;
   background: var(--navy-soft); color: var(--muted); font-size: 13px;
 }
-.quiz-nav { display: flex; justify-content: flex-end; margin-top: 16px; }
-.quiz-nav .btn { min-width: 120px; padding: 12px 18px; }
+/* 이전·다음: 같은 크기로 나란히 (이전은 왼쪽, 다음은 오른쪽). 첫 문항에서는 이전이 흐리게 비활성. */
+.quiz-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; }
+.quiz-nav .btn { flex: 0 1 calc(50% - 5px); padding: 13px 18px; }
+.quiz-tip { text-align: center; color: var(--muted); font-size: 13px; margin: 12px 0 0; }
 
 .tie-title { min-height: 0; margin-bottom: 10px; }
 .tie-guide { color: var(--muted); font-size: 15px; margin: 0 0 22px; }

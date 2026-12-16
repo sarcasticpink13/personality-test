@@ -40,7 +40,6 @@
     <!-- 기본 문항 화면 -->
     <section id="screen-quiz" class="screen" hidden>
       <div class="quiz-top">
-        <button type="button" class="btn-text" id="btn-prev">← 이전</button>
         <span class="quiz-count" id="quiz-count"></span>
       </div>
       <div class="progress" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
@@ -49,22 +48,26 @@
       <p class="question-hint" id="question-hint" hidden>여기서 '또래'는 학교, 직장, 일상 모임 등에서 만나는 일반적인 또래예요. 특정 취미 모임이나 나와 비슷한 친한 친구만 떠올리지는 말아 주세요.</p>
       <div class="options" id="options" role="radiogroup" aria-labelledby="question-text"></div>
       <div class="quiz-nav">
+        <button type="button" class="btn btn-secondary" id="btn-prev">← 이전</button>
         <button type="button" class="btn btn-primary" id="btn-next" disabled>다음</button>
       </div>
-      <p class="hint">숫자 키 1~5로도 고를 수 있어요.</p>
+      <p class="quiz-tip">잘못 골랐다면 '이전'으로 돌아가 답을 바꿀 수 있어요.</p>
+      <p class="hint">숫자 키 1~5로 고르고, ← 키로 이전 문항에 갈 수 있어요.</p>
     </section>
 
     <!-- 50:50 축 추가 선택 화면 -->
     <section id="screen-tie" class="screen" hidden>
       <div class="quiz-top">
-        <button type="button" class="btn-text" id="btn-tie-prev">← 이전</button>
         <span class="quiz-count" id="tie-count"></span>
       </div>
       <div class="progress" aria-hidden="true"><div class="progress-fill" style="width: 100%"></div></div>
       <h2 class="question tie-title" id="tie-title">두 성향의 점수가 같아요!</h2>
       <p class="tie-guide">마지막으로, 평소의 나에게 조금이라도 더 가까운 모습을 선택해주세요. 두 선택지가 모두 비슷하더라도 조금 더 가깝다고 느끼는 쪽을 골라주세요.</p>
       <div class="options" id="tie-options" role="radiogroup" aria-labelledby="tie-title"></div>
-      <p class="hint">숫자 키 1, 2로도 고를 수 있어요.</p>
+      <div class="quiz-nav">
+        <button type="button" class="btn btn-secondary" id="btn-tie-prev">← 이전</button>
+      </div>
+      <p class="hint">숫자 키 1, 2로 고르고, ← 키로 이전 화면에 갈 수 있어요.</p>
     </section>
 
     <!-- 결과 / 공유받은 결과 / 유형 소개 화면 -->

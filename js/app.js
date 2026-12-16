@@ -6,7 +6,9 @@
  *
  * 주소(#) 규칙
  *   (없음)                     시작 화면
- *   #quiz                      기본 문항 32개 (명세 4장 순서)
+ *   #q=1 ~ #q=32               기본 문항 32개 (명세 4장 순서). 문항마다 주소가 달라 휴대폰·브라우저 뒤로가기로 이전 문항에 갈 수 있다.
+ *                              아직 답하지 않은 첫 문항보다 뒤로는 갈 수 없다 (그런 주소는 그 문항으로 바꿔 연다).
+ *   #quiz                      문항 화면 진입용. 지금 진행 중인 문항 주소(#q=번호)로 바꿔 연다.
  *   #tie                       원점수가 정확히 0인 축의 추가 A/B 선택 (있을 때만)
  *   #r=2.LUMR.12.14.-12.-13    내 결과 주소. 2 = 결과 주소 형식 v2, 유형 코드, 축별 원점수 4개(-16~16).
  *                              검사한 본인 브라우저 탭에서는 저장해 둔 답변으로 다시 채점해 전체 개인화 결과를 보여 준다.
@@ -413,6 +415,27 @@
     return E.QUESTION_ORDER.filter(function (id) { return state.answers[id] !== undefined; }).length;
   }
 
+  // 갈 수 있는 가장 뒤 문항: 아직 답하지 않은 첫 문항(다 답했으면 마지막 문항)과 지금 진행 위치 중 뒤쪽.
+  // 진행 위치까지는 언제나 돌아갈 수 있고, 그보다 뒤로는 답하지 않은 문항을 건너뛸 수 없다.
+  function lastReachableIndex() {
+    const missing = E.QUESTION_ORDER.findIndex(function (id) { return state.answers[id] === undefined; });
+    return Math.max(missing === -1 ? E.QUESTION_ORDER.length - 1 : missing, state.index);
+  }
+
+  function questionHash(index) { return 'q=' + (index + 1); }
+
+  // 문항을 앞으로 넘길 때만 방문 기록을 하나 쌓고, 그 기록에 "몇 번째 문항에서 왔는지"를 적어 둔다.
+  // 그러면 '이전' 버튼은 브라우저 뒤로가기와 똑같이 움직여서, 버튼과 뒤로가기를 섞어 써도 기록이 꼬이지 않는다.
+  function pushStep(hash, fromIndex) {
+    location.hash = hash;
+    history.replaceState({ ptFrom: fromIndex }, '');
+  }
+  function cameFrom(index) {
+    const st = history.state;
+    return Boolean(st) && st.ptFrom === index;
+  }
+  function replaceHash(hash) { location.replace(siteUrl() + '#' + hash); }
+
   function resetQuiz() {
     stopTimer();
     state.index = 0;
@@ -521,21 +544,29 @@
     stopTimer();
     if (state.answers[E.QUESTION_ORDER[state.index]] === undefined) return;
     if (state.index < E.QUESTION_ORDER.length - 1) {
+      const from = state.index;
       state.index += 1;
       saveProgress();
       renderQuestion();
+      pushStep(questionHash(state.index), from);
     } else {
       finishQuestions();
     }
   }
 
+  // 이전 문항으로. 바로 앞 방문 기록이 그 문항이면 뒤로가기와 같게(history.back), 아니면 주소만 바꾼다.
+  // 답은 그대로 남아 있고, 다른 답을 고르면 그 답으로 바뀐다 (그 축의 추가 선택은 updateAnswer가 지움).
   function prevQuestion() {
     stopTimer();
-    if (state.index > 0) {
-      state.index -= 1;
-      saveProgress();
-      renderQuestion();
+    if (state.index === 0) return;
+    if (cameFrom(state.index - 1)) {
+      history.back();
+      return;
     }
+    state.index -= 1;
+    saveProgress();
+    renderQuestion();
+    replaceHash(questionHash(state.index));
   }
 
   function finishQuestions() {
@@ -544,13 +575,14 @@
       state.index = missing;
       saveProgress();
       renderQuestion();
+      replaceHash(questionHash(missing));
       toast('아직 답하지 않은 문항이 있어요');
       return;
     }
     const result = E.scoreTest(state.answers, state.ties);
     if (result.pending.length) {
       state.tieIndex = tieAxesOf(result).indexOf(result.pending[0]);
-      go('tie');
+      pushStep('tie', state.index);
     } else {
       showOwnResult(result);
     }
@@ -615,10 +647,12 @@
     if (state.tieIndex > 0) {
       state.tieIndex -= 1;
       renderTie(E.scoreTest(state.answers, state.ties));
+    } else if (cameFrom(E.QUESTION_ORDER.length - 1)) {
+      history.back();
     } else {
       state.index = E.QUESTION_ORDER.length - 1;
       saveProgress();
-      go('quiz');
+      replaceHash(questionHash(state.index));
     }
   }
 
@@ -1341,7 +1375,19 @@
       }
     }
 
-    if (!dataErrors.length && params.has('quiz')) {
+    // 문항: #q=번호. 범위를 벗어나거나 아직 답하지 않은 문항을 건너뛴 주소, #quiz는 갈 수 있는 문항 주소로 바꿔 연다.
+    if (!dataErrors.length && (params.has('q') || params.has('quiz'))) {
+      const last = lastReachableIndex();
+      const raw = params.get('q') || '';
+      const n = /^[1-9]\d?$/.test(raw) ? Number(raw) - 1 : -1;
+      if (n < 0 || n > last) {
+        replaceHash(questionHash(state.index));
+        return;
+      }
+      if (state.index !== n) {
+        state.index = n;
+        saveProgress();
+      }
       document.title = DEFAULT_TITLE;
       renderQuestion();
       showScreen('quiz');
@@ -1350,7 +1396,7 @@
 
     if (!dataErrors.length && params.has('tie')) {
       if (answeredCount() < E.QUESTION_ORDER.length) {
-        go('quiz');
+        replaceHash('quiz');
         return;
       }
       const result = E.scoreTest(state.answers, state.ties);
