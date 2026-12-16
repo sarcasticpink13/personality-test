@@ -29,9 +29,9 @@
 
       <div id="data-error" class="notice notice-error" hidden></div>
 
-      <button type="button" class="btn btn-primary btn-block" id="btn-start">검사 시작하기</button>
+      <button type="button" class="btn btn-primary btn-block" id="btn-start" disabled>검사 시작하기</button>
       <button type="button" class="btn btn-secondary btn-block btn-resume" id="btn-resume" hidden></button>
-      <p class="meta" id="start-meta"></p>
+      <p class="meta" id="start-meta">불러오는 중…</p>
 
       <h2 class="section-title">16가지 사람 유형</h2>
       <div id="start-type-grid"></div>
@@ -67,11 +67,12 @@
       <p class="hint">숫자 키 1, 2로도 고를 수 있어요.</p>
     </section>
 
-    <!-- 결과 / 유형 소개 화면 -->
+    <!-- 결과 / 공유받은 결과 / 유형 소개 화면 -->
     <section id="screen-result" class="screen" hidden>
+      <!-- 1~3. 캐릭터·유형 코드, 유형명·캐치프레이즈, 해시태그 -->
       <div class="result-card" id="result-card">
         <p class="eyebrow" id="result-eyebrow"></p>
-        <div class="result-emoji" id="result-emoji" aria-hidden="true"></div>
+        <div class="result-visual" id="result-visual"></div>
         <p class="result-code" id="result-code"></p>
         <h1 class="result-name" id="result-name"></h1>
         <p class="result-traits" id="result-traits"></p>
@@ -81,22 +82,51 @@
 
       <div id="result-notices"></div>
       <div class="result-actions" id="result-actions"></div>
+      <div class="panel" id="share-panel" hidden></div>
 
+      <!-- 4~6. 성향 지수, 강도별 설명, 가장 두드러지는 성향 -->
       <div class="result-section" id="sec-bars" hidden>
         <h2 class="section-title" id="bars-title">나의 성향 분석</h2>
-        <p class="highlight-line" id="highlight-line"></p>
         <div id="result-bars"></div>
-        <p class="fine">%는 응답을 환산한 성향 지수예요. 인구 대비 백분위나 확률이 아니에요.</p>
+        <p class="highlight-line" id="highlight-line"></p>
+        <p class="fine" id="bars-fine"></p>
       </div>
 
+      <!-- 7. 성향 조합별 특징 -->
+      <div class="result-section" id="sec-pairs" hidden>
+        <h2 class="section-title">성향 조합별 특징</h2>
+        <p class="section-label" id="pairs-label"></p>
+        <ul id="result-pairs" class="pair-list"></ul>
+      </div>
+
+      <!-- 8. 이런 순간, 유독 나 같다 (실제 응답 근거) -->
       <div class="result-section" id="sec-moments" hidden>
-        <h2 class="section-title">이런 순간, 유독 나 같다</h2>
+        <h2 class="section-title" id="moments-title">이런 순간, 유독 나 같다</h2>
+        <p class="section-label">'그렇다'고 답한 문항에서만 골랐어요.</p>
         <ul id="result-moments" class="check-list"></ul>
       </div>
 
-      <div class="result-section" id="sec-pairs" hidden>
-        <h2 class="section-title">성향의 조합</h2>
-        <ul id="result-pairs" class="pair-list"></ul>
+      <!-- 9. 매력 포인트 · 오해 포인트 -->
+      <div class="result-section" id="sec-points" hidden>
+        <h2 class="section-title">매력 포인트 · 오해 포인트</h2>
+        <p class="section-label" id="points-label"></p>
+        <div class="two-col">
+          <div class="point-card" id="charm-card">
+            <h3>매력 포인트</h3>
+            <p id="result-charm"></p>
+          </div>
+          <div class="point-card" id="mis-card">
+            <h3>오해받기 쉬운 포인트</h3>
+            <p id="result-misunderstood"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10. 현실 팩폭 -->
+      <div class="result-section" id="sec-fact" hidden>
+        <h2 class="section-title">현실 팩폭</h2>
+        <p class="section-label" id="fact-label"></p>
+        <p class="factbomb" id="result-factbomb"></p>
       </div>
 
       <div class="notice story-note" id="story-note" hidden>
@@ -104,43 +134,45 @@
         <button type="button" class="btn-text btn-link" id="story-note-link"></button>
       </div>
 
-      <div id="type-story">
-        <div class="result-section">
-          <h2 class="section-title" id="story-title">이런 사람이에요</h2>
-          <div id="result-desc" class="prose"></div>
+      <!-- 11. 유형 원형 및 상황별 캐릭터 (대표 캐릭터 예시) -->
+      <div class="result-section archetype" id="sec-archetype" hidden>
+        <h2 class="section-title">유형 원형과 상황별 캐릭터</h2>
+        <p class="section-label" id="archetype-label"></p>
+        <div id="archetype-desc" class="prose"></div>
+        <div class="sub-block" id="archetype-scenes-wrap">
+          <h3 class="sub-title">이런 장면이 자주 보여요</h3>
+          <ul id="archetype-scenes" class="dot-list"></ul>
         </div>
-
-        <div class="result-section two-col" id="sec-points" hidden>
-          <div class="point-card">
-            <h3>나의 매력 포인트</h3>
-            <p id="result-charm"></p>
-          </div>
-          <div class="point-card">
-            <h3>오해받기 쉬운 포인트</h3>
-            <p id="result-misunderstood"></p>
-          </div>
+        <div class="sub-block" id="archetype-situations-wrap">
+          <h3 class="sub-title">상황별 캐릭터</h3>
+          <dl id="archetype-situations" class="situation-list"></dl>
         </div>
-
-        <div class="result-section">
-          <h2 class="section-title">주변에서 듣는 말</h2>
-          <ul id="result-quotes" class="quote-list"></ul>
+        <div class="sub-block" id="archetype-quotes-wrap">
+          <h3 class="sub-title">주변에서 들을 법한 말</h3>
+          <ul id="archetype-quotes" class="quote-list"></ul>
         </div>
-
-        <div class="result-section">
-          <h2 class="section-title">한 줄 팩폭</h2>
-          <p class="factbomb" id="result-factbomb"></p>
-        </div>
-
-        <div class="result-section">
-          <h2 class="section-title" id="group-title"></h2>
-          <p class="muted" id="group-desc"></p>
+        <div class="sub-block" id="archetype-tags-wrap">
+          <p class="section-label" id="flavor-label"></p>
+          <p class="hashtags hashtags-left" id="archetype-tags"></p>
         </div>
       </div>
 
+      <div class="result-section" id="sec-group">
+        <h2 class="section-title" id="group-title"></h2>
+        <p class="muted" id="group-desc"></p>
+      </div>
+
+      <!-- 12. 경계 성향 및 인접 유형 -->
       <div class="result-section" id="sec-adjacent" hidden>
         <h2 class="section-title">함께 비교해 볼 유형</h2>
         <p class="muted" id="adjacent-desc">경계에 가까운 축이 있어서, 그 한 글자만 바꾼 유형의 설명에서도 내 모습을 발견할 수 있어요.</p>
         <div id="result-adjacent" class="adjacent-list"></div>
+      </div>
+
+      <!-- 13. 친구 비교 (공유는 위 결과 공유하기 버튼) -->
+      <div class="result-section" id="sec-compare" hidden>
+        <h2 class="section-title">친구와 비교하기</h2>
+        <div id="compare-invite"></div>
       </div>
 
       <div class="result-actions" id="result-actions-bottom"></div>
@@ -149,8 +181,27 @@
       <div id="result-type-grid"></div>
     </section>
 
+    <!-- 친구 비교 화면 (#c=...) -->
+    <section id="screen-compare" class="screen" hidden>
+      <p class="eyebrow">친구 비교</p>
+      <h1 class="compare-title" id="compare-title">우리 둘의 캐릭터 조합</h1>
+      <div class="compare-cards" id="compare-cards"></div>
+      <div id="compare-gate"></div>
+      <div id="compare-result" hidden>
+        <p class="section-label" id="compare-label"></p>
+        <blockquote class="result-catch compare-headline" id="compare-headline"></blockquote>
+        <p class="compare-desc" id="compare-desc" hidden></p>
+        <p class="factbomb" id="compare-fact" hidden></p>
+        <h2 class="section-title">축별 비교</h2>
+        <ul class="axis-compare" id="compare-axes"></ul>
+        <p class="fine" id="compare-note"></p>
+        <div class="panel" id="compare-more"></div>
+      </div>
+      <div class="result-actions" id="compare-bottom"></div>
+    </section>
+
     <footer class="site-footer">
-      <p>이 검사는 재미로 보는 성향 분류예요. 검증된 심리검사가 아니에요. 답변은 어디로도 전송되지 않고, 공유 링크에는 축별 점수만 담겨요.</p>
+      <p>이 검사는 재미로 보는 성향 분류예요. 검증된 심리검사가 아니에요. 답변은 어디로도 전송되지 않고, 공유할 때는 직접 고른 내용만 담겨요.</p>
       <p class="versions" id="versions"></p>
     </footer>
   </main>
@@ -158,9 +209,10 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="js/scoring.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/load-catalog.js"></script>
   <script src="data/questions.js"></script>
-  <script src="content/types.js"></script>
-  <script src="content/result-content.js"></script>
+  <script src="content/groups.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,1806 @@
+{
+  "GCMR": [
+    {
+      "id": "GCMR.tag.01",
+      "text": "#담백그자체",
+      "requires": {
+        "minLevels": {
+          "G": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q02": 4,
+            "Q04": 4,
+            "Q06": 4,
+            "Q08": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "GCMR.tag.02",
+      "text": "#일상의정석",
+      "requires": {
+        "minLevels": {
+          "C": 2,
+          "M": 2
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterFlavor"
+    },
+    {
+      "id": "GCMR.tag.03",
+      "text": "#편안한존재감",
+      "requires": {
+        "minLevels": {
+          "R": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q25": 4,
+            "Q27": 4,
+            "Q29": 4,
+            "Q31": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "GCMR.tag.04",
+      "text": "#잔잔한매력",
+      "requires": {
+        "minLevels": {
+          "G": 2,
+          "R": 2
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterFlavor"
+    },
+    {
+      "id": "GCMR.tag.05",
+      "text": "#굳이안웃겨도됨",
+      "requires": {
+        "minLevels": {
+          "G": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q02": 4,
+            "Q06": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "GCMR.tag.06",
+      "text": "#무해한일상캐",
+      "requires": {
+        "minLevels": {
+          "G": 2,
+          "C": 2,
+          "R": 2
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterFlavor"
+    }
+  ],
+  "GCMA": [
+    {
+      "id": "GCMA.tag.01",
+      "text": "#생각은익숙표현은어색",
+      "requires": {
+        "minLevels": {
+          "C": 2,
+          "A": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "GCMA.tag.02",
+      "text": "#진지한뚝딱이",
+      "requires": {
+        "minLevels": {
+          "G": 3,
+          "A": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "GCMA.tag.03",
+      "text": "#평범한데어색함",
+      "requires": {
+        "minLevels": {
+          "C": 2,
+          "M": 2,
+          "A": 2
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "GCMA.tag.04",
+      "text": "#표정로딩중",
+      "requires": {
+        "minLevels": {
+          "A": 2
+        },
+        "anyQuestionGroups": [
+          {
+            "Q26": 4,
+            "Q30": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "GCMA.tag.05",
+      "text": "#마음과말투의괴리",
+      "requires": {
+        "minLevels": {
+          "A": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q26": 4,
+            "Q32": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "GCMA.tag.06",
+      "text": "#담백한허술함",
+      "requires": {
+        "minLevels": {
+          "G": 2,
+          "A": 2
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    }
+  ],
+  "LCMR": [
+    {
+      "id": "LCMR.tag.01",
+      "text": "#일상이예능",
+      "requires": {
+        "minLevels": {
+          "L": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q01": 4,
+            "Q05": 4,
+            "Q07": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "LCMR.tag.02",
+      "text": "#생활형드립",
+      "requires": {
+        "minLevels": {
+          "L": 2
+        },
+        "anyQuestionGroups": [
+          {
+            "Q01": 4,
+            "Q03": 4,
+            "Q05": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "LCMR.tag.03",
+      "text": "#공감형유머",
+      "requires": {
+        "minLevels": {
+          "L": 3,
+          "C": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "LCMR.tag.04",
+      "text": "#자연스러운장난기",
+      "requires": {
+        "minLevels": {
+          "L": 2,
+          "R": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "LCMR.tag.05",
+      "text": "#친근한캐릭터",
+      "requires": {
+        "minLevels": {
+          "C": 2,
+          "R": 2
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterFlavor"
+    },
+    {
+      "id": "LCMR.tag.06",
+      "text": "#아무말도재밌게",
+      "requires": {
+        "minLevels": {
+          "L": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q01": 4,
+            "Q03": 4,
+            "Q05": 4,
+            "Q07": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterFlavor"
+    }
+  ],
+  "LCMA": [
+    {
+      "id": "LCMA.tag.01",
+      "text": "#의욕넘치는드립",
+      "requires": {
+        "minLevels": {
+          "L": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q01": 4,
+            "Q03": 4,
+            "Q07": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "LCMA.tag.02",
+      "text": "#엇박자예능",
+      "requires": {
+        "minLevels": {
+          "L": 3,
+          "A": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q28": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "LCMA.tag.03",
+      "text": "#머쓱한순간",
+      "requires": {
+        "minLevels": {
+          "A": 2
+        },
+        "anyQuestionGroups": [
+          {
+            "Q26": 4,
+            "Q28": 4,
+            "Q30": 4,
+            "Q32": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "LCMA.tag.04",
+      "text": "#타이밍실종",
+      "requires": {
+        "minLevels": {
+          "A": 2
+        },
+        "anyQuestionGroups": [
+          {
+            "Q28": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "LCMA.tag.05",
+      "text": "#예능형뚝딱이",
+      "requires": {
+        "minLevels": {
+          "L": 2,
+          "A": 2
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "LCMA.tag.06",
+      "text": "#의도치않은웃음",
+      "requires": {
+        "minLevels": {
+          "L": 3,
+          "A": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterFlavor"
+    }
+  ],
+  "GCOR": [
+    {
+      "id": "GCOR.tag.01",
+      "text": "#알고리즘의반전",
+      "requires": {
+        "minLevels": {
+          "C": 2,
+          "O": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterFlavor"
+    },
+    {
+      "id": "GCOR.tag.02",
+      "text": "#일코안해도일반인",
+      "requires": {
+        "minLevels": {
+          "C": 3,
+          "O": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterFlavor"
+    },
+    {
+      "id": "GCOR.tag.03",
+      "text": "#조용한취향부자",
+      "requires": {
+        "minLevels": {
+          "G": 2,
+          "O": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "GCOR.tag.04",
+      "text": "#생활밀착형덕후",
+      "requires": {
+        "minLevels": {
+          "C": 2,
+          "O": 2
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterFlavor"
+    },
+    {
+      "id": "GCOR.tag.05",
+      "text": "#담백한취향생활",
+      "requires": {
+        "minLevels": {
+          "G": 2,
+          "O": 2
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "GCOR.tag.06",
+      "text": "#알고보면디깅중",
+      "requires": {
+        "minLevels": {
+          "O": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q18": 4,
+            "Q22": 4,
+            "Q24": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterFlavor"
+    }
+  ],
+  "GCOA": [
+    {
+      "id": "GCOA.tag.01",
+      "text": "#취향은확실표현은서툼",
+      "requires": {
+        "minLevels": {
+          "O": 3,
+          "A": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "GCOA.tag.02",
+      "text": "#조용한덕질",
+      "requires": {
+        "minLevels": {
+          "G": 2,
+          "O": 2
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "GCOA.tag.03",
+      "text": "#설명하다머쓱",
+      "requires": {
+        "minLevels": {
+          "O": 2,
+          "A": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q28": 4,
+            "Q32": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "GCOA.tag.04",
+      "text": "#알고보면취향부자",
+      "requires": {
+        "minLevels": {
+          "O": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "GCOA.tag.05",
+      "text": "#담백한덕후",
+      "requires": {
+        "minLevels": {
+          "G": 2,
+          "O": 2
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "GCOA.tag.06",
+      "text": "#취향공개난이도상",
+      "requires": {
+        "minLevels": {
+          "O": 3,
+          "A": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    }
+  ],
+  "LCOR": [
+    {
+      "id": "LCOR.tag.01",
+      "text": "#덕질과일상모두즐김",
+      "requires": {
+        "minLevels": {
+          "L": 2,
+          "C": 2,
+          "O": 2
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "LCOR.tag.02",
+      "text": "#취향반전",
+      "requires": {
+        "minLevels": {
+          "C": 2,
+          "O": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "LCOR.tag.03",
+      "text": "#생활형드립러",
+      "requires": {
+        "minLevels": {
+          "L": 2
+        },
+        "anyQuestionGroups": [
+          {
+            "Q01": 4,
+            "Q03": 4,
+            "Q05": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "LCOR.tag.04",
+      "text": "#덕후계의일상캐",
+      "requires": {
+        "minLevels": {
+          "L": 2,
+          "C": 3,
+          "O": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterFlavor"
+    },
+    {
+      "id": "LCOR.tag.05",
+      "text": "#일코가필요없음",
+      "requires": {
+        "minLevels": {
+          "C": 3,
+          "O": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterFlavor"
+    },
+    {
+      "id": "LCOR.tag.06",
+      "text": "#장난스러운취향부자",
+      "requires": {
+        "minLevels": {
+          "L": 2,
+          "O": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    }
+  ],
+  "LCOA": [
+    {
+      "id": "LCOA.tag.01",
+      "text": "#덕질할때진심",
+      "requires": {
+        "minLevels": {
+          "O": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q18": 4,
+            "Q20": 4,
+            "Q22": 4,
+            "Q24": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterFlavor"
+    },
+    {
+      "id": "LCOA.tag.02",
+      "text": "#밈설명회",
+      "requires": {
+        "minLevels": {
+          "L": 3,
+          "O": 3,
+          "A": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q18": 4,
+            "Q24": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterFlavor"
+    },
+    {
+      "id": "LCOA.tag.03",
+      "text": "#신나면뚝딱",
+      "requires": {
+        "minLevels": {
+          "L": 2,
+          "A": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "LCOA.tag.04",
+      "text": "#은근한개그캐",
+      "requires": {
+        "minLevels": {
+          "L": 2
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "LCOA.tag.05",
+      "text": "#장난기있는덕후",
+      "requires": {
+        "minLevels": {
+          "L": 2,
+          "O": 2
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "LCOA.tag.06",
+      "text": "#머쓱한취향공유",
+      "requires": {
+        "minLevels": {
+          "O": 2,
+          "A": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    }
+  ],
+  "GUMR": [
+    {
+      "id": "GUMR.tag.01",
+      "text": "#태연한독특함",
+      "requires": {
+        "minLevels": {
+          "U": 3,
+          "R": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "GUMR.tag.02",
+      "text": "#본인은진심임",
+      "requires": {
+        "minLevels": {
+          "G": 3,
+          "U": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q10": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterFlavor"
+    },
+    {
+      "id": "GUMR.tag.03",
+      "text": "#다른사고회로",
+      "requires": {
+        "minLevels": {
+          "U": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "GUMR.tag.04",
+      "text": "#취향은대중적",
+      "requires": {
+        "minLevels": {
+          "M": 2
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "GUMR.tag.05",
+      "text": "#차분한마이웨이",
+      "requires": {
+        "minLevels": {
+          "G": 2,
+          "U": 2
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "GUMR.tag.06",
+      "text": "#의도하지않은반전",
+      "requires": {
+        "minLevels": {
+          "U": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q10": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterFlavor"
+    }
+  ],
+  "GUMA": [
+    {
+      "id": "GUMA.tag.01",
+      "text": "#다른주파수",
+      "requires": {
+        "minLevels": {
+          "U": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "GUMA.tag.02",
+      "text": "#진지한사고회로",
+      "requires": {
+        "minLevels": {
+          "G": 2,
+          "U": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "GUMA.tag.03",
+      "text": "#본인은논리적임",
+      "requires": {
+        "minLevels": {
+          "U": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterFlavor"
+    },
+    {
+      "id": "GUMA.tag.04",
+      "text": "#맥락번역필요",
+      "requires": {
+        "minLevels": {
+          "U": 3,
+          "A": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "GUMA.tag.05",
+      "text": "#생각과표현의거리",
+      "requires": {
+        "minLevels": {
+          "U": 2,
+          "A": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "GUMA.tag.06",
+      "text": "#의외로대중취향",
+      "requires": {
+        "minLevels": {
+          "U": 2,
+          "M": 2
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    }
+  ],
+  "LUMR": [
+    {
+      "id": "LUMR.tag.01",
+      "text": "#예측불허드립",
+      "requires": {
+        "minLevels": {
+          "L": 3,
+          "U": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "LUMR.tag.02",
+      "text": "#독특한사고회로",
+      "requires": {
+        "minLevels": {
+          "U": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "LUMR.tag.03",
+      "text": "#태연한엉뚱함",
+      "requires": {
+        "minLevels": {
+          "U": 3,
+          "R": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "LUMR.tag.04",
+      "text": "#일상이소재",
+      "requires": {
+        "minLevels": {
+          "L": 2
+        },
+        "anyQuestionGroups": [
+          {
+            "Q01": 4,
+            "Q05": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "LUMR.tag.05",
+      "text": "#한번더비틀기",
+      "requires": {
+        "minLevels": {
+          "L": 3,
+          "U": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterFlavor"
+    },
+    {
+      "id": "LUMR.tag.06",
+      "text": "#어디서그런생각을",
+      "requires": {
+        "minLevels": {
+          "U": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q10": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    }
+  ],
+  "LUMA": [
+    {
+      "id": "LUMA.tag.01",
+      "text": "#돌발드립",
+      "requires": {
+        "minLevels": {
+          "L": 3,
+          "U": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "LUMA.tag.02",
+      "text": "#전개예측불가",
+      "requires": {
+        "minLevels": {
+          "U": 3,
+          "A": 2
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterFlavor"
+    },
+    {
+      "id": "LUMA.tag.03",
+      "text": "#드립착지실패",
+      "requires": {
+        "minLevels": {
+          "L": 3,
+          "A": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterFlavor"
+    },
+    {
+      "id": "LUMA.tag.04",
+      "text": "#엉뚱한뚝딱이",
+      "requires": {
+        "minLevels": {
+          "U": 3,
+          "A": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "LUMA.tag.05",
+      "text": "#혼자웃긴포인트",
+      "requires": {
+        "minLevels": {
+          "U": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q14": 4,
+            "Q16": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterFlavor"
+    },
+    {
+      "id": "LUMA.tag.06",
+      "text": "#발상과실행의차이",
+      "requires": {
+        "minLevels": {
+          "L": 2,
+          "A": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    }
+  ],
+  "GUOR": [
+    {
+      "id": "GUOR.tag.01",
+      "text": "#고요한자기세계",
+      "requires": {
+        "minLevels": {
+          "G": 3,
+          "U": 3,
+          "O": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "GUOR.tag.02",
+      "text": "#취향과사고의독자성",
+      "requires": {
+        "minLevels": {
+          "U": 3,
+          "O": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "GUOR.tag.03",
+      "text": "#차분한독특함",
+      "requires": {
+        "minLevels": {
+          "G": 2,
+          "U": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "GUOR.tag.04",
+      "text": "#자연스러운마이웨이",
+      "requires": {
+        "minLevels": {
+          "U": 3,
+          "R": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "GUOR.tag.05",
+      "text": "#자체분위기",
+      "requires": {
+        "minLevels": {
+          "U": 2,
+          "O": 2
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterFlavor"
+    },
+    {
+      "id": "GUOR.tag.06",
+      "text": "#독립행성",
+      "requires": {
+        "minLevels": {
+          "U": 3,
+          "O": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterFlavor"
+    }
+  ],
+  "GUOA": [
+    {
+      "id": "GUOA.tag.01",
+      "text": "#자기세계보유중",
+      "requires": {
+        "minLevels": {
+          "U": 3,
+          "O": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "GUOA.tag.02",
+      "text": "#머릿속완성본",
+      "requires": {
+        "minLevels": {
+          "U": 3,
+          "A": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterFlavor"
+    },
+    {
+      "id": "GUOA.tag.03",
+      "text": "#현실출력어려움",
+      "requires": {
+        "minLevels": {
+          "A": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q28": 4,
+            "Q32": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "GUOA.tag.04",
+      "text": "#조용한독특함",
+      "requires": {
+        "minLevels": {
+          "G": 2,
+          "U": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "GUOA.tag.05",
+      "text": "#취향번역필요",
+      "requires": {
+        "minLevels": {
+          "O": 3,
+          "A": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "GUOA.tag.06",
+      "text": "#진지한뚝딱이",
+      "requires": {
+        "minLevels": {
+          "G": 3,
+          "A": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    }
+  ],
+  "LUOR": [
+    {
+      "id": "LUOR.tag.01",
+      "text": "#존재자체가장르",
+      "requires": {
+        "minLevels": {
+          "L": 3,
+          "U": 3,
+          "O": 3,
+          "R": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterFlavor"
+    },
+    {
+      "id": "LUOR.tag.02",
+      "text": "#자체유머세계관",
+      "requires": {
+        "minLevels": {
+          "L": 3,
+          "U": 3,
+          "O": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterFlavor"
+    },
+    {
+      "id": "LUOR.tag.03",
+      "text": "#독특한취향",
+      "requires": {
+        "minLevels": {
+          "O": 2
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "LUOR.tag.04",
+      "text": "#비주류드립",
+      "requires": {
+        "minLevels": {
+          "L": 3,
+          "O": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "LUOR.tag.05",
+      "text": "#태연한캐릭터성",
+      "requires": {
+        "minLevels": {
+          "U": 3,
+          "R": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "LUOR.tag.06",
+      "text": "#취향저격형예능",
+      "requires": {
+        "minLevels": {
+          "L": 3,
+          "U": 3,
+          "O": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterFlavor"
+    }
+  ],
+  "LUOA": [
+    {
+      "id": "LUOA.tag.01",
+      "text": "#엉뚱한사고회로",
+      "requires": {
+        "minLevels": {
+          "U": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "LUOA.tag.02",
+      "text": "#마이너취향",
+      "requires": {
+        "minLevels": {
+          "O": 2
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "LUOA.tag.03",
+      "text": "#혼자먼저웃음",
+      "requires": {
+        "minLevels": {
+          "L": 3,
+          "U": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterFlavor"
+    },
+    {
+      "id": "LUOA.tag.04",
+      "text": "#드립치다뚝딱",
+      "requires": {
+        "minLevels": {
+          "L": 3,
+          "A": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "LUOA.tag.05",
+      "text": "#설명하다말꼬임",
+      "requires": {
+        "minLevels": {
+          "A": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q28": 4,
+            "Q32": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "LUOA.tag.06",
+      "text": "#나만아는웃긴포인트",
+      "requires": {
+        "minLevels": {
+          "U": 3,
+          "O": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q14": 4,
+            "Q16": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterFlavor"
+    }
+  ]
+}

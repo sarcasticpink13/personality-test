@@ -1,9 +1,9 @@
 /*
- * 검사 문항 32개 (questionnaire-v1.1).
+ * 검사 문항 32개 (questionnaire-v1.0 — 문항 자체는 바뀌지 않아 콘텐츠 패키지와 같은 버전 표기).
  * 출처: docs/personality_test_development_spec_v1.1.md 3.5절 JSON — 문구·ID·축·방향·가중치를 그대로 옮김.
- * v1.1: 축 이름과 agreeDirection 글자만 새 알파벳(G/L, C/U, M/O, R/A)으로 바뀜. 문구·ID·direction(+1/-1)은 v1.0과 같음.
- * 명세는 questions.json 파일을 쓰라고 하지만, 이 사이트는 파일을 더블클릭해서도 열려야 해서
- * (file:// 에서는 JSON을 불러올 수 없음) 같은 내용을 window 변수로 둔다. 이 파일이 문항의 단일 원천이다.
+ * 알파벳 변경(v1.1)으로 축 이름과 agreeDirection 글자만 새 알파벳(G/L, C/U, M/O, R/A)으로 바뀜. 문구·ID·direction(+1/-1)은 같음.
+ * 콘텐츠 패키지의 docs/personality_json_v1.1/data/questions.json과 같은 내용이다 (dev/test-scoring.html에서 비교).
+ * 계산 엔진·검사 화면·시뮬레이터가 문항을 바로 써야 해서 JSON 대신 window 변수로 둔다. 이 파일이 문항의 단일 원천이다.
  * 화면에 나오는 순서는 js/scoring.js의 QUESTION_ORDER(명세 4장)를 따른다.
  * 문항을 바꾸면 questionnaire 버전도 함께 올려야 한다 (js/scoring.js의 QUESTIONNAIRE_VERSION).
  */

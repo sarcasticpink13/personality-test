@@ -1,0 +1,418 @@
+{
+  "axisComparisons": {
+    "G/L": {
+      "same": "함께 시간을 보낼 때 선호하는 분위기가 비슷할 수 있음",
+      "different": "한쪽은 장난을 즐기고 다른 쪽은 담백하게 반응하면서 서로 다른 역할이 나타날 수 있음"
+    },
+    "C/U": {
+      "same": "생각과 반응의 보편성 또는 독특함에서 공통점이 나타남. 같은 U라고 동일한 사고방식을 뜻하지 않음",
+      "different": "같은 상황을 보고도 예상하지 못한 서로의 관점을 발견할 수 있음"
+    },
+    "M/O": {
+      "same": "문화적 취향의 대중성 수준이 비슷함. 실제로 같은 취미를 가진다는 의미는 아님",
+      "different": "서로가 평소 접하지 않는 문화와 취미를 소개해 줄 수 있음"
+    },
+    "R/A": {
+      "same": "표현 방식의 자연스러움이나 어색함에서 비슷한 특징이 나타남",
+      "different": "표현을 자연스럽게 하는 사람과 상대적으로 뚝딱거리는 사람의 차이가 드러날 수 있음"
+    }
+  },
+  "pairs": {
+    "LCMA|LCMR": {
+      "types": [
+        "LCMR",
+        "LCMA"
+      ],
+      "catchphrase": "드립 치는 사람과 드립 치다 고장 나는 사람",
+      "requiresEach": {
+        "LCMR": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "LCMA": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        }
+      },
+      "displayMode": "characterJoke"
+    },
+    "GCMA|GCMR": {
+      "types": [
+        "GCMR",
+        "GCMA"
+      ],
+      "catchphrase": "둘 다 진중한데 한 명만 갑자기 뚝딱거림",
+      "requiresEach": {
+        "GCMR": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "GCMA": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        }
+      },
+      "displayMode": "characterJoke"
+    },
+    "GCOR|LCOR": {
+      "types": [
+        "GCOR",
+        "LCOR"
+      ],
+      "catchphrase": "취향의 대중성은 비슷하고, 텐션은 다름",
+      "requiresEach": {
+        "GCOR": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "LCOR": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        }
+      },
+      "displayMode": "characterJoke"
+    },
+    "LCMR|LUMR": {
+      "types": [
+        "LCMR",
+        "LUMR"
+      ],
+      "catchphrase": "공감형 유머와 예측불허 유머의 만남",
+      "requiresEach": {
+        "LCMR": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "LUMR": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        }
+      },
+      "displayMode": "characterJoke"
+    },
+    "GUMR|LUMR": {
+      "types": [
+        "GUMR",
+        "LUMR"
+      ],
+      "catchphrase": "진심으로 엉뚱한 사람과 장난으로 엉뚱한 사람",
+      "requiresEach": {
+        "GUMR": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "LUMR": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        }
+      },
+      "displayMode": "characterJoke"
+    },
+    "GUOA|GUOR": {
+      "types": [
+        "GUOR",
+        "GUOA"
+      ],
+      "catchphrase": "각자의 독특한 세계, 서로 다른 표현 방식",
+      "requiresEach": {
+        "GUOR": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "GUOA": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        }
+      },
+      "displayMode": "characterJoke"
+    },
+    "LUOA|LUOR": {
+      "types": [
+        "LUOR",
+        "LUOA"
+      ],
+      "catchphrase": "둘 다 엉뚱한데 한 명은 자연스럽고 한 명은 설명하다가 머쓱해짐",
+      "requiresEach": {
+        "LUOR": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "LUOA": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        }
+      },
+      "displayMode": "characterJoke"
+    },
+    "GCOA|LCOA": {
+      "types": [
+        "GCOA",
+        "LCOA"
+      ],
+      "catchphrase": "조용한 덕질과 머쓱한 덕질",
+      "requiresEach": {
+        "GCOA": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "LCOA": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        }
+      },
+      "displayMode": "characterJoke"
+    },
+    "GCMR|LUOA": {
+      "types": [
+        "GCMR",
+        "LUOA"
+      ],
+      "catchphrase": "익숙한 일상에 갑자기 다른 장르가 등장함",
+      "requiresEach": {
+        "GCMR": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "LUOA": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        }
+      },
+      "displayMode": "characterJoke"
+    },
+    "GUMR|LCMR": {
+      "types": [
+        "LCMR",
+        "GUMR"
+      ],
+      "catchphrase": "일부러 웃기는 사람 × 의도치 않게 웃기는 사람",
+      "description": "한 사람은 재미있게 표현하려고 농담을 하고, 다른 사람은 진지하게 자신의 생각을 이야기합니다. 그런데 그 진지한 말이 또 다른 농담의 소재가 될 수 있는 조합입니다.",
+      "realityCheck": "한 명은 드립을 치고 한 명은 그냥 진지하게 말했는데 둘 다 웃김.",
+      "requiresEach": {
+        "LCMR": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "M": 3,
+            "R": 3
+          },
+          "anyQuestionGroups": [
+            {
+              "Q01": 4,
+              "Q05": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "GUMR": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "M": 3,
+            "R": 3
+          },
+          "anyQuestionGroups": [
+            {
+              "Q10": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        }
+      },
+      "displayMode": "characterJoke"
+    }
+  },
+  "fallbackHeadline": "서로의 성향을 알아가는 캐릭터 조합",
+  "boundaryText": "이 축은 한쪽에 뚜렷하게 기울지 않아 두 사람의 공통점이나 차이를 단정하기 어렵습니다.",
+  "note": "같은 성향 방향은 실제 동일 취향이나 같은 사고방식, 높은 궁합을 의미하지 않습니다."
+}

@@ -1,0 +1,142 @@
+{
+  "version": "content-v1.1.0",
+  "scoringCompatibility": "scoring-v1.1",
+  "questionnaireCompatibility": "questionnaire-v1.0",
+  "axes": [
+    "G/L",
+    "C/U",
+    "M/O",
+    "R/A"
+  ],
+  "limits": {
+    "shareTags": 3,
+    "detailTags": 6,
+    "resonance": 6,
+    "resonancePerAxis": 2,
+    "pairs": 2,
+    "adjacentTypes": 2,
+    "charm": 1,
+    "misunderstanding": 1,
+    "archetypeScenes": 5,
+    "factShare": 4
+  },
+  "labels": {
+    "interpretation": "성향 조합으로 볼 수 있는 모습",
+    "archetypeExample": "이 유형의 대표 캐릭터 예시 (모두에게 해당하지 않아요)",
+    "characterJoke": "캐릭터 팩폭 / 재미로 보기",
+    "directEvidence": "이런 순간, 유독 나 같다",
+    "characterCopy": "나의 캐릭터",
+    "characterFlavor": "캐릭터 설정 / 실제 개인 특징 아님",
+    "percentage": "성향 지수 (응답 환산 점수, 확률이나 백분위 아님)"
+  },
+  "neutralHeadline": "여러 성향이 비슷하게 나타나는 나만의 캐릭터.",
+  "allNeutralHeadline": "추가 선택으로 정해진 나의 캐릭터.",
+  "allNeutralNote": "모든 기본 문항에 중립적으로 응답했습니다. 캐릭터는 추가 선택으로 정해졌으며, 구체적인 행동이나 성향을 단정하지 않습니다.",
+  "tieNote": "이 축은 50:50이며 마지막 추가 선택으로 유형 글자를 정했습니다. 성향 점수와 강도는 그대로입니다.",
+  "reviewNote": "같은 응답을 반복해서 선택했어요. 원한다면 답변을 한 번 더 확인할 수 있어요.",
+  "simulatorNote": "원점수만으로 만든 가상 프로필입니다. 실제 문항별 응답, 구체적인 행동이나 응답 패턴은 확인할 수 없습니다.",
+  "genericTags": [
+    {
+      "id": "generic.boundary",
+      "text": "#경계성향",
+      "requires": {
+        "anyBoundary": true
+      },
+      "displayMode": "characterCopy"
+    },
+    {
+      "id": "generic.mixed",
+      "text": "#두가지면이공존",
+      "requires": {
+        "anyPattern": "mixed"
+      },
+      "displayMode": "characterCopy"
+    }
+  ],
+  "headlinesOrder": [
+    "type strong",
+    "type fallback",
+    "strongest eligible axis headline",
+    "neutral"
+  ],
+  "pairOrder": [
+    "minAbs desc",
+    "maxAbs desc",
+    "i asc",
+    "j asc"
+  ],
+  "pairPolicy": "Use existing engine pairInsights. Downgrade strong to soft when either axis is mixed or neutral_heavy; omit on all_neutral or missing source. Always label interpretation.",
+  "resonanceOrder": [
+    "rawResponse desc",
+    "highlight desc",
+    "matchesType desc",
+    "questionId asc"
+  ],
+  "resonancePolicy": "Direct agreement 4/5 only, no inferred opposite behavior, max 2 per axis, dedupe by dedupeKey, no padding.",
+  "tagOrder": [
+    "direct evidence first",
+    "highlight match",
+    "number of relevant poles desc",
+    "source order"
+  ],
+  "tagPolicy": "Character flavor tags are preserved for gallery but excluded from personalized auto tags. Conditions use actual dominant letter and level, not type code alone.",
+  "archetypePolicy": "Full original character description, scene candidates, first impression, relationship contexts and quotes are preserved but only returned under optional labelled archetypeExamples; not proof of behavior. Require questionnaire and all 4 axes >=3 without mixed/neutral_heavy/all_neutral for full archetype. Each scene also has its own gate. Never put those scenes in main resonance.",
+  "privacy": {
+    "shareRawAnswers": false,
+    "shareTieAnswers": false,
+    "shareEvidenceIds": false,
+    "shareOnlyOnUserAction": true,
+    "allowHideTagsAndFacts": true,
+    "relationshipRequiresBothConsent": true
+  },
+  "shareCards": [
+    {
+      "id": "type",
+      "title": "나의 성향 캐릭터",
+      "fields": [
+        "code",
+        "name",
+        "headline",
+        "tags",
+        "axisDisplay",
+        "character"
+      ]
+    },
+    {
+      "id": "facts",
+      "title": "이런 순간, 유독 나 같다",
+      "fields": [
+        "code",
+        "name",
+        "resonanceTexts"
+      ],
+      "max": 4
+    },
+    {
+      "id": "friends",
+      "title": "우리 둘의 캐릭터 조합",
+      "fields": [
+        "codes",
+        "names",
+        "headline",
+        "axisComparisons"
+      ]
+    },
+    {
+      "id": "selfVsFriend",
+      "title": "내가 보는 나 vs 친구가 보는 나",
+      "status": "future",
+      "note": "별도 타인 평가 문항 및 동의 설계 전에는 비활성화"
+    }
+  ],
+  "shareCTA": "너는 무슨 캐릭터야?",
+  "conditionSemantics": {
+    "minLevels": "AND: 해당 글자가 실제 우세하고 최소 Level 이상; Level 0 추가 선택은 불충족",
+    "questionRequirements": "AND: 실제 원본 응답의 최소 점수",
+    "anyQuestionGroups": "AND across groups, OR within each group",
+    "excludePatterns": "요구한 글자/문항에 해당하는 축에만 적용",
+    "questionnaireOnly": "실제 32문항 기반 결과만",
+    "anyBoundary": "최소 한 축 Level<=1",
+    "anyPattern": "실제 응답 패턴 일치"
+  }
+}

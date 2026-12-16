@@ -1,0 +1,578 @@
+{
+  "G+C": {
+    "strong": "기본적으로 담백하고 진중하며, 사고방식과 반응도 주변 사람들과 많이 겹치는 편입니다. 익숙하고 잔잔한 결이 캐릭터에 함께 나타납니다.",
+    "soft": "평소의 차분함과 주변 사람들과 비슷한 사고방식이 함께 나타나는 편입니다.",
+    "requires": {
+      "strong": {
+        "minLevels": {
+          "G": 3,
+          "C": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ]
+      },
+      "soft": {
+        "minLevels": {
+          "G": 2,
+          "C": 2
+        }
+      }
+    },
+    "displayMode": "interpretation"
+  },
+  "G+U": {
+    "strong": "남들이 예상하지 못한 관점을 가지고 있으면서도 굳이 장난스럽게 표현하지 않습니다. 재미있게 하려고 한 말이 아닌데도 독특하게 느껴질 수 있습니다.",
+    "soft": "자신의 독특한 관점을 비교적 진중하게 이야기하는 순간이 있습니다.",
+    "requires": {
+      "strong": {
+        "minLevels": {
+          "G": 3,
+          "U": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ]
+      },
+      "soft": {
+        "minLevels": {
+          "G": 2,
+          "U": 2
+        }
+      }
+    },
+    "displayMode": "interpretation"
+  },
+  "L+C": {
+    "strong": "다른 사람들과 공감하는 일상적인 소재를 장난스럽게 풀어내는 캐릭터에 가깝습니다.",
+    "soft": "익숙한 일상 소재에 농담이나 장난을 섞는 편입니다.",
+    "requires": {
+      "strong": {
+        "minLevels": {
+          "L": 3,
+          "C": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ]
+      },
+      "soft": {
+        "minLevels": {
+          "L": 2,
+          "C": 2
+        }
+      }
+    },
+    "displayMode": "interpretation"
+  },
+  "L+U": {
+    "strong": "같은 상황을 보더라도 독특한 해석이 생기고, 그 해석을 장난스러운 표현으로 연결하는 모습이 특징입니다.",
+    "soft": "장난기에 남들과 조금 다른 관점이 섞여 나타날 수 있습니다.",
+    "requires": {
+      "strong": {
+        "minLevels": {
+          "L": 3,
+          "U": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ]
+      },
+      "soft": {
+        "minLevels": {
+          "L": 2,
+          "U": 2
+        }
+      }
+    },
+    "displayMode": "interpretation"
+  },
+  "G+M": {
+    "strong": "일상적인 표현은 차분하고, 개인적으로 즐기는 문화에서도 대중적인 취향이 뚜렷합니다.",
+    "soft": "담백한 일상에 대중적인 취향이 자연스럽게 섞여 있습니다.",
+    "requires": {
+      "strong": {
+        "minLevels": {
+          "G": 3,
+          "M": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ]
+      },
+      "soft": {
+        "minLevels": {
+          "G": 2,
+          "M": 2
+        }
+      }
+    },
+    "displayMode": "interpretation"
+  },
+  "G+O": {
+    "strong": "평소의 분위기는 진중하지만 개인적인 취향에는 주변 사람들에게 낯선 영역이 많습니다. 차분함과 취향의 독특함이 함께 나타납니다.",
+    "soft": "차분한 일상 속에서도 자신만의 취향이 발견되는 편입니다.",
+    "requires": {
+      "strong": {
+        "minLevels": {
+          "G": 3,
+          "O": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ]
+      },
+      "soft": {
+        "minLevels": {
+          "G": 2,
+          "O": 2
+        }
+      }
+    },
+    "displayMode": "interpretation"
+  },
+  "L+M": {
+    "strong": "대중적인 콘텐츠와 일상적인 소재를 즐기면서 그것을 장난스럽게 표현하는 모습이 두드러집니다.",
+    "soft": "익숙한 문화와 장난기에서 공통의 재미를 발견할 수 있습니다.",
+    "requires": {
+      "strong": {
+        "minLevels": {
+          "L": 3,
+          "M": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ]
+      },
+      "soft": {
+        "minLevels": {
+          "L": 2,
+          "M": 2
+        }
+      }
+    },
+    "displayMode": "interpretation"
+  },
+  "L+O": {
+    "strong": "자신이 즐기는 마이너한 취향의 소재에도 장난기와 유쾌함을 더하는 편입니다.",
+    "soft": "개인적인 취향과 장난기가 함께 드러나는 순간이 있습니다.",
+    "requires": {
+      "strong": {
+        "minLevels": {
+          "L": 3,
+          "O": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ]
+      },
+      "soft": {
+        "minLevels": {
+          "L": 2,
+          "O": 2
+        }
+      }
+    },
+    "displayMode": "interpretation"
+  },
+  "G+R": {
+    "strong": "굳이 분위기를 재미있게 만들지 않아도 자신의 말과 행동을 자연스럽게 이어갑니다. 차분함이 경직됨으로 나타나지 않는다는 것이 특징입니다.",
+    "soft": "담백하면서도 비교적 자연스러운 표현 방식이 나타납니다.",
+    "requires": {
+      "strong": {
+        "minLevels": {
+          "G": 3,
+          "R": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ]
+      },
+      "soft": {
+        "minLevels": {
+          "G": 2,
+          "R": 2
+        }
+      }
+    },
+    "displayMode": "interpretation"
+  },
+  "G+A": {
+    "strong": "기본적인 표현의 톤이 진중한 데다 말과 행동이 경직될 때도 있습니다. 실제 의도보다 더 딱딱한 인상을 줄 수 있습니다.",
+    "soft": "진중한 태도에 표현의 어색함이 더해지는 순간이 있습니다.",
+    "requires": {
+      "strong": {
+        "minLevels": {
+          "G": 3,
+          "A": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ]
+      },
+      "soft": {
+        "minLevels": {
+          "G": 2,
+          "A": 2
+        }
+      }
+    },
+    "displayMode": "interpretation"
+  },
+  "L+R": {
+    "strong": "일상적인 장난기가 말투와 행동에 비교적 자연스럽게 섞입니다. 장난스러움과 표현의 매끄러움이 함께 나타납니다.",
+    "soft": "농담이나 장난을 비교적 자연스럽게 표현하는 편입니다.",
+    "requires": {
+      "strong": {
+        "minLevels": {
+          "L": 3,
+          "R": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ]
+      },
+      "soft": {
+        "minLevels": {
+          "L": 2,
+          "R": 2
+        }
+      }
+    },
+    "displayMode": "interpretation"
+  },
+  "L+A": {
+    "strong": "장난기는 많은데 그것을 전달하는 과정에서 말투나 타이밍이 어긋날 때가 있습니다. 의도한 장난과 실제 표현 사이에 간극이 생기기도 합니다.",
+    "soft": "장난을 즐기면서도 표현할 때 조금 머쓱해지는 순간이 있을 수 있습니다.",
+    "requires": {
+      "strong": {
+        "minLevels": {
+          "L": 3,
+          "A": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ]
+      },
+      "soft": {
+        "minLevels": {
+          "L": 2,
+          "A": 2
+        }
+      }
+    },
+    "displayMode": "interpretation"
+  },
+  "C+M": {
+    "strong": "사고방식과 반응, 문화적 취향 양쪽에서 주변 사람들과 공유하는 부분이 많습니다.",
+    "soft": "사람의 결과 취향 모두 비교적 익숙한 방향에 가깝습니다.",
+    "requires": {
+      "strong": {
+        "minLevels": {
+          "C": 3,
+          "M": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ]
+      },
+      "soft": {
+        "minLevels": {
+          "C": 2,
+          "M": 2
+        }
+      }
+    },
+    "displayMode": "interpretation"
+  },
+  "C+O": {
+    "strong": "사람 자체의 사고방식은 주변과 비슷한데 개인적인 취향에서는 예상하지 못한 모습이 발견됩니다.",
+    "soft": "일상적인 공감대 속에서도 취향의 반전이 나타날 수 있습니다.",
+    "requires": {
+      "strong": {
+        "minLevels": {
+          "C": 3,
+          "O": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ]
+      },
+      "soft": {
+        "minLevels": {
+          "C": 2,
+          "O": 2
+        }
+      }
+    },
+    "displayMode": "interpretation"
+  },
+  "U+M": {
+    "strong": "좋아하는 것은 주변 사람들과 비슷하지만 상황을 해석하는 방식에는 자신만의 결이 있습니다.",
+    "soft": "익숙한 취향에 조금 독특한 사고방식이 함께 나타납니다.",
+    "requires": {
+      "strong": {
+        "minLevels": {
+          "U": 3,
+          "M": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ]
+      },
+      "soft": {
+        "minLevels": {
+          "U": 2,
+          "M": 2
+        }
+      }
+    },
+    "displayMode": "interpretation"
+  },
+  "U+O": {
+    "strong": "상황을 바라보는 관점과 개인적으로 즐기는 취향 양쪽에서 자신만의 색깔이 뚜렷하게 발견됩니다.",
+    "soft": "사고방식과 취향에서 독자적인 면이 함께 나타나는 편입니다.",
+    "requires": {
+      "strong": {
+        "minLevels": {
+          "U": 3,
+          "O": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ]
+      },
+      "soft": {
+        "minLevels": {
+          "U": 2,
+          "O": 2
+        }
+      }
+    },
+    "displayMode": "interpretation"
+  },
+  "C+R": {
+    "strong": "다른 사람들과 생각이나 반응을 공유하는 부분이 많고, 그것을 표현하는 과정도 자연스럽게 이어지는 편입니다.",
+    "soft": "익숙한 사고방식과 자연스러운 표현이 함께 나타납니다.",
+    "requires": {
+      "strong": {
+        "minLevels": {
+          "C": 3,
+          "R": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ]
+      },
+      "soft": {
+        "minLevels": {
+          "C": 2,
+          "R": 2
+        }
+      }
+    },
+    "displayMode": "interpretation"
+  },
+  "C+A": {
+    "strong": "실제로는 주변 사람들과 비슷하게 생각하고 느끼면서도 표현하는 과정에서 어색함이 나타날 수 있습니다.",
+    "soft": "생각의 내용은 익숙하지만 전달할 때 머쓱해지는 경우가 있습니다.",
+    "requires": {
+      "strong": {
+        "minLevels": {
+          "C": 3,
+          "A": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ]
+      },
+      "soft": {
+        "minLevels": {
+          "C": 2,
+          "A": 2
+        }
+      }
+    },
+    "displayMode": "interpretation"
+  },
+  "U+R": {
+    "strong": "다른 사람들이 예상하지 못한 관점도 비교적 태연하고 자연스럽게 표현합니다. 생각의 독특함과 표현의 자연스러움이 함께 드러납니다.",
+    "soft": "조금 독특한 관점을 비교적 자연스럽게 전달하는 편입니다.",
+    "requires": {
+      "strong": {
+        "minLevels": {
+          "U": 3,
+          "R": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ]
+      },
+      "soft": {
+        "minLevels": {
+          "U": 2,
+          "R": 2
+        }
+      }
+    },
+    "displayMode": "interpretation"
+  },
+  "U+A": {
+    "strong": "자신의 사고방식이 주변과 다를 때가 많고, 그것을 전달하는 과정에서도 간극을 경험할 수 있습니다.",
+    "soft": "관점의 차이와 표현의 어려움이 동시에 나타나는 순간이 있습니다.",
+    "requires": {
+      "strong": {
+        "minLevels": {
+          "U": 3,
+          "A": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ]
+      },
+      "soft": {
+        "minLevels": {
+          "U": 2,
+          "A": 2
+        }
+      }
+    },
+    "displayMode": "interpretation"
+  },
+  "M+R": {
+    "strong": "주변 사람들이 익숙하게 접하는 콘텐츠와 취미를 즐기면서 자신의 관심사를 비교적 자연스럽게 표현하는 편입니다.",
+    "soft": "익숙한 취향과 자연스러운 표현 방식이 함께 나타납니다.",
+    "requires": {
+      "strong": {
+        "minLevels": {
+          "M": 3,
+          "R": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ]
+      },
+      "soft": {
+        "minLevels": {
+          "M": 2,
+          "R": 2
+        }
+      }
+    },
+    "displayMode": "interpretation"
+  },
+  "M+A": {
+    "strong": "취향에서는 주변 사람들과 공통된 부분이 많지만, 이를 이야기하거나 감상을 표현하는 과정이 어색해질 수 있습니다.",
+    "soft": "대중적인 취향을 즐기지만 표현할 때 머쓱해지는 순간이 있습니다.",
+    "requires": {
+      "strong": {
+        "minLevels": {
+          "M": 3,
+          "A": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ]
+      },
+      "soft": {
+        "minLevels": {
+          "M": 2,
+          "A": 2
+        }
+      }
+    },
+    "displayMode": "interpretation"
+  },
+  "O+R": {
+    "strong": "주변 사람들이 잘 모르는 취향을 가지고 있으면서도 이를 비교적 자연스럽게 표현할 수 있습니다.",
+    "soft": "자신만의 취향이 자연스럽게 드러나는 편입니다.",
+    "requires": {
+      "strong": {
+        "minLevels": {
+          "O": 3,
+          "R": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ]
+      },
+      "soft": {
+        "minLevels": {
+          "O": 2,
+          "R": 2
+        }
+      }
+    },
+    "displayMode": "interpretation"
+  },
+  "O+A": {
+    "strong": "주변 사람들이 잘 모르는 취향을 가지고 있고, 그것을 설명하거나 자신의 감상을 표현하는 과정에서도 어려움을 느낄 수 있습니다.",
+    "soft": "독특한 취향을 소개할 때 표현이 조금 어색해지는 순간이 있습니다.",
+    "requires": {
+      "strong": {
+        "minLevels": {
+          "O": 3,
+          "A": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ]
+      },
+      "soft": {
+        "minLevels": {
+          "O": 2,
+          "A": 2
+        }
+      }
+    },
+    "displayMode": "interpretation"
+  }
+}

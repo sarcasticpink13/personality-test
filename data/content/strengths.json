@@ -1,0 +1,588 @@
+{
+  "strength": {
+    "G": {
+      "1": "장난을 즐기는 순간도 있지만 평소에는 조금 더 담백한 쪽에 가깝습니다. 진중함 하나만으로 당신을 설명하기는 어렵습니다.",
+      "2": "친구들과 편하게 대화할 때 굳이 모든 이야기에 농담을 섞지는 않는 편입니다. 장난스러운 표현보다는 담담한 표현이 조금 더 익숙합니다.",
+      "3": "친한 사람들과 있을 때에도 진중하고 담백한 분위기가 비교적 뚜렷합니다. 재미있는 표현을 덧붙이기보다 자신의 생각이나 경험을 있는 그대로 이야기하는 편입니다.",
+      "4": "담백함이 일상적인 말과 행동의 기본값에 가깝습니다. 친한 사람들과 있을 때도 굳이 농담하거나 장난을 만들어내지 않는 모습이 강하게 나타납니다."
+    },
+    "L": {
+      "1": "평소의 모습에 가끔 장난기가 섞이는 정도입니다. 진중하게 지내는 순간과 장난스럽게 반응하는 순간이 모두 있을 수 있습니다.",
+      "2": "일상적인 대화에 농담을 섞거나 장난스러운 표현을 사용하는 것이 비교적 익숙합니다. 소소한 상황에서 재미를 발견하는 편입니다.",
+      "3": "장난기는 당신의 일상적인 캐릭터에서 뚜렷하게 나타나는 특징입니다. 평범한 대화나 사소한 해프닝도 재미있는 소재로 받아들이곤 합니다.",
+      "4": "장난기가 일상의 기본값에 가깝습니다. 굳이 특별한 이야깃거리가 없어도 농담이나 장난스러운 표현을 자주 만들어내는 편입니다."
+    },
+    "C": {
+      "1": "자신만의 독특한 부분도 있지만 일상적인 사고와 반응은 주변 사람들과 조금 더 비슷한 편입니다.",
+      "2": "같은 상황에서 주변 사람들과 비슷한 감정을 느끼거나 익숙한 판단을 내리는 경우가 비교적 많습니다.",
+      "3": "생각하는 방식이나 일상적인 반응에서 주변 사람들과 공유하는 부분이 많습니다. 자신의 생각을 길게 설명하지 않아도 상대가 그 맥락을 이해할 수 있는 경우가 많을 수 있습니다.",
+      "4": "다양한 일상 상황에서 사고방식과 반응이 주변 사람들의 결에 가깝게 나타납니다. 독특한 관점이 없다는 뜻은 아니지만, 서로 쉽게 공감할 수 있는 부분이 응답 전반에서 두드러집니다."
+    },
+    "U": {
+      "1": "대체로 익숙한 사고방식을 가지고 있으면서도 가끔 다른 사람들이 예상하지 못한 관점이나 반응을 보이는 편입니다.",
+      "2": "같은 상황에서도 남들과 다른 부분에 관심을 가지거나 조금 다른 판단을 내릴 때가 있습니다. 당신만의 사고의 결이 종종 발견됩니다.",
+      "3": "남들과 다른 관점이나 반응이 당신의 캐릭터에서 뚜렷하게 나타납니다. 다른 사람들이 지나치는 부분에 주목하거나 예상하지 못한 생각을 떠올리는 경우가 많습니다.",
+      "4": "사고의 흐름과 반응에서 자신만의 결이 강하게 드러납니다. 익숙한 일상적인 상황에서도 주변 사람들과 다른 해석이나 감상이 생기는 경향이 뚜렷합니다."
+    },
+    "M": {
+      "1": "자신만의 취향도 있지만 전반적으로는 다른 사람들이 즐기는 것과 조금 더 많이 겹치는 편입니다.",
+      "2": "주변에서 자주 접하는 문화나 콘텐츠가 실제 취향에도 비교적 잘 맞습니다. 개인적인 관심사에서도 공통된 부분을 발견하기 쉽습니다.",
+      "3": "개인적으로 즐기는 문화와 취미에서 대중적인 취향이 뚜렷하게 나타납니다. 주변 사람들이 익숙하게 알고 있는 콘텐츠가 실제로 당신에게도 재미있는 경우가 많습니다.",
+      "4": "음악, 콘텐츠, 취미 등 검사에서 묻는 여러 취향 영역에서 대중적인 선택이 강하게 나타납니다. 굳이 남들에게 맞추지 않더라도 대중문화가 실제 취향과 잘 겹치는 편입니다."
+    },
+    "O": {
+      "1": "대중적인 콘텐츠도 즐기지만 일부 영역에서는 주변 사람들이 잘 모르는 자신만의 취향이 나타납니다.",
+      "2": "취미나 문화생활에서 상대적으로 잘 알려지지 않은 작품, 아티스트, 활동을 즐기는 편입니다.",
+      "3": "자신만의 문화적 취향과 관심 영역이 비교적 뚜렷합니다. 개인적으로 즐기는 것 중에는 주변 사람들이 잘 모르는 콘텐츠나 취미가 적지 않습니다.",
+      "4": "검사에서 묻는 여러 취향 영역에서 마이너한 선택이 강하게 나타납니다. 널리 알려진 문화 외에도 당신에게 익숙하고 즐거운 별도의 취향 세계가 있는 편입니다."
+    },
+    "R": {
+      "1": "때로는 말이나 행동이 어색해지지만 전반적으로는 자연스럽게 표현하는 모습이 조금 더 많이 나타납니다.",
+      "2": "다른 사람과 상호작용할 때 자신의 감정이나 생각을 비교적 자연스럽게 전달하는 편입니다. 일부 상황에서는 어색함을 경험할 수 있습니다.",
+      "3": "여러 일상적인 상황에서 말투, 표정, 행동이 크게 경직되지 않는 모습이 뚜렷합니다. 자신의 의도와 실제 표현이 비교적 매끄럽게 연결되는 편입니다.",
+      "4": "사람들 앞에서도 평소의 표현 방식을 자연스럽게 유지하는 경향이 강합니다. 대화, 감정 표현, 타인의 시선을 받는 상황 등에서 경직되는 정도가 비교적 낮게 나타납니다."
+    },
+    "A": {
+      "1": "자연스럽게 행동하는 상황도 있지만 특정한 순간에는 말투나 표정이 조금 어색해질 수 있습니다.",
+      "2": "머릿속의 의도와 실제 표현 사이에 간극이 생기는 순간이 종종 있습니다. 말할 타이밍이나 표정, 행동에서 머쓱함을 경험할 때가 있습니다.",
+      "3": "일상적인 상호작용에서 표현의 어색함이 비교적 뚜렷하게 나타납니다. 하고 싶은 말이나 행동은 분명한데 실제로는 의도와 다르게 표현되는 순간이 있을 수 있습니다.",
+      "4": "검사에서 묻는 여러 상황에서 말투, 표정, 행동이 경직되거나 어색해지는 경험을 자주 보고했습니다. 머릿속의 생각과 실제 표현 사이의 간극이 당신의 응답에서 강하게 나타납니다."
+    }
+  },
+  "balance": {
+    "G/L": "진중함과 장난기 중 어느 한쪽도 뚜렷하게 우세하지 않습니다. 평소의 분위기를 한쪽 성향만으로 설명하기 어렵습니다.",
+    "C/U": "보편적인 사고와 독특한 사고 중 한쪽이 강하게 나타나지 않았습니다. 주변 사람들과 비슷한 결, 다른 결을 모두 가질 수 있습니다.",
+    "M/O": "대중취향과 마이너취향 중 한쪽이 우세하지 않습니다. 분야별로 다른 취향이 있거나 아직 특정한 방향이 뚜렷하지 않을 수 있습니다.",
+    "R/A": "자연스러운 표현과 어색한 표현 중 어느 한쪽도 우세하지 않습니다. 상호작용의 상황에 따라 다르게 나타날 가능성이 있습니다."
+  },
+  "axisExtras": {
+    "G": {
+      "headline": {
+        "id": "axis.G.headline",
+        "text": "일상의 담백함이 돋보이는 사람.",
+        "requires": {
+          "minLevels": {
+            "G": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "characterCopy"
+      },
+      "charm": {
+        "id": "axis.G.charm",
+        "text": "과장된 표현 없이 차분하게 이야기를 나누는 모습이 편안하게 느껴질 수 있습니다.",
+        "requires": {
+          "minLevels": {
+            "G": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      },
+      "misunderstanding": {
+        "id": "axis.G.misunderstanding",
+        "text": "담백한 말투 때문에 즐거움이나 관심이 상대에게 충분히 전달되지 않을 수 있습니다.",
+        "requires": {
+          "minLevels": {
+            "G": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      },
+      "tag": {
+        "id": "axis.G.tag",
+        "text": "#담백한일상",
+        "requires": {
+          "minLevels": {
+            "G": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "characterCopy"
+      }
+    },
+    "L": {
+      "headline": {
+        "id": "axis.L.headline",
+        "text": "평범한 일상에 장난기를 더하는 사람.",
+        "requires": {
+          "minLevels": {
+            "L": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "characterCopy"
+      },
+      "charm": {
+        "id": "axis.L.charm",
+        "text": "사소한 일에도 농담을 섞어 일상을 즐기는 모습이 유쾌하게 다가올 수 있습니다.",
+        "requires": {
+          "minLevels": {
+            "L": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      },
+      "misunderstanding": {
+        "id": "axis.L.misunderstanding",
+        "text": "진심으로 한 표현까지 농담으로 받아들여질 때가 있을 수 있습니다.",
+        "requires": {
+          "minLevels": {
+            "L": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      },
+      "tag": {
+        "id": "axis.L.tag",
+        "text": "#일상속장난기",
+        "requires": {
+          "minLevels": {
+            "L": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "characterCopy"
+      }
+    },
+    "C": {
+      "headline": {
+        "id": "axis.C.headline",
+        "text": "익숙한 사고와 반응에서 공감대를 발견하는 사람.",
+        "requires": {
+          "minLevels": {
+            "C": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "characterCopy"
+      },
+      "charm": {
+        "id": "axis.C.charm",
+        "text": "주변과 생각이나 반응이 겹치는 순간 서로의 맥락을 이해하기 쉬울 수 있습니다.",
+        "requires": {
+          "minLevels": {
+            "C": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      },
+      "misunderstanding": {
+        "id": "axis.C.misunderstanding",
+        "text": "비슷한 관점을 자주 보인다고 해서 독자적인 의견이 없다는 뜻은 아닙니다.",
+        "requires": {
+          "minLevels": {
+            "C": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      },
+      "tag": {
+        "id": "axis.C.tag",
+        "text": "#익숙한사고의결",
+        "requires": {
+          "minLevels": {
+            "C": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "characterCopy"
+      }
+    },
+    "U": {
+      "headline": {
+        "id": "axis.U.headline",
+        "text": "평범한 상황 속에서 남들과 다른 생각을 발견하는 사람.",
+        "requires": {
+          "minLevels": {
+            "U": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "characterCopy"
+      },
+      "charm": {
+        "id": "axis.U.charm",
+        "text": "예상하지 못한 관점에서 새로운 이야기의 소재를 발견할 수 있습니다.",
+        "requires": {
+          "minLevels": {
+            "U": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      },
+      "misunderstanding": {
+        "id": "axis.U.misunderstanding",
+        "text": "감상이나 판단이 다를 때 그 차이를 이해하는 데 시간이 걸릴 수 있습니다.",
+        "requires": {
+          "minLevels": {
+            "U": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      },
+      "tag": {
+        "id": "axis.U.tag",
+        "text": "#남들과다른시선",
+        "requires": {
+          "minLevels": {
+            "U": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "characterCopy"
+      }
+    },
+    "M": {
+      "headline": {
+        "id": "axis.M.headline",
+        "text": "익숙한 문화 속에서 자기 취향을 발견하는 사람.",
+        "requires": {
+          "minLevels": {
+            "M": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "characterCopy"
+      },
+      "charm": {
+        "id": "axis.M.charm",
+        "text": "많이 알려진 콘텐츠를 즐기는 모습에서 자연스럽게 공통의 화제가 생길 수 있습니다.",
+        "requires": {
+          "minLevels": {
+            "M": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      },
+      "misunderstanding": {
+        "id": "axis.M.misunderstanding",
+        "text": "대중적인 취향이 곧 개성이 없거나 유행에 무조건 따른다는 뜻은 아닙니다.",
+        "requires": {
+          "minLevels": {
+            "M": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      },
+      "tag": {
+        "id": "axis.M.tag",
+        "text": "#대중취향",
+        "requires": {
+          "minLevels": {
+            "M": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "characterCopy"
+      }
+    },
+    "O": {
+      "headline": {
+        "id": "axis.O.headline",
+        "text": "자신만의 취향이 돋보이는 사람.",
+        "requires": {
+          "minLevels": {
+            "O": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "characterCopy"
+      },
+      "charm": {
+        "id": "axis.O.charm",
+        "text": "주변에 덜 알려진 취향을 통해 새로운 문화적 재미를 발견할 수 있습니다.",
+        "requires": {
+          "minLevels": {
+            "O": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      },
+      "misunderstanding": {
+        "id": "axis.O.misunderstanding",
+        "text": "좋아하는 분야의 인지도가 낮으면 상대와 배경을 공유하는 데 시간이 필요할 수 있습니다.",
+        "requires": {
+          "minLevels": {
+            "O": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      },
+      "tag": {
+        "id": "axis.O.tag",
+        "text": "#나만의취향",
+        "requires": {
+          "minLevels": {
+            "O": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "characterCopy"
+      }
+    },
+    "R": {
+      "headline": {
+        "id": "axis.R.headline",
+        "text": "말과 행동을 비교적 자연스럽게 표현하는 사람.",
+        "requires": {
+          "minLevels": {
+            "R": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "characterCopy"
+      },
+      "charm": {
+        "id": "axis.R.charm",
+        "text": "의도와 표현이 비교적 자연스럽게 이어지는 모습이 편안하게 느껴질 수 있습니다.",
+        "requires": {
+          "minLevels": {
+            "R": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      },
+      "misunderstanding": {
+        "id": "axis.R.misunderstanding",
+        "text": "표현이 자연스럽다고 해서 언제나 마음까지 편안한 것은 아닙니다.",
+        "requires": {
+          "minLevels": {
+            "R": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      },
+      "tag": {
+        "id": "axis.R.tag",
+        "text": "#자연스러운표현",
+        "requires": {
+          "minLevels": {
+            "R": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "characterCopy"
+      }
+    },
+    "A": {
+      "headline": {
+        "id": "axis.A.headline",
+        "text": "생각과 실제 표현 사이에서 가끔 머쓱해지는 사람.",
+        "requires": {
+          "minLevels": {
+            "A": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "characterCopy"
+      },
+      "charm": {
+        "id": "axis.A.charm",
+        "text": "의도하지 않은 어색함이 꾸밈없는 인상으로 다가올 수 있습니다.",
+        "requires": {
+          "minLevels": {
+            "A": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      },
+      "misunderstanding": {
+        "id": "axis.A.misunderstanding",
+        "text": "어색한 말투가 관심이 없다는 뜻으로 잘못 받아들여질 수 있습니다.",
+        "requires": {
+          "minLevels": {
+            "A": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      },
+      "tag": {
+        "id": "axis.A.tag",
+        "text": "#가끔뚝딱",
+        "requires": {
+          "minLevels": {
+            "A": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "characterCopy"
+      }
+    }
+  }
+}

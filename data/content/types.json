@@ -1,0 +1,6636 @@
+{
+  "GCMR": {
+    "code": "GCMR",
+    "name": "담백한 정석파",
+    "group": "CM",
+    "color": "#648C79",
+    "traits": [
+      "진중형",
+      "보편형",
+      "대중취향형",
+      "자연형"
+    ],
+    "catchphrase": {
+      "strong": {
+        "id": "GCMR.headline.strong",
+        "text": "별일 없이 편하게 만났는데, 다음에도 또 만나게 되는 사람.",
+        "requires": {
+          "minLevels": {
+            "G": 2,
+            "C": 2,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "characterCopy"
+      },
+      "fallback": {
+        "id": "GCMR.headline.fallback",
+        "text": "일상의 담백함에 자연스러운 모습이 섞인 캐릭터.",
+        "requires": {
+          "minLevels": {
+            "G": 2,
+            "R": 2
+          }
+        },
+        "displayMode": "characterCopy"
+      }
+    },
+    "baseDescription": {
+      "paragraphs": [
+        "굳이 재미있는 말을 해야 한다거나, 특별한 사람처럼 보여야 한다는 생각이 많지 않은 편입니다. 그냥 밥 먹고, 오늘 있었던 이야기 하고, 상대방 이야기를 듣고, 그렇게 시간을 보내는 것이 자연스럽습니다.",
+        "친구들이 서로 장난을 치고 웃고 있을 때 꼭 한마디씩 얹지는 않습니다. 그렇다고 혼자 분위기와 동떨어져 있는 것도 아닙니다. 적당히 듣고 반응하면서 자연스럽게 그 자리에 존재합니다.",
+        "주변 사람들과 생각하는 방식이나 좋아하는 것도 꽤 많이 겹칩니다. 화제의 드라마나 인기 있는 맛집 이야기를 나누기에도 별다른 어려움이 없습니다. 취향이나 의견을 설명하기 위해 대화의 흐름을 멈춰야 하는 일이 상대적으로 적습니다.",
+        "함께 있을 때 강렬한 에피소드가 많이 생기는 사람은 아닐 수 있습니다. 대신 서로 특별히 애쓰지 않아도 시간이 편안하게 흘러갈 수 있는 사람입니다."
+      ],
+      "requires": {
+        "minLevels": {
+          "G": 3,
+          "C": 3,
+          "M": 3,
+          "R": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "archetypeExample",
+      "label": "이 유형의 대표 캐릭터 (가능한 모습)"
+    },
+    "sceneCandidates": [
+      {
+        "id": "GCMR.scene.01",
+        "text": "친구에게 있었던 일을 설명하다 보면 특별한 각색 없이 그냥 사실 전달로 끝남.",
+        "requires": {
+          "minLevels": {
+            "G": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q02": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GCMR.scene.02",
+        "text": "다 같이 화제작을 보고 나면 나도 대체로 비슷한 감상을 가지고 있음.",
+        "requires": {
+          "minLevels": {
+            "C": 2,
+            "M": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q09": 4
+            },
+            {
+              "Q21": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GCMR.scene.03",
+        "text": "친구와 단둘이 있다가 대화가 끊겨도 굳이 새 화제를 찾지 않음.",
+        "requires": {
+          "minLevels": {
+            "R": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q29": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GCMR.scene.04",
+        "text": "생일 메시지에 웃긴 멘트를 넣으려고 고민하기보다는 그냥 진심으로 축하해 줌.",
+        "requires": {
+          "minLevels": {
+            "G": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q08": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GCMR.scene.05",
+        "text": "사람들이 재미있다고 추천한 콘텐츠를 보면 실제로 나도 재미있는 경우가 많음.",
+        "requires": {
+          "minLevels": {
+            "M": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q21": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    ],
+    "charmPoints": [
+      {
+        "id": "GCMR.charm.01",
+        "text": "꾸미거나 억지로 분위기를 만들지 않아도 함께 시간을 보내기 편하다는 점입니다. 과장된 리액션이나 특별한 대화 소재가 없어도 관계가 어색해지지 않을 수 있습니다.",
+        "requires": {
+          "minLevels": {
+            "G": 2,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      }
+    ],
+    "misunderstandingPoints": [
+      {
+        "id": "GCMR.misunderstanding.01",
+        "text": "표현 자체는 자연스러운데 표현의 톤이 담백하다 보니, 상대는 내가 자신에게 얼마나 재미나 흥미를 느끼는지 잘 모를 수 있습니다. 실제로 즐거운 시간이었다고 해도 겉으로는 평소와 크게 다르지 않을 수 있습니다.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "R": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      }
+    ],
+    "realityCheck": {
+      "id": "GCMR.fact.01",
+      "text": "같이 있으면 편한데, 헤어지고 나서 딱히 웃긴 에피소드가 생각나지는 않음.",
+      "requires": {
+        "minLevels": {
+          "G": 3,
+          "R": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q02": 4,
+            "Q06": 4
+          },
+          {
+            "Q29": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterJoke"
+    },
+    "situations": {
+      "첫인상 vs 실제": {
+        "id": "GCMR.situation.firstImpression",
+        "text": "첫인상은 무난하고 차분함. 여러 번 만나도 처음과 크게 다르지 않은 자연스러움이 있음.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "친구 관계": {
+        "id": "GCMR.situation.friendship",
+        "text": "별다른 이벤트 없이 밥 먹고 커피 마시는 것만으로도 자연스럽게 시간을 보냄.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "연애": {
+        "id": "GCMR.situation.romance",
+        "text": "화려한 멘트나 장난스러운 플러팅보다 담백하고 자연스러운 대화를 나누는 편.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "직장": {
+        "id": "GCMR.situation.work",
+        "text": "과장된 리액션 없이 동료들과 일상적인 이야기를 주고받음.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "단체 채팅방": {
+        "id": "GCMR.situation.groupChat",
+        "text": "할 이야기가 있을 때 말하고, 별다른 이야기가 없으면 조용히 넘어감.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    },
+    "possibleQuotes": [
+      {
+        "id": "GCMR.quote.01",
+        "text": "너는 그냥 같이 있으면 편해.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GCMR.quote.02",
+        "text": "진짜 한결같다.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GCMR.quote.03",
+        "text": "너 오늘 재미있었던 거 맞지?",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    ]
+  },
+  "GCMA": {
+    "code": "GCMA",
+    "name": "정석파 뚝딱이",
+    "group": "CM",
+    "color": "#648C79",
+    "traits": [
+      "진중형",
+      "보편형",
+      "대중취향형",
+      "뚝딱형"
+    ],
+    "catchphrase": {
+      "strong": {
+        "id": "GCMA.headline.strong",
+        "text": "생각은 남들과 비슷한데 출력할 때 자꾸 오류가 남.",
+        "requires": {
+          "minLevels": {
+            "C": 2,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "characterCopy"
+      },
+      "fallback": {
+        "id": "GCMA.headline.fallback",
+        "text": "익숙한 사고방식과 조금 서툰 표현 사이.",
+        "requires": {
+          "minLevels": {
+            "C": 2,
+            "A": 2
+          }
+        },
+        "displayMode": "characterCopy"
+      }
+    },
+    "baseDescription": {
+      "paragraphs": [
+        "사실 머릿속에서는 대부분의 상황을 다른 사람들과 비슷하게 이해합니다. 무엇이 재미있는지, 어떤 상황에서 어떤 감정을 느끼는지, 일상적으로 무엇을 좋아하는지도 특별히 다르지 않습니다.",
+        "그런데 그 생각과 감정을 실제 말이나 표정으로 전달하는 순간 예상치 못한 일이 생깁니다.",
+        "친구가 칭찬해 줬을 때 기분은 분명히 좋은데 반응이 묘하게 딱딱해집니다. 자연스럽게 건네려고 했던 말이 갑자기 회사에서 보고하는 말투처럼 나오기도 합니다. 사진을 찍을 때는 별생각 없이 서 있던 자세가 카메라를 의식하는 순간 어색해집니다.",
+        "장난기가 많은 편도 아니어서 그 어색함을 농담으로 풀어내기보다 그대로 남겨둘 때가 있습니다. 주변에서는 그런 모습 때문에 실제 성격보다 더 진지하거나 긴장한 사람으로 받아들일 수 있습니다.",
+        "하지만 머릿속을 들여다보면 대부분의 사람과 비슷한 감정을 느끼고, 비슷한 생각을 하고 있는 사람입니다."
+      ],
+      "requires": {
+        "minLevels": {
+          "G": 3,
+          "C": 3,
+          "M": 3,
+          "A": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "archetypeExample",
+      "label": "이 유형의 대표 캐릭터 (가능한 모습)"
+    },
+    "sceneCandidates": [
+      {
+        "id": "GCMA.scene.01",
+        "text": "칭찬을 받으면 기분은 좋은데 뭐라고 답해야 자연스러운지 모르겠음.",
+        "requires": {
+          "minLevels": {
+            "A": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q26": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GCMA.scene.02",
+        "text": "친구에게 고마운 마음을 표현하려다 말투가 갑자기 공식적인 느낌이 됨.",
+        "requires": {
+          "minLevels": {
+            "A": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q32": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GCMA.scene.03",
+        "text": "단체 사진을 찍을 때 평소에 어떻게 웃었는지 갑자기 기억이 안 남.",
+        "requires": {
+          "minLevels": {
+            "A": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q30": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GCMA.scene.04",
+        "text": "친구들이 하는 이야기에 공감하고 있었는데 반응을 어색하게 해서 공감 안 하는 사람처럼 보임.",
+        "requires": {
+          "minLevels": {
+            "C": 2,
+            "A": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q13": 4
+            },
+            {
+              "Q26": 4,
+              "Q32": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GCMA.scene.05",
+        "text": "주변 사람들이 좋아하는 콘텐츠를 나도 잘 즐기지만, 감상을 표현하는 일은 조금 어색함.",
+        "requires": {
+          "minLevels": {
+            "M": 2,
+            "A": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q21": 4
+            },
+            {
+              "Q28": 4,
+              "Q32": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    ],
+    "charmPoints": [
+      {
+        "id": "GCMA.charm.01",
+        "text": "담백한 태도와 의도하지 않은 어색함이 결합하면서 꾸밈없는 인상을 줄 수 있습니다. 가까운 사람들은 그런 모습에서 친근함이나 귀여움을 느끼기도 합니다.",
+        "requires": {
+          "minLevels": {
+            "G": 2,
+            "A": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      }
+    ],
+    "misunderstandingPoints": [
+      {
+        "id": "GCMA.misunderstanding.01",
+        "text": "실제 생각이나 감정보다 말투가 딱딱하게 전달되면서 관심이 없거나 불편해하는 사람처럼 보일 수 있습니다. 상대가 말투만 보고 마음을 판단하면 오해가 생기기 쉽습니다.",
+        "requires": {
+          "minLevels": {
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      }
+    ],
+    "realityCheck": {
+      "id": "GCMA.fact.01",
+      "text": "집에서 생각해 보면 너무 간단한 상황이었는데, 왜 그때 그렇게 행동했는지는 미스터리임.",
+      "requires": {
+        "minLevels": {
+          "A": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q26": 4,
+            "Q28": 4,
+            "Q30": 4,
+            "Q32": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterJoke"
+    },
+    "situations": {
+      "첫인상 vs 실제": {
+        "id": "GCMA.situation.firstImpression",
+        "text": "처음에는 다소 딱딱하고 어려워 보임. 알고 보면 사고방식과 취향은 꽤 익숙한 사람.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "친구 관계": {
+        "id": "GCMA.situation.friendship",
+        "text": "친구의 이야기에 공감하지만 실제 반응이 담백하거나 어색하게 나올 때가 있음.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "연애": {
+        "id": "GCMA.situation.romance",
+        "text": "상대를 좋아하는 마음과 그것을 자연스럽게 표현하는 모습이 따로 움직일 수 있음.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "직장": {
+        "id": "GCMA.situation.work",
+        "text": "의견 자체는 무난하지만 회의에서 말할 타이밍이나 말투를 고민할 수 있음.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "단체 채팅방": {
+        "id": "GCMA.situation.groupChat",
+        "text": "실제로 웃기거나 재미있었던 이야기에도 비교적 담백한 답장을 보냄.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    },
+    "possibleQuotes": [
+      {
+        "id": "GCMA.quote.01",
+        "text": "너 왜 갑자기 그렇게 정중해져?",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GCMA.quote.02",
+        "text": "그냥 편하게 해도 돼.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GCMA.quote.03",
+        "text": "너 생각보다 뚝딱이네.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    ]
+  },
+  "LCMR": {
+    "code": "LCMR",
+    "name": "생활형 분위기 메이커",
+    "group": "CM",
+    "color": "#648C79",
+    "traits": [
+      "장난형",
+      "보편형",
+      "대중취향형",
+      "자연형"
+    ],
+    "catchphrase": {
+      "strong": {
+        "id": "LCMR.headline.strong",
+        "text": "아무 일도 없었는데 얘랑 만나면 웃긴 썰 하나씩 생김.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 2,
+            "R": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "characterCopy"
+      },
+      "fallback": {
+        "id": "LCMR.headline.fallback",
+        "text": "평범한 일상에 장난기를 더하는 캐릭터.",
+        "requires": {
+          "minLevels": {
+            "L": 2
+          }
+        },
+        "displayMode": "characterCopy"
+      }
+    },
+    "baseDescription": {
+      "paragraphs": [
+        "당신에게 일상은 은근히 재미있는 소재로 가득합니다. 길을 잘못 든 일, 친구가 방금 한 말, 음식점에서 발생한 사소한 해프닝도 그냥 넘어가기보다는 한 번쯤 농담거리로 만들어보고 싶습니다.",
+        "특히 사람들이 공통적으로 이해하는 소재를 활용하기 쉽습니다. 다른 사람들과 비슷한 부분에서 재미를 느끼고 대중적인 콘텐츠도 잘 즐기기 때문에, 장난을 치기 위해 길게 배경 설명을 할 필요가 적습니다.",
+        "굳이 내가 웃겨야 한다고 선언하지 않아도 일상적인 말투에 장난기가 섞여 나옵니다. 친구에게 위치를 알려주는 메시지 하나를 보내더라도 평범하게 쓰기보다는 조금 재미있게 표현할 때가 있습니다.",
+        "꼭 모임을 주도하거나 가장 말을 많이 하는 사람일 필요는 없습니다. 조용하게 있다가 적절한 순간에 장난을 치는 것만으로도 캐릭터가 드러납니다."
+      ],
+      "requires": {
+        "minLevels": {
+          "L": 3,
+          "C": 3,
+          "M": 3,
+          "R": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "archetypeExample",
+      "label": "이 유형의 대표 캐릭터 (가능한 모습)"
+    },
+    "sceneCandidates": [
+      {
+        "id": "LCMR.scene.01",
+        "text": "친구에게 온 평범한 메시지를 보고 일단 장난스럽게 답할 방법부터 떠오름.",
+        "requires": {
+          "minLevels": {
+            "L": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q03": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LCMR.scene.02",
+        "text": "길을 잘못 들거나 사소한 문제가 생기면 그 상황 자체를 농담거리로 삼음.",
+        "requires": {
+          "minLevels": {
+            "L": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q05": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LCMR.scene.03",
+        "text": "친구가 장난을 걸면 굳이 정색할 이유가 없어서 자연스럽게 받아침.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "R": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q01": 4,
+              "Q07": 4
+            },
+            {
+              "Q27": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LCMR.scene.04",
+        "text": "다 같이 아는 드라마나 밈 하나로 여러 번 우려먹으며 놀 수 있음.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "M": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q21": 4
+            },
+            {
+              "Q01": 4,
+              "Q07": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LCMR.scene.05",
+        "text": "친구와 있었던 평범한 일도 나중에 이야기할 때 조금 웃기게 풀어냄.",
+        "requires": {
+          "minLevels": {
+            "L": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q01": 4,
+              "Q05": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    ],
+    "charmPoints": [
+      {
+        "id": "LCMR.charm.01",
+        "text": "장난의 맥락을 다른 사람들과 쉽게 공유하면서 자신의 유쾌함을 비교적 자연스럽게 전달할 수 있다는 점입니다. 특별한 이벤트가 없어도 함께 있는 시간을 재미있게 만드는 매력이 있습니다.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 2,
+            "R": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      }
+    ],
+    "misunderstandingPoints": [
+      {
+        "id": "LCMR.misunderstanding.01",
+        "text": "장난스러운 표현에 익숙하다 보니 진심으로 한 말도 상대가 농담으로 받아들일 수 있습니다. 상대가 조금 더 진중한 반응을 기대할 때는 장난기가 가벼움으로 해석될 수도 있습니다.",
+        "requires": {
+          "minLevels": {
+            "L": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      }
+    ],
+    "realityCheck": {
+      "id": "LCMR.fact.01",
+      "text": "그냥 'ㅇㅋ' 하면 끝날 대화를 굳이 한 번 더 웃기게 만들어서 보냄.",
+      "requires": {
+        "minLevels": {
+          "L": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q03": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterJoke"
+    },
+    "situations": {
+      "첫인상 vs 실제": {
+        "id": "LCMR.situation.firstImpression",
+        "text": "친근하고 가벼운 인상. 친해질수록 일상적인 장난이 더 많이 발견될 수 있음.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "친구 관계": {
+        "id": "LCMR.situation.friendship",
+        "text": "별것 아닌 경험과 공통된 소재를 가지고 반복해서 농담함.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "연애": {
+        "id": "LCMR.situation.romance",
+        "text": "평소 대화에 놀림과 장난을 자연스럽게 섞음.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "직장": {
+        "id": "LCMR.situation.work",
+        "text": "업무와 무관한 가벼운 대화에서 일상적인 재미를 만들어냄.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "단체 채팅방": {
+        "id": "LCMR.situation.groupChat",
+        "text": "친구가 던진 말에 재치 있게 답하거나 평범한 메시지를 장난스럽게 표현함.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    },
+    "possibleQuotes": [
+      {
+        "id": "LCMR.quote.01",
+        "text": "별것도 아닌데 웃기네.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LCMR.quote.02",
+        "text": "너는 그걸 또 그렇게 말하냐ㅋㅋ.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LCMR.quote.03",
+        "text": "너랑 있으면 시간이 잘 가.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    ]
+  },
+  "LCMA": {
+    "code": "LCMA",
+    "name": "엇박자 예능캐",
+    "group": "CM",
+    "color": "#648C79",
+    "traits": [
+      "장난형",
+      "보편형",
+      "대중취향형",
+      "뚝딱형"
+    ],
+    "catchphrase": {
+      "strong": {
+        "id": "LCMA.headline.strong",
+        "text": "웃기려고 한 것보다 웃기려다 실패한 게 더 웃김.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "characterCopy"
+      },
+      "fallback": {
+        "id": "LCMA.headline.fallback",
+        "text": "장난기와 표현의 어색함이 함께 나타나는 캐릭터.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "A": 2
+          }
+        },
+        "displayMode": "characterCopy"
+      }
+    },
+    "baseDescription": {
+      "paragraphs": [
+        "사람들과 재미있게 지내고 싶고, 실제로 일상적인 장난과 농담도 좋아합니다. 다른 사람들과 웃음의 소재가 크게 다르지 않아서 무슨 이야기를 하면 재미있을지도 대체로 감이 옵니다.",
+        "문제는 그것을 실행하는 순간입니다.",
+        "머릿속에서는 아주 적절한 타이밍에 멋있게 농담을 던지는 장면이 그려졌는데, 실제로 말을 꺼냈을 때는 이미 대화 주제가 바뀌어 있기도 합니다. 평소 잘 쓰던 말도 사람들 앞에서는 순간적으로 꼬일 수 있습니다.",
+        "상황을 자연스럽게 수습하려고 했다가 오히려 본인의 머쓱한 모습까지 하나의 웃긴 장면이 될 때도 있습니다. 농담의 소재가 이상해서라기보다, 농담을 전달하는 방식에서 예상하지 못한 재미가 만들어지는 사람입니다.",
+        "장난기와 허술함이 동시에 느껴지기 때문에 가까운 친구들에게는 은근히 독특한 존재감을 가진 캐릭터가 될 수 있습니다."
+      ],
+      "requires": {
+        "minLevels": {
+          "L": 3,
+          "C": 3,
+          "M": 3,
+          "A": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "archetypeExample",
+      "label": "이 유형의 대표 캐릭터 (가능한 모습)"
+    },
+    "sceneCandidates": [
+      {
+        "id": "LCMA.scene.01",
+        "text": "웃긴 말이 떠올랐는데 타이밍을 놓쳐서 혼자 그 말을 간직함.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "A": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q01": 4,
+              "Q07": 4
+            },
+            {
+              "Q28": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LCMA.scene.02",
+        "text": "재미있게 표현하려고 했는데 말투가 꼬여서 의도와 다르게 전달됨.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "A": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q01": 4,
+              "Q07": 4
+            },
+            {
+              "Q32": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LCMA.scene.03",
+        "text": "장난을 쳐놓고 상대방 반응을 본 뒤 갑자기 머쓱해질 때가 있음.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "A": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q01": 4,
+              "Q07": 4
+            },
+            {
+              "Q26": 4,
+              "Q28": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LCMA.scene.04",
+        "text": "유행하는 밈을 재미있게 따라 하려고 했는데 실제 행동이 어색해짐.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "M": 2,
+            "A": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q21": 4
+            },
+            {
+              "Q07": 4
+            },
+            {
+              "Q30": 4,
+              "Q32": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LCMA.scene.05",
+        "text": "칭찬받아서 장난스럽게 반응하려다가 평소보다 더 뚝딱거림.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "A": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q07": 4
+            },
+            {
+              "Q26": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    ],
+    "charmPoints": [
+      {
+        "id": "LCMA.charm.01",
+        "text": "웃기려는 의도와 의도하지 않은 허술함이 함께 드러나는 사람입니다. 농담 자체뿐 아니라 농담을 실행하는 과정에서 인간적인 친근함이 느껴질 수 있습니다.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      }
+    ],
+    "misunderstandingPoints": [
+      {
+        "id": "LCMA.misunderstanding.01",
+        "text": "장난기는 많은데 표현이 매끄럽지 않을 때, 상대가 의도한 농담을 제대로 알아차리지 못할 수 있습니다. 재미있게 다가가려던 행동이 다소 어색하거나 과하게 느껴질 수도 있습니다.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      }
+    ],
+    "realityCheck": {
+      "id": "LCMA.fact.01",
+      "text": "드립을 쳤는데 반응이 애매해서 드립에 대한 해설 방송을 시작함.",
+      "requires": {
+        "minLevels": {
+          "L": 3,
+          "A": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q01": 4,
+            "Q07": 4
+          },
+          {
+            "Q28": 4,
+            "Q32": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterJoke"
+    },
+    "situations": {
+      "첫인상 vs 실제": {
+        "id": "LCMA.situation.firstImpression",
+        "text": "장난기 있어 보이지만 조금 어색한 인상. 친해지면 장난과 허술함 자체가 캐릭터로 느껴짐.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "친구 관계": {
+        "id": "LCMA.situation.friendship",
+        "text": "농담이 성공한 순간뿐 아니라 실패한 장면까지 친구들 사이의 에피소드가 됨.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "연애": {
+        "id": "LCMA.situation.romance",
+        "text": "자연스럽게 장난치거나 설레는 말을 하려다 본인이 먼저 머쓱해질 수 있음.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "직장": {
+        "id": "LCMA.situation.work",
+        "text": "가벼운 농담을 던지려다가 대화의 타이밍을 놓치는 경우가 있음.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "단체 채팅방": {
+        "id": "LCMA.situation.groupChat",
+        "text": "웃긴 답장을 열심히 생각했는데 보내고 보니 이미 다른 이야기가 진행 중임.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    },
+    "possibleQuotes": [
+      {
+        "id": "LCMA.quote.01",
+        "text": "너 지금 드립 친 거야?",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LCMA.quote.02",
+        "text": "아니 설명하지 말라고ㅋㅋ.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LCMA.quote.03",
+        "text": "너는 그냥 하는 행동이 더 웃겨.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    ]
+  },
+  "GCOR": {
+    "code": "GCOR",
+    "name": "생활형 취향 덕후",
+    "group": "CO",
+    "color": "#6483B1",
+    "traits": [
+      "진중형",
+      "보편형",
+      "마이너취향형",
+      "자연형"
+    ],
+    "catchphrase": {
+      "strong": {
+        "id": "GCOR.headline.strong",
+        "text": "겉보기엔 지극히 평범한데 알고리즘은 전혀 평범하지 않음.",
+        "requires": {
+          "minLevels": {
+            "C": 2,
+            "O": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "characterCopy"
+      },
+      "fallback": {
+        "id": "GCOR.headline.fallback",
+        "text": "익숙한 모습 속에서 발견되는 취향의 색깔.",
+        "requires": {
+          "minLevels": {
+            "C": 2,
+            "O": 2
+          }
+        },
+        "displayMode": "characterCopy"
+      }
+    },
+    "baseDescription": {
+      "paragraphs": [
+        "평소에 함께 밥을 먹거나 일상적인 대화를 나누는 것만으로는 당신의 독특한 취향을 알아차리기 어렵습니다. 말투나 사고방식, 다른 사람에게 반응하는 모습에서 특별히 튀는 부분이 많지 않기 때문입니다.",
+        "그런데 어느 날 당신의 플레이리스트를 보거나 취미 이야기를 듣는 순간 상대방은 의외라는 생각을 할 수 있습니다.",
+        "평범한 일상을 보내는 사람인 줄 알았는데 사람들이 잘 모르는 음악을 찾아 듣고, 특정한 장르의 작품을 즐기거나, 남들에게는 낯선 취미 활동을 하고 있기 때문입니다.",
+        "당신에게 그런 취향은 특별한 캐릭터를 만들기 위한 수단이라기보다 그냥 좋아하는 것입니다. 굳이 숨기거나 과시하지 않고, 다른 사람들이 모른다고 해서 무조건 알리고 싶어 하지도 않습니다.",
+        "진중하고 자연스러운 일상에 개인적인 취향의 색깔이 조용히 섞여 있는 사람입니다."
+      ],
+      "requires": {
+        "minLevels": {
+          "G": 3,
+          "C": 3,
+          "O": 3,
+          "R": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "archetypeExample",
+      "label": "이 유형의 대표 캐릭터 (가능한 모습)"
+    },
+    "sceneCandidates": [
+      {
+        "id": "GCOR.scene.01",
+        "text": "평소에는 사람들과 무난하게 이야기하는데 플레이리스트를 보여주면 분위기가 조금 달라짐.",
+        "requires": {
+          "minLevels": {
+            "C": 2,
+            "O": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q18": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GCOR.scene.02",
+        "text": "주말에 뭐 했냐는 질문에 사실대로 대답하면 상대가 의외라는 반응을 보이기도 함.",
+        "requires": {
+          "minLevels": {
+            "C": 2,
+            "O": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q20": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GCOR.scene.03",
+        "text": "좋아하는 아티스트의 이름을 말했는데 역시나 상대방이 모름.",
+        "requires": {
+          "minLevels": {
+            "O": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q18": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GCOR.scene.04",
+        "text": "취향을 물어보면 자연스럽게 설명할 수 있지만 굳이 먼저 길게 이야기하지는 않음.",
+        "requires": {
+          "minLevels": {
+            "G": 2,
+            "O": 2,
+            "R": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q18": 4,
+              "Q20": 4
+            },
+            {
+              "Q25": 4,
+              "Q27": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GCOR.scene.05",
+        "text": "사람들과 비슷하게 생각하고 반응하는 편인데, 개인적으로 즐기는 콘텐츠는 꽤 다름.",
+        "requires": {
+          "minLevels": {
+            "C": 2,
+            "O": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q15": 4
+            },
+            {
+              "Q22": 4,
+              "Q24": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    ],
+    "charmPoints": [
+      {
+        "id": "GCOR.charm.01",
+        "text": "처음에는 담백하고 익숙한 사람이지만 알아갈수록 자신만의 색깔이 발견되는 반전입니다. 편안하게 지낼 수 있는 사람에게 예상하지 못한 취향의 깊이나 다양성이 있다는 것이 매력으로 다가올 수 있습니다.",
+        "requires": {
+          "minLevels": {
+            "C": 2,
+            "O": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      }
+    ],
+    "misunderstandingPoints": [
+      {
+        "id": "GCOR.misunderstanding.01",
+        "text": "평소 캐릭터가 차분하다 보니 주변에서 취미나 관심사가 별로 없다고 생각할 수 있습니다. 반대로 마이너한 취향을 발견한 사람은 성격 자체도 굉장히 독특할 것이라고 오해할 수 있습니다.",
+        "requires": {
+          "minLevels": {
+            "G": 2,
+            "C": 2,
+            "O": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      }
+    ],
+    "realityCheck": {
+      "id": "GCOR.fact.01",
+      "text": "사람들이 아는 나와 유튜브 추천 알고리즘이 아는 내가 꽤 다름.",
+      "requires": {
+        "minLevels": {
+          "C": 3,
+          "O": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q15": 4
+          },
+          {
+            "Q18": 4,
+            "Q24": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterJoke"
+    },
+    "situations": {
+      "첫인상 vs 실제": {
+        "id": "GCOR.situation.firstImpression",
+        "text": "차분하고 익숙한 인상. 취향을 알아갈수록 예상하지 못한 모습이 발견됨.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "친구 관계": {
+        "id": "GCOR.situation.friendship",
+        "text": "일상적인 이야기에서는 잘 통하지만 취향을 공유할 친구는 따로 있을 수 있음.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "연애": {
+        "id": "GCOR.situation.romance",
+        "text": "평범한 데이트도 편하게 즐기면서 자신만 좋아하는 음악, 작품, 공간을 소개하기도 함.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "직장": {
+        "id": "GCOR.situation.work",
+        "text": "동료들과 무난한 이야기를 나누다가 취미 이야기가 나오는 순간 반전이 발생함.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "단체 채팅방": {
+        "id": "GCOR.situation.groupChat",
+        "text": "평소에는 담백한 대화를 하다가 가끔 자신이 발견한 콘텐츠를 공유함.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    },
+    "possibleQuotes": [
+      {
+        "id": "GCOR.quote.01",
+        "text": "네가 이런 걸 좋아할 줄은 몰랐어.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GCOR.quote.02",
+        "text": "너 은근 취향 확실하다.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GCOR.quote.03",
+        "text": "이건 어디서 알게 된 거야?",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    ]
+  },
+  "GCOA": {
+    "code": "GCOA",
+    "name": "조용한 덕질 뚝딱이",
+    "group": "CO",
+    "color": "#6483B1",
+    "traits": [
+      "진중형",
+      "보편형",
+      "마이너취향형",
+      "뚝딱형"
+    ],
+    "catchphrase": {
+      "strong": {
+        "id": "GCOA.headline.strong",
+        "text": "좋아하는 건 분명히 있는데, 설명할 차례가 오면 갑자기 어려워짐.",
+        "requires": {
+          "minLevels": {
+            "G": 2,
+            "O": 2,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "characterCopy"
+      },
+      "fallback": {
+        "id": "GCOA.headline.fallback",
+        "text": "담백한 일상 속 자신만의 취향.",
+        "requires": {
+          "minLevels": {
+            "G": 2,
+            "O": 2
+          }
+        },
+        "displayMode": "characterCopy"
+      }
+    },
+    "baseDescription": {
+      "paragraphs": [
+        "일상적인 대화에서 느끼는 당신의 성격은 주변 사람들과 크게 다르지 않을 수 있습니다. 다만 말과 행동이 조금 진중하고 어색하게 전달되다 보니 실제로 무엇을 좋아하고 어떤 관심사를 가지고 있는지 쉽게 드러나지 않습니다.",
+        "혼자 있을 때는 자신이 좋아하는 음악을 듣거나, 특정 작품이나 콘텐츠를 즐기거나, 개인적인 취미생활을 하면서 꽤 많은 재미를 느낍니다.",
+        "그러다가 누군가 취미에 관해 물어보면 그때부터 약간의 난관이 시작됩니다.",
+        "내가 좋아하는 이유는 분명히 아는데 그것을 어디서부터 설명해야 할지 모르겠습니다. 상대방이 잘 모르는 분야라는 생각이 들면 설명을 덧붙이게 되고, 막상 말을 마치고 나면 가장 전달하고 싶었던 매력이 빠져 있기도 합니다.",
+        "특별히 남들과 다른 사고방식을 가진 사람이라기보다, 주변 사람들이 잘 모르는 취향과 다소 서툰 표현 방식을 함께 가진 사람입니다."
+      ],
+      "requires": {
+        "minLevels": {
+          "G": 3,
+          "C": 3,
+          "O": 3,
+          "A": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "archetypeExample",
+      "label": "이 유형의 대표 캐릭터 (가능한 모습)"
+    },
+    "sceneCandidates": [
+      {
+        "id": "GCOA.scene.01",
+        "text": "좋아하는 분야에 대한 이야기를 듣거나 읽는 건 익숙한데 직접 설명하는 건 어색함.",
+        "requires": {
+          "minLevels": {
+            "O": 2,
+            "A": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q18": 4,
+              "Q24": 4
+            },
+            {
+              "Q28": 4,
+              "Q32": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GCOA.scene.02",
+        "text": "취미가 뭐냐는 질문에 실제로는 할 말이 많지만 대답이 생각보다 짧게 나옴.",
+        "requires": {
+          "minLevels": {
+            "O": 2,
+            "A": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q20": 4
+            },
+            {
+              "Q28": 4,
+              "Q32": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GCOA.scene.03",
+        "text": "좋아하는 아티스트를 추천해 주고 싶은데 상대가 모르면 어디서부터 말해야 할지 고민됨.",
+        "requires": {
+          "minLevels": {
+            "O": 2,
+            "A": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q18": 4
+            },
+            {
+              "Q28": 4,
+              "Q32": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GCOA.scene.04",
+        "text": "고맙거나 반가운 마음이 있어도 실제 말투는 평소보다 딱딱해질 때가 있음.",
+        "requires": {
+          "minLevels": {
+            "A": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q32": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GCOA.scene.05",
+        "text": "사람들이 내가 무엇을 좋아하는지 알고 나면 생각보다 의외라는 반응을 보임.",
+        "requires": {
+          "minLevels": {
+            "C": 2,
+            "O": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q18": 4,
+              "Q20": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    ],
+    "charmPoints": [
+      {
+        "id": "GCOA.charm.01",
+        "text": "겉으로 드러나는 모습과 개인적으로 좋아하는 세계 사이의 차이입니다. 가까운 사람이 관심을 가지고 물어볼 때 발견되는 취향의 색깔이 매력이 될 수 있습니다.",
+        "requires": {
+          "minLevels": {
+            "G": 2,
+            "O": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      }
+    ],
+    "misunderstandingPoints": [
+      {
+        "id": "GCOA.misunderstanding.01",
+        "text": "표현이 담백하고 다소 어색하다는 이유로 취미생활이나 좋아하는 것이 없는 사람처럼 보일 수 있습니다. 실제 관심의 크기와 밖으로 전달되는 관심의 크기가 다를 수 있습니다.",
+        "requires": {
+          "minLevels": {
+            "G": 2,
+            "O": 2,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      }
+    ],
+    "realityCheck": {
+      "id": "GCOA.fact.01",
+      "text": "추천하고 싶은 작품은 머릿속에 많은데, 막상 추천해 달라고 하면 “그냥… 재밌어”로 끝날 때가 있음.",
+      "requires": {
+        "minLevels": {
+          "O": 3,
+          "A": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q18": 4,
+            "Q24": 4
+          },
+          {
+            "Q32": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterJoke"
+    },
+    "situations": {
+      "첫인상 vs 실제": {
+        "id": "GCOA.situation.firstImpression",
+        "text": "진중하고 다소 어색한 사람. 알고 보면 자신의 시간을 즐길 만한 취향이 있음.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "친구 관계": {
+        "id": "GCOA.situation.friendship",
+        "text": "취향을 공유할 기회가 생겼을 때 평소에는 드러나지 않던 모습이 발견됨.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "연애": {
+        "id": "GCOA.situation.romance",
+        "text": "좋아하는 작품이나 음악을 상대에게 소개하고 싶은데 표현 과정에서 머쓱해질 수 있음.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "직장": {
+        "id": "GCOA.situation.work",
+        "text": "취미 이야기를 할 기회가 생기기 전까지 동료들이 개인적인 관심사를 잘 모를 수 있음.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "단체 채팅방": {
+        "id": "GCOA.situation.groupChat",
+        "text": "좋아하는 콘텐츠를 공유하고도 어떤 설명을 붙여야 할지 고민함.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    },
+    "possibleQuotes": [
+      {
+        "id": "GCOA.quote.01",
+        "text": "너 원래 이런 거 좋아했어?",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GCOA.quote.02",
+        "text": "그거 얘기할 때 갑자기 진심이네.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GCOA.quote.03",
+        "text": "좀 더 설명해 봐, 궁금한데.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    ]
+  },
+  "LCOR": {
+    "code": "LCOR",
+    "name": "덕질하는 분위기 메이커",
+    "group": "CO",
+    "color": "#6483B1",
+    "traits": [
+      "장난형",
+      "보편형",
+      "마이너취향형",
+      "자연형"
+    ],
+    "catchphrase": {
+      "strong": {
+        "id": "LCOR.headline.strong",
+        "text": "일반인 친구들 사이에서는 덕후, 덕후 친구들 사이에서는 생활형 예능캐.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "C": 2,
+            "O": 3,
+            "R": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "characterCopy"
+      },
+      "fallback": {
+        "id": "LCOR.headline.fallback",
+        "text": "일상적인 장난기와 개인적인 취향의 조합.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "O": 2
+          }
+        },
+        "displayMode": "characterCopy"
+      }
+    },
+    "baseDescription": {
+      "paragraphs": [
+        "당신과 함께 지내다 보면 사람들은 굉장히 익숙한 방식으로 농담하고 장난치는 사람이라고 느낄 수 있습니다. 일상적으로 공감하는 부분이 많고, 친구가 던진 말을 재미있게 받아치기도 합니다.",
+        "그런데 개인적인 취향의 영역에 들어가면 이야기가 달라집니다. 잘 알려지지 않은 음악이나 작품, 특정 게임이나 서브컬처 등 주변에서 쉽게 접하지 않는 것들을 즐깁니다.",
+        "흥미로운 점은 그런 취향을 다른 사람들과의 일상적인 관계에 비교적 자연스럽게 섞을 수 있다는 것입니다. 상대방이 자신의 취향을 모르는 상황 자체를 장난의 소재로 삼기도 합니다.",
+        "마이너한 취향을 즐긴다고 해서 다른 사람들과 사고방식이나 반응이 크게 다른 것은 아닙니다. 취향 이야기를 제외하면 평범한 일상에서도 얼마든지 공통의 재미를 발견할 수 있습니다.",
+        "특정 문화에 대한 애정과 일상적인 유쾌함이 함께 존재하는 사람입니다."
+      ],
+      "requires": {
+        "minLevels": {
+          "L": 3,
+          "C": 3,
+          "O": 3,
+          "R": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "archetypeExample",
+      "label": "이 유형의 대표 캐릭터 (가능한 모습)"
+    },
+    "sceneCandidates": [
+      {
+        "id": "LCOR.scene.01",
+        "text": "친구들이 이해할 만한 일상적인 소재로도 충분히 재미있게 놀 수 있음.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "C": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q01": 4,
+              "Q05": 4
+            },
+            {
+              "Q15": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LCOR.scene.02",
+        "text": "좋아하는 작품을 이야기하면 모르는 친구가 많아서 일단 간단하게 소개함.",
+        "requires": {
+          "minLevels": {
+            "O": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q18": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LCOR.scene.03",
+        "text": "내가 좋아하는 분야의 콘텐츠와 친구들이 보내는 대중적인 밈을 모두 즐길 때가 있음.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "O": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q24": 4
+            },
+            {
+              "Q03": 4,
+              "Q05": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LCOR.scene.04",
+        "text": "친구에게 취향을 들켰을 때 그 상황 자체를 장난거리로 삼기도 함.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "O": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q18": 4,
+              "Q20": 4
+            },
+            {
+              "Q01": 4,
+              "Q07": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LCOR.scene.05",
+        "text": "일상적인 대화에 농담을 섞듯 좋아하는 것에 관해서도 재미있게 표현하고 싶어 함.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "O": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q01": 4,
+              "Q07": 4
+            },
+            {
+              "Q18": 4,
+              "Q24": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    ],
+    "charmPoints": [
+      {
+        "id": "LCOR.charm.01",
+        "text": "익숙하고 유쾌한 캐릭터에 자신만의 취향이 더해져 여러 모습을 발견할 수 있다는 점입니다. 당신이 재미있게 소개해 준 콘텐츠에 다른 사람이 관심을 가지게 될 수도 있습니다.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "C": 2,
+            "O": 3,
+            "R": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      }
+    ],
+    "misunderstandingPoints": [
+      {
+        "id": "LCOR.misunderstanding.01",
+        "text": "평소의 장난스러운 캐릭터 때문에 개인적인 취향에 얼마나 애정이 있는지 상대가 잘 모를 수 있습니다. 농담처럼 이야기한 취향이 사실은 꽤 오랫동안 즐겨온 것일 수도 있습니다.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "O": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      }
+    ],
+    "realityCheck": {
+      "id": "LCOR.fact.01",
+      "text": "친구들이 보는 내 이미지와 내가 실제로 소비하는 콘텐츠의 장르가 다름.",
+      "requires": {
+        "minLevels": {
+          "C": 3,
+          "O": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q15": 4
+          },
+          {
+            "Q18": 4,
+            "Q24": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterJoke"
+    },
+    "situations": {
+      "첫인상 vs 실제": {
+        "id": "LCOR.situation.firstImpression",
+        "text": "일상적인 농담을 즐기는 친근한 사람. 알고 보면 취향에서 반전이 나타남.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "친구 관계": {
+        "id": "LCOR.situation.friendship",
+        "text": "취향이 다른 친구와도 일상적인 장난을 즐기고, 관심사가 같은 친구와는 또 다른 재미를 공유함.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "연애": {
+        "id": "LCOR.situation.romance",
+        "text": "서로 장난을 주고받다가 자신이 좋아하는 문화나 콘텐츠를 자연스럽게 소개함.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "직장": {
+        "id": "LCOR.situation.work",
+        "text": "동료들과 익숙한 농담을 주고받지만 퇴근 후에는 전혀 다른 문화생활을 즐길 수 있음.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "단체 채팅방": {
+        "id": "LCOR.situation.groupChat",
+        "text": "평범한 일상 드립 사이에 가끔 본인 취향의 콘텐츠가 섞여 들어옴.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    },
+    "possibleQuotes": [
+      {
+        "id": "LCOR.quote.01",
+        "text": "너 덕후였어? 몰랐는데.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LCOR.quote.02",
+        "text": "네가 이야기하니까 재미있어 보이네.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LCOR.quote.03",
+        "text": "너는 진짜 별걸 다 안다.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    ]
+  },
+  "LCOA": {
+    "code": "LCOA",
+    "name": "머쓱한 덕후 개그캐",
+    "group": "CO",
+    "color": "#6483B1",
+    "traits": [
+      "장난형",
+      "보편형",
+      "마이너취향형",
+      "뚝딱형"
+    ],
+    "catchphrase": {
+      "strong": {
+        "id": "LCOA.headline.strong",
+        "text": "재미있는 걸 공유하고 싶었을 뿐인데 어느 순간 혼자 설명하고 있음.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "characterCopy"
+      },
+      "fallback": {
+        "id": "LCOA.headline.fallback",
+        "text": "취향과 장난기, 조금 서툰 표현이 만나는 순간.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "O": 2,
+            "A": 2
+          }
+        },
+        "displayMode": "characterCopy"
+      }
+    },
+    "baseDescription": {
+      "paragraphs": [
+        "친구들과 농담하고 재미있는 것을 공유하는 일이 즐겁습니다. 기본적으로 다른 사람들과 생각이나 감정이 크게 다르지 않아서 일상적인 이야기를 나누는 데에도 공감할 부분이 많습니다.",
+        "여기에 자신만의 마이너한 취향이 더해집니다. 좋아하는 작품이나 콘텐츠 안에는 재미있는 장면과 밈이 많고, 발견한 재미를 주변 사람들과 공유하고 싶어지기도 합니다.",
+        "그런데 실제로 말이나 행동으로 표현하는 과정에서는 생각했던 것만큼 매끄럽게 전달되지 않을 수 있습니다.",
+        "내가 아는 콘텐츠의 재미있는 장면을 장난스럽게 설명하다가 앞뒤 맥락이 꼬이거나, 상대방이 모르겠다는 반응을 보이자 점점 설명이 길어지기도 합니다.",
+        "이 유형의 핵심은 사고방식 자체가 유별나다기보다, 장난기와 취향의 차이, 표현의 어색함이 결합하면서 만들어지는 캐릭터라는 점입니다."
+      ],
+      "requires": {
+        "minLevels": {
+          "L": 3,
+          "C": 3,
+          "O": 3,
+          "A": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "archetypeExample",
+      "label": "이 유형의 대표 캐릭터 (가능한 모습)"
+    },
+    "sceneCandidates": [
+      {
+        "id": "LCOA.scene.01",
+        "text": "재미있다고 생각한 콘텐츠를 친구에게 보여줬는데 먼저 작품 설명부터 해야 함.",
+        "requires": {
+          "minLevels": {
+            "O": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q18": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LCOA.scene.02",
+        "text": "내가 즐기는 밈을 인용했는데 반응이 없어서 맥락을 덧붙임.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "O": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q18": 4,
+              "Q24": 4
+            },
+            {
+              "Q01": 4,
+              "Q07": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LCOA.scene.03",
+        "text": "친구들과 장난치는 건 좋아하지만 말할 타이밍을 놓치면 갑자기 머쓱해짐.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "A": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q01": 4,
+              "Q07": 4
+            },
+            {
+              "Q28": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LCOA.scene.04",
+        "text": "좋아하는 이야기를 할 때 본래 의도했던 말과 실제로 나온 말이 조금 다름.",
+        "requires": {
+          "minLevels": {
+            "O": 2,
+            "A": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q18": 4,
+              "Q24": 4
+            },
+            {
+              "Q32": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LCOA.scene.05",
+        "text": "친구가 내 취향에 관심을 보여주면 재미있게 설명해 주고 싶은 마음이 생김.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "O": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q01": 4,
+              "Q07": 4
+            },
+            {
+              "Q18": 4,
+              "Q24": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    ],
+    "charmPoints": [
+      {
+        "id": "LCOA.charm.01",
+        "text": "좋아하는 것을 즐기는 모습과 장난기, 의도하지 않은 허술함에서 친근한 재미가 나타날 수 있습니다. 취향 이야기를 이해하는 사람에게는 더 많은 캐릭터가 발견될 수 있습니다.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "O": 2,
+            "A": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      }
+    ],
+    "misunderstandingPoints": [
+      {
+        "id": "LCOA.misunderstanding.01",
+        "text": "좋아하는 것을 함께 즐기고 싶었던 것뿐인데 표현이 어색하거나 상대가 맥락을 모르면 지나치게 열정적인 사람으로 보일 수 있습니다.",
+        "requires": {
+          "minLevels": {
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      }
+    ],
+    "realityCheck": {
+      "id": "LCOA.fact.01",
+      "text": "친구를 웃기려고 밈을 꺼냈는데 정신 차려 보니 세계관 입문 강의를 하고 있음.",
+      "requires": {
+        "minLevels": {
+          "L": 3,
+          "O": 3,
+          "A": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q01": 4,
+            "Q07": 4
+          },
+          {
+            "Q18": 4,
+            "Q24": 4
+          },
+          {
+            "Q28": 4,
+            "Q32": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterJoke"
+    },
+    "situations": {
+      "첫인상 vs 실제": {
+        "id": "LCOA.situation.firstImpression",
+        "text": "장난기와 어색함이 함께 느껴짐. 친해지면 자신만의 취향이 또 다른 캐릭터로 드러남.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "친구 관계": {
+        "id": "LCOA.situation.friendship",
+        "text": "공통된 일상 이야기로도 재미있게 놀지만, 취향 관련 농담은 전달에 시간이 걸릴 수 있음.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "연애": {
+        "id": "LCOA.situation.romance",
+        "text": "좋아하는 콘텐츠를 소개하고 재미있는 모습을 보여주려다가 스스로 머쓱해질 수 있음.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "직장": {
+        "id": "LCOA.situation.work",
+        "text": "평소에는 동료들과 익숙한 이야기를 하다가 취미 이야기가 나오면 새로운 모습이 발견됨.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "단체 채팅방": {
+        "id": "LCOA.situation.groupChat",
+        "text": "재미있는 콘텐츠를 공유한 뒤 친구들이 이해할 수 있도록 설명을 추가하는 경우가 있음.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    },
+    "possibleQuotes": [
+      {
+        "id": "LCOA.quote.01",
+        "text": "너 지금 되게 신났지?",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LCOA.quote.02",
+        "text": "미안한데 그 밈 나만 몰라?",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LCOA.quote.03",
+        "text": "아 진짜 너 왜 이렇게 뚝딱거려ㅋㅋ.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    ]
+  },
+  "GUMR": {
+    "code": "GUMR",
+    "name": "태연한 마이웨이",
+    "group": "UM",
+    "color": "#BA8B50",
+    "traits": [
+      "진중형",
+      "독특형",
+      "대중취향형",
+      "자연형"
+    ],
+    "catchphrase": {
+      "strong": {
+        "id": "GUMR.headline.strong",
+        "text": "아무도 예상하지 못한 말을 아무렇지도 않게 함.",
+        "requires": {
+          "minLevels": {
+            "G": 2,
+            "U": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true,
+          "questionRequirements": {
+            "Q10": 4
+          }
+        },
+        "displayMode": "characterCopy"
+      },
+      "fallback": {
+        "id": "GUMR.headline.fallback",
+        "text": "차분함 속에서 발견되는 자신만의 관점.",
+        "requires": {
+          "minLevels": {
+            "G": 2,
+            "U": 2
+          }
+        },
+        "displayMode": "characterCopy"
+      }
+    },
+    "baseDescription": {
+      "paragraphs": [
+        "당신의 독특함은 처음 만났을 때부터 강렬하게 드러나기보다는 대화를 나누다가 어느 순간 발견될 수 있습니다.",
+        "겉으로는 차분하고 자연스럽습니다. 주변 사람들이 좋아하는 콘텐츠도 잘 즐기고, 특별히 마이너한 취향을 가지고 있지 않을 수 있습니다.",
+        "그런데 다 같이 같은 이야기를 하다가 갑자기 다른 사람들은 한 번도 생각해 보지 않았던 관점을 꺼냅니다. 모두가 당연하게 받아들인 상황에서 혼자 다른 부분이 궁금해지기도 합니다.",
+        "여기서 중요한 것은 장난으로 그러는 것이 아니라는 점입니다. 당신에게는 실제로 그렇게 생각하는 것이 자연스럽고, 그것을 표현하는 방식도 특별히 어색하지 않습니다.",
+        "다른 사람은 놀라거나 웃는데 정작 당신은 무엇이 그렇게 놀랍거나 웃긴지 이해하지 못할 때도 있습니다. 당신의 캐릭터를 특별하게 만드는 것은 바로 이 태연함입니다."
+      ],
+      "requires": {
+        "minLevels": {
+          "G": 3,
+          "U": 3,
+          "M": 3,
+          "R": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "archetypeExample",
+      "label": "이 유형의 대표 캐릭터 (가능한 모습)"
+    },
+    "sceneCandidates": [
+      {
+        "id": "GUMR.scene.01",
+        "text": "진지하게 내 생각을 이야기했는데 상대가 갑자기 웃거나 놀람.",
+        "requires": {
+          "minLevels": {
+            "G": 2,
+            "U": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q10": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GUMR.scene.02",
+        "text": "다 같이 같은 일을 겪었는데 나는 전혀 다른 부분이 인상 깊었음.",
+        "requires": {
+          "minLevels": {
+            "U": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q14": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GUMR.scene.03",
+        "text": "주변에서는 특이하다고 하는 생활 방식이 나에게는 너무 자연스러움.",
+        "requires": {
+          "minLevels": {
+            "U": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q12": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GUMR.scene.04",
+        "text": "좋아하는 음악이나 영화는 남들과 크게 다르지 않은데 감상은 조금 다름.",
+        "requires": {
+          "minLevels": {
+            "U": 2,
+            "M": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q16": 4
+            },
+            {
+              "Q17": 4,
+              "Q21": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GUMR.scene.05",
+        "text": "굳이 재미있는 말을 하려고 하지 않았는데 내 반응 자체가 재미있다고 함.",
+        "requires": {
+          "minLevels": {
+            "G": 2,
+            "U": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q10": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    ],
+    "charmPoints": [
+      {
+        "id": "GUMR.charm.01",
+        "text": "예상하지 못한 관점과 태연한 표현 사이의 대비입니다. 자신의 독특함을 강조하려고 애쓰지 않아도 함께 이야기하다 보면 신선한 캐릭터가 발견됩니다.",
+        "requires": {
+          "minLevels": {
+            "U": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      }
+    ],
+    "misunderstandingPoints": [
+      {
+        "id": "GUMR.misunderstanding.01",
+        "text": "당신에게는 자연스러운 판단이나 감정적 반응이 상대에게는 이해하기 어려울 수 있습니다. 서로 공감하는 지점이 다를 때 상대는 내가 일부러 반대하거나 무심하게 반응한다고 느낄 수 있습니다.",
+        "requires": {
+          "minLevels": {
+            "U": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      }
+    ],
+    "realityCheck": {
+      "id": "GUMR.fact.01",
+      "text": "장난친 것도 아닌데 주변에서 웃음. 정작 나는 뭐가 웃긴지 모르겠음.",
+      "requires": {
+        "minLevels": {
+          "G": 3,
+          "U": 3,
+          "R": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q10": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterJoke"
+    },
+    "situations": {
+      "첫인상 vs 실제": {
+        "id": "GUMR.situation.firstImpression",
+        "text": "처음에는 차분하고 익숙해 보임. 대화를 나누다 보면 사고방식의 독특함이 발견됨.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "친구 관계": {
+        "id": "GUMR.situation.friendship",
+        "text": "다 같이 비슷한 취미를 즐기면서도 혼자 예상하지 못한 의견을 내놓을 수 있음.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "연애": {
+        "id": "GUMR.situation.romance",
+        "text": "데이트 자체는 평범하게 즐기지만 상황을 해석하거나 감정을 느끼는 지점이 상대와 다를 수 있음.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "직장": {
+        "id": "GUMR.situation.work",
+        "text": "일상적인 논의에서 다른 사람들이 고려하지 않은 부분에 주목하기도 함.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "단체 채팅방": {
+        "id": "GUMR.situation.groupChat",
+        "text": "모두가 같은 이야기를 하고 있는데 진지하게 다른 관점의 댓글을 남김.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    },
+    "possibleQuotes": [
+      {
+        "id": "GUMR.quote.01",
+        "text": "너 진짜 생각하는 게 다르다.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GUMR.quote.02",
+        "text": "그걸 어떻게 그렇게 받아들이지?",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GUMR.quote.03",
+        "text": "근데 왜 그렇게 태연해?",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    ]
+  },
+  "GUMA": {
+    "code": "GUMA",
+    "name": "다른 주파수의 진지파",
+    "group": "UM",
+    "color": "#BA8B50",
+    "traits": [
+      "진중형",
+      "독특형",
+      "대중취향형",
+      "뚝딱형"
+    ],
+    "catchphrase": {
+      "strong": {
+        "id": "GUMA.headline.strong",
+        "text": "같은 대화에 참여했는데 혼자 다른 결론에 도착해 있음.",
+        "requires": {
+          "minLevels": {
+            "G": 2,
+            "U": 3,
+            "A": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "characterCopy"
+      },
+      "fallback": {
+        "id": "GUMA.headline.fallback",
+        "text": "자신만의 관점과 진중한 분위기.",
+        "requires": {
+          "minLevels": {
+            "G": 2,
+            "U": 2
+          }
+        },
+        "displayMode": "characterCopy"
+      }
+    },
+    "baseDescription": {
+      "paragraphs": [
+        "당신은 다른 사람들과 비슷한 콘텐츠를 즐기고 비슷한 일상을 보내면서도, 같은 상황을 받아들이는 방식에서는 종종 다른 모습을 보입니다.",
+        "모두가 한 가지 부분에 주목하고 있을 때 혼자 다른 부분이 궁금해집니다. 사람들이 별생각 없이 넘기는 일에 자신만의 판단 기준이 작동하기도 합니다.",
+        "머릿속에서는 나름대로 생각의 흐름이 이어져 있지만, 그것을 실제로 전달하는 과정에서 어려움이 생길 때가 있습니다.",
+        "본인에게는 당연하게 이어지는 생각인데 상대방은 중간 과정이 생략된 것처럼 느낍니다. 설명을 덧붙이려다가 말의 타이밍을 놓치거나 평소보다 말투가 더 딱딱해질 수도 있습니다.",
+        "장난으로 엉뚱한 말을 하는 것이 아니라 진심으로 다른 관점을 가지고 있고, 그 관점을 표현하는 과정에서도 약간의 간극이 생길 수 있는 캐릭터입니다."
+      ],
+      "requires": {
+        "minLevels": {
+          "G": 3,
+          "U": 3,
+          "M": 3,
+          "A": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "archetypeExample",
+      "label": "이 유형의 대표 캐릭터 (가능한 모습)"
+    },
+    "sceneCandidates": [
+      {
+        "id": "GUMA.scene.01",
+        "text": "여럿이 같은 이야기를 듣고 나서 나만 다른 부분에 궁금증이 생김.",
+        "requires": {
+          "minLevels": {
+            "U": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q14": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GUMA.scene.02",
+        "text": "진지하게 질문했는데 상대가 왜 갑자기 그런 질문을 하냐고 반응함.",
+        "requires": {
+          "minLevels": {
+            "G": 2,
+            "U": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q10": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GUMA.scene.03",
+        "text": "머릿속에는 이유가 있었는데 설명하다 보니 상대가 더 헷갈려 함.",
+        "requires": {
+          "minLevels": {
+            "U": 2,
+            "A": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q10": 4
+            },
+            {
+              "Q32": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GUMA.scene.04",
+        "text": "다른 사람들이 느낀 감정과 내가 실제로 느낀 감정이 다를 때가 있음.",
+        "requires": {
+          "minLevels": {
+            "U": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q16": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GUMA.scene.05",
+        "text": "하고 싶은 말이 생겼는데 어떻게 표현해야 할지 고민하다가 대화가 넘어감.",
+        "requires": {
+          "minLevels": {
+            "A": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q28": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    ],
+    "charmPoints": [
+      {
+        "id": "GUMA.charm.01",
+        "text": "남들이 익숙하게 생각하는 상황에서도 자신만의 관점을 가지고 있다는 점입니다. 그 사고방식을 이해하는 사람에게는 예상하지 못한 이야기와 해석을 발견하는 재미가 있을 수 있습니다.",
+        "requires": {
+          "minLevels": {
+            "U": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      }
+    ],
+    "misunderstandingPoints": [
+      {
+        "id": "GUMA.misunderstanding.01",
+        "text": "관점의 차이와 표현의 어색함이 동시에 드러나면 상대가 당신의 의도를 파악하기 어려울 수 있습니다. 본인은 진지하게 설명한 것인데 상대방은 맥락을 잘못 이해하거나 일부러 특이한 이야기를 한다고 생각할 수도 있습니다.",
+        "requires": {
+          "minLevels": {
+            "U": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      }
+    ],
+    "realityCheck": {
+      "id": "GUMA.fact.01",
+      "text": "내 머릿속에서는 A에서 B로 완벽하게 연결됐는데 남들은 갑자기 왜 B가 나왔는지 모름.",
+      "requires": {
+        "minLevels": {
+          "U": 3,
+          "A": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q10": 4
+          },
+          {
+            "Q28": 4,
+            "Q32": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterJoke"
+    },
+    "situations": {
+      "첫인상 vs 실제": {
+        "id": "GUMA.situation.firstImpression",
+        "text": "다소 진지하고 어려운 인상. 취향은 익숙한데 생각을 나누다 보면 예상하지 못한 부분이 있음.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "친구 관계": {
+        "id": "GUMA.situation.friendship",
+        "text": "다 같이 이야기를 나누다가 자신만의 독특한 의견을 꺼내고 설명할 일이 생김.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "연애": {
+        "id": "GUMA.situation.romance",
+        "text": "상대와 다르게 해석한 상황을 설명하려다가 서로의 맥락을 맞추는 데 시간이 걸릴 수 있음.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "직장": {
+        "id": "GUMA.situation.work",
+        "text": "논의 중 다른 부분에 주목하지만 이를 적절한 타이밍에 전달하는 것이 쉽지 않을 때가 있음.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "단체 채팅방": {
+        "id": "GUMA.situation.groupChat",
+        "text": "다른 사람들이 지나친 부분에 대해 뒤늦게 진지한 질문을 남기기도 함.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    },
+    "possibleQuotes": [
+      {
+        "id": "GUMA.quote.01",
+        "text": "잠깐만, 어떻게 그 결론이 나온 거야?",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GUMA.quote.02",
+        "text": "너 지금 진심으로 하는 말이지?",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GUMA.quote.03",
+        "text": "너는 좀 알다가도 모르겠어.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    ]
+  },
+  "LUMR": {
+    "code": "LUMR",
+    "name": "예측불허 드립러",
+    "group": "UM",
+    "color": "#BA8B50",
+    "traits": [
+      "장난형",
+      "독특형",
+      "대중취향형",
+      "자연형"
+    ],
+    "catchphrase": {
+      "strong": {
+        "id": "LUMR.headline.strong",
+        "text": "같은 소재를 줬는데 혼자 다른 장르의 결과물을 만들어냄.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "R": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "characterCopy"
+      },
+      "fallback": {
+        "id": "LUMR.headline.fallback",
+        "text": "장난기와 독특한 생각의 조합.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "U": 2
+          }
+        },
+        "displayMode": "characterCopy"
+      }
+    },
+    "baseDescription": {
+      "paragraphs": [
+        "친구들과 일상적인 소재를 가지고 장난을 즐긴다는 점에서는 생활형 분위기 메이커와 비슷합니다.",
+        "하지만 당신의 농담은 사람들이 예상하는 방향에서 조금씩 벗어날 때가 많습니다.",
+        "같은 밈을 보고도 혼자 전혀 다른 비유가 떠오르고, 평범한 대화의 흐름에서 아무도 예상하지 못한 연결을 만들어냅니다. 사람들이 흔히 하는 말이나 행동을 자신만의 관점에서 해석하는 과정 자체가 농담의 소재가 되기도 합니다.",
+        "그리고 그런 말을 너무나 자연스럽게 꺼내기 때문에 엉뚱함이 더 강하게 느껴집니다.",
+        "취향 자체는 꽤 대중적일 수 있습니다. 같은 영화를 보고, 같은 음악을 듣고, 같은 음식을 좋아하지만 그것을 받아들이고 표현하는 방식에 자신만의 개성이 묻어납니다.",
+        "주변 사람들에게 재미있게 느껴지는 방식은 단순히 농담이 많아서라기보다는 다음에 어떤 반응이 나올지 예상하기 어렵기 때문일 수 있습니다."
+      ],
+      "requires": {
+        "minLevels": {
+          "L": 3,
+          "U": 3,
+          "M": 3,
+          "R": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "archetypeExample",
+      "label": "이 유형의 대표 캐릭터 (가능한 모습)"
+    },
+    "sceneCandidates": [
+      {
+        "id": "LUMR.scene.01",
+        "text": "친구가 평범한 말을 했는데 전혀 다른 방향의 비유나 농담이 떠오름.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "U": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q01": 4,
+              "Q07": 4
+            },
+            {
+              "Q10": 4,
+              "Q14": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LUMR.scene.02",
+        "text": "다 같이 아는 콘텐츠를 보고 혼자 다른 부분에 꽂혀서 장난을 만듦.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "U": 2,
+            "M": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q01": 4,
+              "Q05": 4
+            },
+            {
+              "Q14": 4
+            },
+            {
+              "Q21": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LUMR.scene.03",
+        "text": "내가 만든 농담을 듣고 친구들이 어떻게 그런 생각을 하냐고 물어봄.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "U": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q01": 4,
+              "Q07": 4
+            },
+            {
+              "Q10": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LUMR.scene.04",
+        "text": "엉뚱한 말을 하면서도 굳이 민망해하거나 어색해하지 않음.",
+        "requires": {
+          "minLevels": {
+            "U": 2,
+            "R": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q10": 4
+            },
+            {
+              "Q27": 4,
+              "Q31": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LUMR.scene.05",
+        "text": "사람들이 많이 즐기는 콘텐츠에서도 남들과 조금 다른 재미를 발견함.",
+        "requires": {
+          "minLevels": {
+            "U": 2,
+            "M": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q14": 4,
+              "Q16": 4
+            },
+            {
+              "Q21": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    ],
+    "charmPoints": [
+      {
+        "id": "LUMR.charm.01",
+        "text": "일상적인 소재를 자기만의 방식으로 바라보고 장난스럽게 표현한다는 점입니다. 유머 코드와 관점이 잘 맞는 사람에게는 다음 반응을 기대하게 만드는 재미가 있을 수 있습니다.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      }
+    ],
+    "misunderstandingPoints": [
+      {
+        "id": "LUMR.misunderstanding.01",
+        "text": "사고의 연결 방식이나 유머 코드가 다른 사람에게는 장난의 맥락이 이해되지 않을 수 있습니다. 자신에게 자연스러운 농담이 상대에게는 갑작스럽거나 엉뚱한 말로 느껴질 수도 있습니다.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      }
+    ],
+    "realityCheck": {
+      "id": "LUMR.fact.01",
+      "text": "남들이 A에서 B로 가는 동안 혼자 갑자기 Z로 갔는데, 그걸 너무 자연스럽게 말함.",
+      "requires": {
+        "minLevels": {
+          "L": 3,
+          "U": 3,
+          "R": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q01": 4,
+            "Q05": 4
+          },
+          {
+            "Q10": 4
+          },
+          {
+            "Q27": 4,
+            "Q31": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterJoke"
+    },
+    "situations": {
+      "첫인상 vs 실제": {
+        "id": "LUMR.situation.firstImpression",
+        "text": "유쾌하고 자연스러운 사람. 대화를 이어갈수록 유머의 방향이 예상 밖이라는 점이 발견됨.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "친구 관계": {
+        "id": "LUMR.situation.friendship",
+        "text": "평범한 일상 에피소드에 자신만의 해석을 붙여 새로운 농담을 만들어냄.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "연애": {
+        "id": "LUMR.situation.romance",
+        "text": "평범한 장난 대신 상대가 전혀 예상하지 못한 방식으로 놀리거나 표현하기도 함.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "직장": {
+        "id": "LUMR.situation.work",
+        "text": "익숙한 대화 소재에서 남들과 다른 재미를 찾아내며 가볍게 표현함.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "단체 채팅방": {
+        "id": "LUMR.situation.groupChat",
+        "text": "모두가 예상했던 답장 대신 뜻밖의 비유나 반응을 남김.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    },
+    "possibleQuotes": [
+      {
+        "id": "LUMR.quote.01",
+        "text": "아니 대체 어떻게 그런 드립이 나오는 거야?",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LUMR.quote.02",
+        "text": "너는 진짜 희한하게 웃겨.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LUMR.quote.03",
+        "text": "예상했는데도 또 예상 밖이네.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    ]
+  },
+  "LUMA": {
+    "code": "LUMA",
+    "name": "돌발 드립 뚝딱이",
+    "group": "UM",
+    "color": "#BA8B50",
+    "traits": [
+      "장난형",
+      "독특형",
+      "대중취향형",
+      "뚝딱형"
+    ],
+    "catchphrase": {
+      "strong": {
+        "id": "LUMA.headline.strong",
+        "text": "무슨 드립이 나올지도 모르겠는데, 그 드립이 어떻게 끝날지도 모르겠음.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "characterCopy"
+      },
+      "fallback": {
+        "id": "LUMA.headline.fallback",
+        "text": "장난기와 독특한 사고, 조금 서툰 표현.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "U": 2,
+            "A": 2
+          }
+        },
+        "displayMode": "characterCopy"
+      }
+    },
+    "baseDescription": {
+      "paragraphs": [
+        "당신에게는 다른 사람들이 쉽게 떠올리지 않는 재미있는 생각이 생길 때가 있습니다. 평범한 이야기에서도 혼자 엉뚱한 방향의 연결이 만들어지고, 그것을 장난으로 표현하고 싶어집니다.",
+        "좋아하는 콘텐츠나 문화가 꼭 마이너한 것은 아닙니다. 친구들이 즐기는 예능이나 드라마도 함께 즐길 수 있습니다. 다만 무엇을 웃기다고 느끼는지, 그 소재를 어떻게 해석하는지에 차이가 있을 수 있습니다.",
+        "여기에 표현의 어색함까지 더해집니다.",
+        "나름 재미있다고 생각한 농담을 꺼냈는데 말이 꼬이거나, 타이밍이 살짝 엇나가거나, 상대방의 반응을 보고 갑자기 머쓱해지는 경우가 있습니다.",
+        "LCMA의 재미가 익숙한 농담을 실행하는 과정에서 발생하는 허술함이라면, LUMA는 농담의 발상부터 예상 밖이고 전달 과정에서도 예상하지 못한 일이 생긴다는 점에서 차이가 있습니다."
+      ],
+      "requires": {
+        "minLevels": {
+          "L": 3,
+          "U": 3,
+          "M": 3,
+          "A": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "archetypeExample",
+      "label": "이 유형의 대표 캐릭터 (가능한 모습)"
+    },
+    "sceneCandidates": [
+      {
+        "id": "LUMA.scene.01",
+        "text": "평범한 대화를 듣다가 혼자 생각이 다른 방향으로 튐.",
+        "requires": {
+          "minLevels": {
+            "U": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q10": 4,
+              "Q14": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LUMA.scene.02",
+        "text": "갑자기 떠오른 장난스러운 말을 꺼냈는데 친구들이 맥락을 바로 이해하지 못함.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "U": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q01": 4,
+              "Q07": 4
+            },
+            {
+              "Q10": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LUMA.scene.03",
+        "text": "농담을 치기 전에 이미 내가 먼저 웃긴 경우가 있음.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "U": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q01": 4,
+              "Q07": 4
+            },
+            {
+              "Q14": 4,
+              "Q16": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LUMA.scene.04",
+        "text": "말을 자연스럽게 이어가고 싶었는데 표현이 꼬이면서 본인이 더 머쓱해짐.",
+        "requires": {
+          "minLevels": {
+            "A": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q32": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LUMA.scene.05",
+        "text": "다 같이 보는 콘텐츠에서도 웃기는 포인트가 다른 사람들과 조금 다름.",
+        "requires": {
+          "minLevels": {
+            "U": 2,
+            "M": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q14": 4,
+              "Q16": 4
+            },
+            {
+              "Q21": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    ],
+    "charmPoints": [
+      {
+        "id": "LUMA.charm.01",
+        "text": "발상과 표현 양쪽에서 예상하지 못한 캐릭터가 발견된다는 점입니다. 당신과 결이 맞는 친구에게는 계획된 재미와 의도하지 않은 재미가 모두 매력으로 느껴질 수 있습니다.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      }
+    ],
+    "misunderstandingPoints": [
+      {
+        "id": "LUMA.misunderstanding.01",
+        "text": "농담의 관점과 표현 방식이 동시에 낯설게 느껴지면, 상대가 장난을 친 것인지 진지한 말을 한 것인지 헷갈릴 수 있습니다.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      }
+    ],
+    "realityCheck": {
+      "id": "LUMA.fact.01",
+      "text": "드립을 수습하려고 한 말이 또 다른 돌발 상황의 시작이 될 때가 있음.",
+      "requires": {
+        "minLevels": {
+          "L": 3,
+          "U": 3,
+          "A": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q01": 4,
+            "Q07": 4
+          },
+          {
+            "Q10": 4
+          },
+          {
+            "Q28": 4,
+            "Q32": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterJoke"
+    },
+    "situations": {
+      "첫인상 vs 실제": {
+        "id": "LUMA.situation.firstImpression",
+        "text": "유쾌하지만 다소 엉뚱하고 어색한 인상. 친해지면 특유의 흐름이 하나의 캐릭터로 느껴짐.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "친구 관계": {
+        "id": "LUMA.situation.friendship",
+        "text": "친구들이 예상하지 못한 이야기와 그 이야기를 전달하다 벌어진 해프닝이 재미있는 기억으로 남음.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "연애": {
+        "id": "LUMA.situation.romance",
+        "text": "장난스럽게 다가가려던 표현이 예상 밖의 방향으로 흘러가 상대가 당황할 수 있음.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "직장": {
+        "id": "LUMA.situation.work",
+        "text": "가벼운 대화에서 독특한 농담이 떠올랐지만 표현 타이밍이나 말투가 어긋날 수 있음.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "단체 채팅방": {
+        "id": "LUMA.situation.groupChat",
+        "text": "아무도 예상하지 못한 이야기를 꺼냈다가 반응을 보고 설명을 추가함.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    },
+    "possibleQuotes": [
+      {
+        "id": "LUMA.quote.01",
+        "text": "갑자기 왜 그 얘기가 나와?",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LUMA.quote.02",
+        "text": "너 혼자 되게 재미있어한다ㅋㅋ.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LUMA.quote.03",
+        "text": "뭔가 이상한데 계속 웃겨.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    ]
+  },
+  "GUOR": {
+    "code": "GUOR",
+    "name": "고요한 독립 행성",
+    "group": "UO",
+    "color": "#9874B2",
+    "traits": [
+      "진중형",
+      "독특형",
+      "마이너취향형",
+      "자연형"
+    ],
+    "catchphrase": {
+      "strong": {
+        "id": "GUOR.headline.strong",
+        "text": "남들은 자기만의 세계가 있다고 하는데 나한테는 그냥 일상임.",
+        "requires": {
+          "minLevels": {
+            "G": 2,
+            "U": 3,
+            "O": 3,
+            "R": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "characterCopy"
+      },
+      "fallback": {
+        "id": "GUOR.headline.fallback",
+        "text": "사고방식과 취향에서 발견되는 자신만의 결.",
+        "requires": {
+          "minLevels": {
+            "U": 2,
+            "O": 2
+          }
+        },
+        "displayMode": "characterCopy"
+      }
+    },
+    "baseDescription": {
+      "paragraphs": [
+        "당신과 대화를 나누거나 취향을 알아가다 보면 다른 사람들은 하나의 일관된 분위기를 느낄 수 있습니다.",
+        "평범한 상황을 바라보는 관점에서 자신만의 결이 드러나고, 개인적으로 즐기는 음악이나 작품, 문화생활에서도 주변 사람들과 다른 부분이 발견됩니다.",
+        "그런데 그것을 특별히 재미있게 포장하거나 독특한 사람처럼 보이려고 노력하는 느낌은 크지 않습니다. 자신이 좋아하는 것과 생각하는 것을 비교적 담담하고 자연스럽게 표현합니다.",
+        "다른 사람들이 처음 접하는 문화도 당신에게는 익숙하고, 다른 사람들에게 신선하게 느껴지는 관점도 당신에게는 일상적인 생각일 수 있습니다.",
+        "취향만 독특한 사람과도 다르고, 사고방식만 독특한 사람과도 다릅니다. 두 가지가 함께 나타나면서 주변에서는 당신에게 고유한 분위기나 세계가 있다고 느낄 수 있습니다."
+      ],
+      "requires": {
+        "minLevels": {
+          "G": 3,
+          "U": 3,
+          "O": 3,
+          "R": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "archetypeExample",
+      "label": "이 유형의 대표 캐릭터 (가능한 모습)"
+    },
+    "sceneCandidates": [
+      {
+        "id": "GUOR.scene.01",
+        "text": "나에게는 너무 익숙한 음악이나 작품인데 주변 사람들은 이름조차 모름.",
+        "requires": {
+          "minLevels": {
+            "O": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q18": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GUOR.scene.02",
+        "text": "다 같이 같은 일을 겪고 나서 이야기하면 내가 주목한 부분이 조금 다름.",
+        "requires": {
+          "minLevels": {
+            "U": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q14": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GUOR.scene.03",
+        "text": "사람들이 내 취향을 독특하다고 하는데 나는 무엇이 특별한지 잘 모르겠음.",
+        "requires": {
+          "minLevels": {
+            "O": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q18": 4,
+              "Q20": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GUOR.scene.04",
+        "text": "친한 사람과 시간을 보낼 때도 굳이 장난스럽게 분위기를 만들지는 않음.",
+        "requires": {
+          "minLevels": {
+            "G": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q06": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GUOR.scene.05",
+        "text": "자신이 좋아하는 것이나 생각하는 바를 이야기할 때 비교적 담담하게 표현함.",
+        "requires": {
+          "minLevels": {
+            "G": 2,
+            "R": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q02": 4
+            },
+            {
+              "Q25": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    ],
+    "charmPoints": [
+      {
+        "id": "GUOR.charm.01",
+        "text": "취향과 사고방식에 자신만의 결이 있고 그것이 꾸미지 않은 모습으로 드러난다는 점입니다. 알아갈수록 다른 사람과 쉽게 겹치지 않는 분위기를 발견하게 될 수 있습니다.",
+        "requires": {
+          "minLevels": {
+            "U": 3,
+            "O": 3,
+            "R": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      }
+    ],
+    "misunderstandingPoints": [
+      {
+        "id": "GUOR.misunderstanding.01",
+        "text": "말과 행동이 자연스럽더라도 생각과 취향을 공유하는 부분이 적으면, 상대가 심리적인 거리감을 느낄 수 있습니다. 담백한 표현 방식 때문에 그 거리감이 실제보다 더 크게 받아들여질 수도 있습니다.",
+        "requires": {
+          "minLevels": {
+            "G": 2,
+            "U": 3,
+            "O": 3,
+            "R": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      }
+    ],
+    "realityCheck": {
+      "id": "GUOR.fact.01",
+      "text": "남들이 '너만의 세계'라고 부르는 것이 나한테는 그냥 평일 저녁임.",
+      "requires": {
+        "minLevels": {
+          "U": 3,
+          "O": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q10": 4,
+            "Q14": 4
+          },
+          {
+            "Q18": 4,
+            "Q24": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterJoke"
+    },
+    "situations": {
+      "첫인상 vs 실제": {
+        "id": "GUOR.situation.firstImpression",
+        "text": "차분하고 자기만의 분위기가 있는 인상. 가까워지면 취향과 사고방식 양쪽에서 독특함이 발견됨.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "친구 관계": {
+        "id": "GUOR.situation.friendship",
+        "text": "편안하게 대화를 나눌 수 있지만 서로 공감하는 부분의 차이가 발견되기도 함.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "연애": {
+        "id": "GUOR.situation.romance",
+        "text": "자신에게 의미 있는 음악, 공간, 작품이나 관점을 담담하게 공유함.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "직장": {
+        "id": "GUOR.situation.work",
+        "text": "평소에는 차분하게 이야기하지만 일상적인 논의나 취미 이야기에서 독특한 결이 드러남.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "단체 채팅방": {
+        "id": "GUOR.situation.groupChat",
+        "text": "남들이 접하지 못한 콘텐츠나 예상 밖의 감상을 별다른 과장 없이 공유함.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    },
+    "possibleQuotes": [
+      {
+        "id": "GUOR.quote.01",
+        "text": "너는 진짜 너만의 분위기가 있어.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GUOR.quote.02",
+        "text": "어떻게 그런 것만 골라서 좋아하냐?",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GUOR.quote.03",
+        "text": "너랑 이야기하면 내가 모르던 세계가 있는 것 같아.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    ]
+  },
+  "GUOA": {
+    "code": "GUOA",
+    "name": "자기 세계의 뚝딱이",
+    "group": "UO",
+    "color": "#9874B2",
+    "traits": [
+      "진중형",
+      "독특형",
+      "마이너취향형",
+      "뚝딱형"
+    ],
+    "catchphrase": {
+      "strong": {
+        "id": "GUOA.headline.strong",
+        "text": "머릿속에는 설명이 다 되어 있는데 아직 외부 출력이 안 됨.",
+        "requires": {
+          "minLevels": {
+            "U": 3,
+            "O": 2,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "characterCopy"
+      },
+      "fallback": {
+        "id": "GUOA.headline.fallback",
+        "text": "자신만의 생각과 취향을 가진 캐릭터.",
+        "requires": {
+          "minLevels": {
+            "U": 2,
+            "O": 2
+          }
+        },
+        "displayMode": "characterCopy"
+      }
+    },
+    "baseDescription": {
+      "paragraphs": [
+        "당신이 일상에서 관심을 가지는 부분과 개인적으로 즐기는 취향에는 주변 사람들과 다른 결이 있을 수 있습니다.",
+        "같은 이야기를 들어도 자신만의 감상이 생기고, 남들이 중요하게 여기지 않는 부분이 유독 기억에 남기도 합니다. 문화생활에서도 주변에 잘 알려지지 않은 작품이나 취미를 자연스럽게 즐길 수 있습니다.",
+        "하지만 머릿속에 있는 생각과 감상을 실제로 다른 사람들에게 표현하는 것은 별개의 문제입니다.",
+        "왜 그 부분이 좋았는지, 어떻게 그런 생각이 떠올랐는지, 자신이 무엇을 재미있어하는지 설명하려다 보면 머릿속에서 연결되어 있던 것들이 충분히 전달되지 않을 때가 있습니다.",
+        "또한 기본적으로 진중한 편이라 그러한 독특함을 장난스럽게 포장하거나 어색함을 농담으로 넘기는 일이 많지 않을 수 있습니다.",
+        "그래서 다른 사람이 처음 발견하는 당신의 모습은 실제 당신의 개인적인 세계 중 아주 일부분일 수 있습니다."
+      ],
+      "requires": {
+        "minLevels": {
+          "G": 3,
+          "U": 3,
+          "O": 3,
+          "A": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "archetypeExample",
+      "label": "이 유형의 대표 캐릭터 (가능한 모습)"
+    },
+    "sceneCandidates": [
+      {
+        "id": "GUOA.scene.01",
+        "text": "좋아하는 작품에 관해서는 할 생각이 많은데 감상을 말로 설명하기가 어려움.",
+        "requires": {
+          "minLevels": {
+            "O": 2,
+            "A": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q18": 4,
+              "Q24": 4
+            },
+            {
+              "Q28": 4,
+              "Q32": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GUOA.scene.02",
+        "text": "나에게 인상 깊었던 부분을 이야기했는데 다른 사람들은 별로 기억하지 못함.",
+        "requires": {
+          "minLevels": {
+            "U": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q14": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GUOA.scene.03",
+        "text": "내가 무엇을 좋아하는지 물어보면 어디서부터 말해야 할지 막막할 때가 있음.",
+        "requires": {
+          "minLevels": {
+            "O": 2,
+            "A": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q20": 4
+            },
+            {
+              "Q28": 4,
+              "Q32": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GUOA.scene.04",
+        "text": "설명하려다 말의 타이밍을 놓치고 혼자 머릿속으로 정리함.",
+        "requires": {
+          "minLevels": {
+            "A": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q28": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GUOA.scene.05",
+        "text": "내가 느끼는 감정과 다른 사람에게 전달되는 표정이나 말투가 다를 때가 있음.",
+        "requires": {
+          "minLevels": {
+            "A": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q26": 4,
+              "Q32": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    ],
+    "charmPoints": [
+      {
+        "id": "GUOA.charm.01",
+        "text": "사람들이 쉽게 발견하지 못하는 관점과 문화적 취향이 있다는 점입니다. 서로의 결을 이해할 기회가 생기면 처음의 인상과는 다른 면모를 알아가는 재미가 있을 수 있습니다.",
+        "requires": {
+          "minLevels": {
+            "U": 3,
+            "O": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      }
+    ],
+    "misunderstandingPoints": [
+      {
+        "id": "GUOA.misunderstanding.01",
+        "text": "관점의 차이, 취향의 차이, 표현의 어색함이 함께 나타날 때 상대가 당신을 이해하는 데 시간이 필요할 수 있습니다. 말이 담백하게 나온다는 이유로 실제 관심이나 감정까지 적다고 오해받을 수도 있습니다.",
+        "requires": {
+          "minLevels": {
+            "U": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      }
+    ],
+    "realityCheck": {
+      "id": "GUOA.fact.01",
+      "text": "나에 대한 설명서는 분명히 존재하는데 현재 내 머릿속에서만 열람 가능함.",
+      "requires": {
+        "minLevels": {
+          "U": 3,
+          "O": 3,
+          "A": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q10": 4,
+            "Q14": 4
+          },
+          {
+            "Q18": 4,
+            "Q24": 4
+          },
+          {
+            "Q28": 4,
+            "Q32": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterJoke"
+    },
+    "situations": {
+      "첫인상 vs 실제": {
+        "id": "GUOA.situation.firstImpression",
+        "text": "진중하고 다소 접근하기 어려운 인상. 알고 보면 취향과 관점에서 새로운 모습이 발견됨.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "친구 관계": {
+        "id": "GUOA.situation.friendship",
+        "text": "서로 관심사나 사고방식을 이해하는 과정에서 평소 드러나지 않던 이야기를 나누게 됨.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "연애": {
+        "id": "GUOA.situation.romance",
+        "text": "자기만의 감정과 감상을 상대에게 보여주고 싶지만 이를 표현하는 데 시간이 걸릴 수 있음.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "직장": {
+        "id": "GUOA.situation.work",
+        "text": "다른 관점이 떠오르더라도 설명을 정리하거나 말할 타이밍을 찾는 데 어려움을 느낄 수 있음.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "단체 채팅방": {
+        "id": "GUOA.situation.groupChat",
+        "text": "다른 감상이 있어도 이를 어떻게 전달할지 고민하다가 대화가 넘어갈 때가 있음.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    },
+    "possibleQuotes": [
+      {
+        "id": "GUOA.quote.01",
+        "text": "너는 평소에 무슨 생각을 해?",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GUOA.quote.02",
+        "text": "그런 걸 좋아하는 줄 몰랐어.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "GUOA.quote.03",
+        "text": "너는 알아가면 알아갈수록 새로운 면이 있네.",
+        "requires": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    ]
+  },
+  "LUOR": {
+    "code": "LUOR",
+    "name": "자체 장르 예능캐",
+    "group": "UO",
+    "color": "#9874B2",
+    "traits": [
+      "장난형",
+      "독특형",
+      "마이너취향형",
+      "자연형"
+    ],
+    "catchphrase": {
+      "strong": {
+        "id": "LUOR.headline.strong",
+        "text": "유머 코드가 맞으면 인생 캐릭터, 안 맞으면 장르부터 이해가 안 됨.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "characterCopy"
+      },
+      "fallback": {
+        "id": "LUOR.headline.fallback",
+        "text": "독특한 취향과 사고방식에 장난기가 더해진 캐릭터.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "U": 2,
+            "O": 2
+          }
+        },
+        "displayMode": "characterCopy"
+      }
+    },
+    "baseDescription": {
+      "paragraphs": [
+        "당신의 재미는 다른 사람들과 쉽게 겹치지 않는 부분에서 만들어질 때가 많습니다.",
+        "평범한 상황에서도 생각이 독특하게 이어지고, 개인적으로 즐기는 콘텐츠의 소재도 다양합니다. 여기에 장난기와 자연스러운 표현 방식이 결합하면서 자신만의 유머 스타일이 드러납니다.",
+        "다른 사람들은 잘 모르는 문화에서 발견한 표현을 가져오기도 하고, 익숙한 소재를 전혀 예상하지 못한 방식으로 비틀기도 합니다.",
+        "그런 독특함이 본인에게는 익숙하기 때문에 특별히 작위적인 느낌 없이 표현될 수 있습니다.",
+        "다만 모든 사람이 같은 방식으로 재미를 느끼지는 않습니다. 취향과 관점, 유머 코드가 잘 맞는 사람에게는 굉장히 재미있을 수 있지만, 그렇지 않은 사람에게는 맥락 자체가 이해되지 않을 수도 있습니다.",
+        "모두를 대상으로 하는 대중적인 예능보다 자신만의 색깔과 취향이 있는 하나의 독립적인 콘텐츠에 가까운 사람입니다."
+      ],
+      "requires": {
+        "minLevels": {
+          "L": 3,
+          "U": 3,
+          "O": 3,
+          "R": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "archetypeExample",
+      "label": "이 유형의 대표 캐릭터 (가능한 모습)"
+    },
+    "sceneCandidates": [
+      {
+        "id": "LUOR.scene.01",
+        "text": "다른 사람들은 잘 모르는 콘텐츠를 가지고 자연스럽게 장난을 침.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "O": 2,
+            "R": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q01": 4,
+              "Q07": 4
+            },
+            {
+              "Q18": 4,
+              "Q24": 4
+            },
+            {
+              "Q27": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LUOR.scene.02",
+        "text": "다 같이 같은 것을 보고 있는데 나만 다른 포인트에서 재미를 느낌.",
+        "requires": {
+          "minLevels": {
+            "U": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q14": 4,
+              "Q16": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LUOR.scene.03",
+        "text": "평범한 소재를 가지고 아무도 예상하지 못한 비유를 만들어냄.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "U": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q01": 4,
+              "Q05": 4
+            },
+            {
+              "Q10": 4,
+              "Q14": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LUOR.scene.04",
+        "text": "내 농담을 이해하는 친구와는 별다른 설명 없이 계속 장난이 이어짐.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "R": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q01": 4,
+              "Q07": 4
+            },
+            {
+              "Q27": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LUOR.scene.05",
+        "text": "사람들은 내 표현이 독특하다고 하지만 나에게는 익숙한 방식임.",
+        "requires": {
+          "minLevels": {
+            "U": 2,
+            "R": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q10": 4
+            },
+            {
+              "Q27": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    ],
+    "charmPoints": [
+      {
+        "id": "LUOR.charm.01",
+        "text": "자신만의 사고방식과 취향, 장난스러운 표현이 하나의 개성으로 연결된다는 점입니다. 코드가 맞는 사람과는 다른 관계에서 발견하기 어려운 재미를 공유할 수 있습니다.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "O": 3,
+            "R": 2
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      }
+    ],
+    "misunderstandingPoints": [
+      {
+        "id": "LUOR.misunderstanding.01",
+        "text": "상대가 장난의 소재도 모르고 생각의 연결 방식도 공유하지 못하면, 당신의 매력을 발견하기 어려울 수 있습니다. 자연스럽게 장난친 것인데 일부러 독특해 보이려고 한다는 인상을 받을 수도 있습니다.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "O": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      }
+    ],
+    "realityCheck": {
+      "id": "LUOR.fact.01",
+      "text": "내가 친 드립을 진짜 웃기다고 생각하는 사람과 왜 웃긴지 아예 모르는 사람이 동시에 존재함.",
+      "requires": {
+        "minLevels": {
+          "L": 3,
+          "U": 3,
+          "O": 3,
+          "R": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q01": 4,
+            "Q07": 4
+          },
+          {
+            "Q10": 4,
+            "Q14": 4
+          },
+          {
+            "Q18": 4,
+            "Q24": 4
+          },
+          {
+            "Q27": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterJoke"
+    },
+    "situations": {
+      "첫인상 vs 실제": {
+        "id": "LUOR.situation.firstImpression",
+        "text": "장난스럽고 독특한 인상. 가까워지면 취향과 사고방식까지 결합된 고유한 캐릭터가 발견됨.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "친구 관계": {
+        "id": "LUOR.situation.friendship",
+        "text": "취향과 유머 코드가 맞는 친구와는 둘만 이해하는 표현이나 농담이 생길 수 있음.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "연애": {
+        "id": "LUOR.situation.romance",
+        "text": "자신만의 방식으로 애정이나 장난을 표현하며, 코드가 맞을 때 특유의 재미가 나타남.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "직장": {
+        "id": "LUOR.situation.work",
+        "text": "평범한 일상적인 소재를 예상하지 못한 방향으로 해석하여 장난스럽게 표현함.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "단체 채팅방": {
+        "id": "LUOR.situation.groupChat",
+        "text": "마이너한 소재와 독특한 비유가 섞인 농담을 자연스럽게 남김.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    },
+    "possibleQuotes": [
+      {
+        "id": "LUOR.quote.01",
+        "text": "너는 그냥 존재 자체가 하나의 장르야.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LUOR.quote.02",
+        "text": "너 같은 캐릭터 처음 봐.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LUOR.quote.03",
+        "text": "우리 둘만 이거 보고 웃는 것 같은데?",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    ]
+  },
+  "LUOA": {
+    "code": "LUOA",
+    "name": "엉뚱한 덕후 뚝딱이",
+    "group": "UO",
+    "color": "#9874B2",
+    "traits": [
+      "장난형",
+      "독특형",
+      "마이너취향형",
+      "뚝딱형"
+    ],
+    "catchphrase": {
+      "strong": {
+        "id": "LUOA.headline.strong",
+        "text": "머릿속에선 분명 웃겼는데, 설명하다가 나도 말이 꼬임.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "characterCopy"
+      },
+      "fallback": {
+        "id": "LUOA.headline.fallback",
+        "text": "취향과 생각, 장난기가 서로 만나는 캐릭터.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "U": 2,
+            "O": 2
+          }
+        },
+        "displayMode": "characterCopy"
+      }
+    },
+    "baseDescription": {
+      "paragraphs": [
+        "당신의 머릿속에는 다른 사람들이 쉽게 떠올리지 못하는 연결과 재미있는 생각이 생길 때가 많습니다.",
+        "주변에서는 잘 모르는 콘텐츠도 즐기고, 같은 상황을 바라보더라도 남들과 다른 포인트에서 재미를 느낍니다. 그리고 그렇게 발견한 재미를 장난스럽게 표현하고 싶어 합니다.",
+        "그런데 이 모든 것을 실제로 말이나 행동으로 옮길 때 예상했던 것만큼 잘 전달되지 않을 수 있습니다.",
+        "머릿속에서는 특정 콘텐츠의 장면과 지금 대화의 맥락이 너무나 완벽하게 연결되어 있었습니다. 하지만 상대는 그 콘텐츠를 모르고, 왜 그 이야기가 나왔는지도 모르며, 본인은 설명하려다 말이 꼬일 수도 있습니다.",
+        "결국 재미있게 농담을 하려던 일이 새로운 웃긴 에피소드가 되기도 합니다. 독특한 사고방식과 마이너한 취향, 장난기, 의도한 표현과 실제 행동 사이의 어색함이 한꺼번에 섞이면서 캐릭터가 만들어집니다."
+      ],
+      "requires": {
+        "minLevels": {
+          "L": 3,
+          "U": 3,
+          "O": 3,
+          "A": 3
+        },
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "archetypeExample",
+      "label": "이 유형의 대표 캐릭터 (가능한 모습)"
+    },
+    "sceneCandidates": [
+      {
+        "id": "LUOA.scene.01",
+        "text": "머릿속에서는 완벽하게 연결된 농담인데 친구에게 말하면 생각보다 전달이 잘 안 됨.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "U": 2,
+            "A": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q01": 4,
+              "Q07": 4
+            },
+            {
+              "Q10": 4,
+              "Q14": 4
+            },
+            {
+              "Q28": 4,
+              "Q32": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LUOA.scene.02",
+        "text": "남들이 모르거나 기억하지 못하는 콘텐츠의 장면을 갑자기 인용함.",
+        "requires": {
+          "minLevels": {
+            "O": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q18": 4,
+              "Q24": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LUOA.scene.03",
+        "text": "친구에게 설명하다가 이야기의 배경 설명이 점점 길어짐.",
+        "requires": {
+          "minLevels": {
+            "O": 2,
+            "A": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q18": 4,
+              "Q24": 4
+            },
+            {
+              "Q32": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LUOA.scene.04",
+        "text": "농담을 전달하려다가 말할 타이밍을 놓치거나 표현이 꼬임.",
+        "requires": {
+          "minLevels": {
+            "L": 2,
+            "A": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q01": 4,
+              "Q07": 4
+            },
+            {
+              "Q28": 4,
+              "Q32": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LUOA.scene.05",
+        "text": "내 생각에 재미있는 부분과 주변 사람들이 재미있다고 느끼는 부분이 다를 때가 많음.",
+        "requires": {
+          "minLevels": {
+            "U": 2
+          },
+          "anyQuestionGroups": [
+            {
+              "Q14": 4,
+              "Q16": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    ],
+    "charmPoints": [
+      {
+        "id": "LUOA.charm.01",
+        "text": "예상하지 못한 관점과 취향, 장난기, 의도하지 않은 허술함이 결합해 쉽게 대체하기 어려운 캐릭터가 될 수 있다는 점입니다. 서로의 코드를 이해하는 사람에게는 함께 발견하는 재미가 많을 수 있습니다.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      }
+    ],
+    "misunderstandingPoints": [
+      {
+        "id": "LUOA.misunderstanding.01",
+        "text": "사고방식과 취향의 차이뿐 아니라 표현의 어색함까지 드러날 때 상대가 농담의 의도를 이해하기 어려울 수 있습니다. 장난을 즐기고 싶었던 모습이 상대에게는 다소 복잡하거나 갑작스럽게 느껴지기도 합니다.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "interpretation"
+      }
+    ],
+    "realityCheck": {
+      "id": "LUOA.fact.01",
+      "text": "드립 하나 치려고 했는데 결국 친구에게 작품 소개부터 인물 관계, 웃긴 장면까지 설명하고 있음.",
+      "requires": {
+        "minLevels": {
+          "L": 3,
+          "U": 3,
+          "O": 3,
+          "A": 3
+        },
+        "anyQuestionGroups": [
+          {
+            "Q01": 4,
+            "Q07": 4
+          },
+          {
+            "Q10": 4,
+            "Q14": 4
+          },
+          {
+            "Q18": 4,
+            "Q24": 4
+          },
+          {
+            "Q28": 4,
+            "Q32": 4
+          }
+        ],
+        "excludePatterns": [
+          "all_neutral",
+          "neutral_heavy",
+          "mixed"
+        ],
+        "questionnaireOnly": true
+      },
+      "displayMode": "characterJoke"
+    },
+    "situations": {
+      "첫인상 vs 실제": {
+        "id": "LUOA.situation.firstImpression",
+        "text": "장난스럽고 엉뚱하지만 다소 어색한 인상. 취향을 알아갈수록 자신만의 재미가 발견됨.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "친구 관계": {
+        "id": "LUOA.situation.friendship",
+        "text": "친구가 자신의 사고방식과 밈을 이해할수록 다양한 장난과 표현이 공유됨.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "연애": {
+        "id": "LUOA.situation.romance",
+        "text": "재미있고 독특한 방식으로 다가가려다 표현 과정에서 머쓱해질 수 있음.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "직장": {
+        "id": "LUOA.situation.work",
+        "text": "일상적인 소재에서도 다른 관점의 농담이 떠오르지만 이를 전달하는 과정이 매끄럽지 않을 수 있음.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      "단체 채팅방": {
+        "id": "LUOA.situation.groupChat",
+        "text": "갑작스러운 콘텐츠 인용과 그에 대한 설명이 연달아 등장하기도 함.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    },
+    "possibleQuotes": [
+      {
+        "id": "LUOA.quote.01",
+        "text": "잠깐만, 처음부터 다시 설명해 봐.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LUOA.quote.02",
+        "text": "너는 왜 거기서 그 생각이 나?",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      },
+      {
+        "id": "LUOA.quote.03",
+        "text": "넌 진짜 어디서도 못 볼 캐릭터다.",
+        "requires": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "displayMode": "archetypeExample"
+      }
+    ]
+  }
+}

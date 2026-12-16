@@ -1,16 +1,20 @@
 /*
  * 사람 유형 검사 — 화면 흐름.
- * 계산은 js/scoring.js(window.PTScoring)만 사용하고, 여기서는 점수를 따로 계산하지 않는다.
- * 문항: data/questions.js · 유형 소개: content/types.js · 개인화 문구: content/result-content.js
+ * 계산은 js/scoring.js(window.PTScoring), 결과 콘텐츠 선택은 js/content.js(window.PTContent)만 쓴다.
+ * 여기서는 점수나 콘텐츠 조건을 따로 판정하지 않고, 받은 결과를 화면에 그린다.
+ * 문항: data/questions.js · 결과 콘텐츠: data/content/*.json (js/load-catalog.js로 읽음) · 유형군 설명: content/groups.js
  *
  * 주소(#) 규칙
  *   (없음)                     시작 화면
  *   #quiz                      기본 문항 32개 (명세 4장 순서)
  *   #tie                       원점수가 정확히 0인 축의 추가 A/B 선택 (있을 때만)
- *   #r=2.LUMR.12.14.-12.-13    결과. 2 = 결과 주소 형식 v2(scoring-v1.1, 알파벳 G/L·C/U·M/O·R/A), 유형 코드, 축별 원점수 4개(-16~16)
- *                              공유 링크에는 원점수만 담기고 개별 답변은 담기지 않는다.
- *                              답한 사람 본인의 브라우저에서는 저장해 둔 답변으로 다시 채점해 공감 문구까지 보여준다.
- *   #t=GUOR                    유형 소개 화면
+ *   #r=2.LUMR.12.14.-12.-13    내 결과 주소. 2 = 결과 주소 형식 v2, 유형 코드, 축별 원점수 4개(-16~16).
+ *                              검사한 본인 브라우저 탭에서는 저장해 둔 답변으로 다시 채점해 전체 개인화 결과를 보여 준다.
+ *                              다른 사람이 열면 유형 코드와 성향 지수만 보인다.
+ *   #s=LUMR~헤드라인ID~태그ID들~원점수(또는 x)
+ *                              공유 링크. content.js buildSharePayload와 같은 필드(유형·헤드라인·고른 태그·선택 시 성향 지수)만 담는다.
+ *   #c=LUMR.3333.GUMR          친구 비교 링크. 유형 코드, 축별 강도(0~4), 관계 예시 조건을 충족하는 상대 유형 목록만 담는다.
+ *   #t=GUOR                    유형 소개 화면 (대표 캐릭터 예시)
  *   옛 알파벳 주소(#r=1.PUMF..., #t=SUNF)는 새 주소로 바꿔서 연다. 화면에는 새 글자만 나온다.
  *
  * 답변은 이 브라우저 탭의 sessionStorage에만 둔다 (탭을 닫으면 사라짐). 서버로 보내지 않는다.
@@ -19,28 +23,30 @@
   'use strict';
 
   const E = window.PTScoring;
+  const PC = window.PTContent;
   const QUESTIONS = window.PT_QUESTIONS || [];
-  const TYPES = window.PT_TYPES || {};
   const GROUPS = window.PT_GROUPS || {};
-  const CONTENT = window.PT_RESULT_CONTENT || {};
 
-  const CONFIG = { advanceDelay: 220 };   // 답을 고른 뒤 다음 화면으로 넘어가기까지 (ms)
-  const LINK_VERSION = '2';               // 결과 주소 형식. 계산 규칙·식별자가 바뀌면 새 번호를 쓰고 옛 번호도 계속 읽게 한다
+  const CONFIG = { advanceDelay: 220, contentBase: 'data/content/' };   // advanceDelay: 답을 고른 뒤 다음 화면까지 (ms)
+  const LINK_VERSION = '2';               // 결과 주소 형식. 식별자가 바뀌면 새 번호를 쓰고 옛 번호도 계속 읽게 한다
   const PROGRESS_KEY = 'pt-progress';
   const OWN_KEY = 'pt-own-result';
-  // 강한 캐릭터 문구(catchphrase·hashtags)는 네 축이 모두 이 강도 이상일 때만 개인 결과에 보인다 (명세 11.5, 요청서 6장)
-  const STRONG_COPY_MIN_LEVEL = 2;
+  const INVITE_KEY = 'pt-compare-invite';   // 검사 전에 열었던 친구 비교 링크 (검사 뒤 돌아가기용)
   const GROUP_ORDER = ['CM', 'CO', 'UM', 'UO'];
+  const COMPARE_MODE = { same: '같은 방향', different: '다른 방향', boundary: '경계' };   // 친구 비교 축별 배지
   const COLUMN_ORDER = [['G', 'R'], ['G', 'A'], ['L', 'R'], ['L', 'A']];
   const CODE_RE = /^[GL][CU][MO][RA]$/;
   const D_RE = '(0|-?[1-9]|-?1[0-6])';
+  const D_NC = '(?:0|-?[1-9]|-?1[0-6])';
   const DS_RE = [D_RE, D_RE, D_RE, D_RE].join('\\.');
   const RESULT_RE = new RegExp('^' + LINK_VERSION + '\\.([GL][CU][MO][RA])\\.' + DS_RE + '$');
+  const ID_RE = '[A-Za-z0-9._]{1,60}';
+  const SHARE_RE = new RegExp('^([GL][CU][MO][RA])~(' + ID_RE + ')~((?:' + ID_RE + ')(?:,' + ID_RE + '){0,5})?~(x|' + [D_NC, D_NC, D_NC, D_NC].join(',') + ')$');
+  const COMPARE_RE = /^([GL][CU][MO][RA])\.([0-4]{4})\.(-|[GL][CU][MO][RA](?:,[GL][CU][MO][RA]){0,15})$/;
 
   // 알파벳 변경(v1.1) 이전 식별자 → 새 식별자. 옛 링크·옛 저장 데이터를 바꿀 때만 쓰고, 화면에는 새 글자만 보여준다.
   // 원점수·응답은 그대로 두고 글자만 바꾼다.
   const LEGACY = {
-    questionnaireVersion: 'questionnaire-v1.0',
     scoringVersion: 'scoring-v1.0',
     letter: { S: 'G', P: 'L', C: 'C', U: 'U', M: 'M', N: 'O', F: 'R', A: 'A' },
     axis: { 'S/P': 'G/L', 'C/U': 'C/U', 'M/N': 'M/O', 'F/A': 'R/A' },
@@ -51,6 +57,7 @@
   function convertLegacyCode(code) {
     return LEGACY.codeRe.test(code || '') ? code.split('').map(function (c) { return LEGACY.letter[c]; }).join('') : null;
   }
+  // 옛 축 이름으로 저장된 추가 선택만 바꾼다. 모르는 키·값은 버린다.
   function convertLegacyTies(ties) {
     const out = {};
     if (ties && typeof ties === 'object') {
@@ -60,6 +67,18 @@
       });
     }
     return out;
+  }
+  // 새 축 이름 값은 그대로, 옛 축 이름 값은 바꿔서 합친다 (진행 상태용).
+  function normalizeTies(ties) {
+    const out = convertLegacyTies(ties);
+    if (ties && typeof ties === 'object') {
+      E.AXES.forEach(function (a) {
+        if (ties[a.axis] === a.left || ties[a.axis] === a.right) out[a.axis] = ties[a.axis];
+      });
+    }
+    const clean = {};
+    E.AXES.forEach(function (a) { if (out[a.axis] === a.left || out[a.axis] === a.right) clean[a.axis] = out[a.axis]; });
+    return clean;
   }
   function convertLegacyResultLink(str) {
     const m = LEGACY.resultRe.exec(str || '');
@@ -71,8 +90,8 @@
 
   /* ───────── 데이터 점검 ───────── */
 
-  function checkData() {
-    if (!E) return ['계산 엔진(js/scoring.js)을 불러오지 못했어요.'];
+  function checkData(cat) {
+    if (!E || !PC) return ['계산 엔진(js/scoring.js) 또는 콘텐츠 엔진(js/content.js)을 불러오지 못했어요.'];
     const errors = [];
     if (QUESTIONS.length !== 32) errors.push('문항이 32개여야 해요. 지금 ' + QUESTIONS.length + '개예요.');
     const seen = new Set();
@@ -89,41 +108,150 @@
       if (q.weight !== 1) errors.push(q.id + ': 현재 명세에서는 가중치가 1이어야 해요.');
     });
     E.QUESTION_ORDER.forEach(function (id) { if (!byId[id]) errors.push(id + ' 문항이 없어요.'); });
-    Object.keys(E.TYPE_NAMES).forEach(function (code) { if (!TYPES[code]) errors.push(code + ' 유형 소개가 없어요.'); });
+    if (!cat) {
+      errors.push('결과 콘텐츠(data/content/*.json)를 불러오지 못했어요.');
+      return errors;
+    }
+    Object.keys(E.TYPE_NAMES).forEach(function (code) {
+      const t = cat.types && cat.types[code];
+      if (!t) errors.push(code + ' 유형 콘텐츠가 없어요 (types.json).');
+      else if (t.name !== E.TYPE_NAMES[code]) errors.push(code + ' 유형 이름이 계산 엔진과 달라요: ' + t.name);
+      if (!cat.characters || !cat.characters[code]) errors.push(code + ' 캐릭터 정보가 없어요 (characters.json).');
+      if (!GROUPS[groupOf(code)]) errors.push(groupOf(code) + ' 유형군 설명이 없어요 (content/groups.js).');
+    });
     return errors;
   }
 
-  /* ───────── 결과 주소 ───────── */
+  function groupOf(code) { return code.charAt(1) + code.charAt(2); }
+
+  /* ───────── 결과 주소 (#r=) ───────── */
 
   function encodeResult(result) {
     return LINK_VERSION + '.' + result.typeCode + '.' + result.axes.map(function (a) { return a.D; }).join('.');
   }
 
+  function tiesFromCode(code, ds) {
+    const ties = {};
+    E.AXES.forEach(function (a, i) { if (ds[i] === 0) ties[a.axis] = code.charAt(i); });
+    return ties;
+  }
+
+  // 원점수 4개와 코드가 서로 맞으면 계산 결과(원점수 기반), 아니면 null.
+  function scoresFor(code, ds) {
+    let result;
+    try { result = E.simulateScores(ds, tiesFromCode(code, ds)); } catch (e) { return null; }
+    return result.typeCode === code ? result : null;
+  }
+
   // 주소의 결과 값을 검증해서 읽는다. 형식이 틀리거나 코드와 점수가 맞지 않으면 null.
   function decodeResult(str) {
     const m = RESULT_RE.exec(str || '');
-    if (!m) return null;
+    return m ? scoresFor(m[1], m.slice(2, 6).map(Number)) : null;
+  }
+
+  /* ───────── 공유 링크 (#s=) ───────── */
+
+  function headlineCandidates(cat, code) {
+    const t = cat.types[code];
+    return [t.catchphrase.strong, t.catchphrase.fallback]
+      .concat(Object.keys(cat.axisExtras).map(function (l) { return cat.axisExtras[l].headline; }))
+      .concat([
+        { id: 'generic.allNeutral', text: cat.rules.allNeutralHeadline },
+        { id: 'generic.mixedHeadline', text: PC.GENERIC_HEADLINES.mixedHeadline },
+        { id: 'generic.neutral', text: cat.rules.neutralHeadline }
+      ]).filter(Boolean);
+  }
+  function shareTagCandidates(cat, code) {
+    return (cat.hashtags[code] || []).filter(function (e) { return e.displayMode !== 'characterFlavor'; })
+      .concat(Object.keys(cat.axisExtras).map(function (l) { return cat.axisExtras[l].tag; }))
+      .concat(cat.rules.genericTags).filter(Boolean);
+  }
+  // 링크에 적힌 문구가 그 유형·점수에서 나올 수 있는 것인지 (요구 글자가 코드에 있고, 점수가 있으면 강도도 맞는지)
+  function plausible(entry, code, sim) {
+    const req = entry.requires || {};
+    const levelsOk = Object.keys(req.minLevels || {}).every(function (l) {
+      const i = code.indexOf(l);
+      if (i === -1) return false;
+      if (!sim) return true;
+      const a = sim.axes[i];
+      return a.letter === l && a.level > 0 && a.level >= req.minLevels[l];
+    });
+    if (!levelsOk) return false;
+    if (sim && req.anyBoundary && !sim.axes.some(function (a) { return a.level <= 1; })) return false;
+    if (sim && entry.id === 'generic.allNeutral' && !sim.axes.every(function (a) { return a.D === 0; })) return false;
+    return true;
+  }
+
+  function encodeShare(view, result, tagIds, includeScores) {
+    const ids = view.shareTags.map(function (t) { return t.id; }).filter(function (id) { return tagIds.indexOf(id) !== -1; });
+    return view.code + '~' + view.headline.id + '~' + ids.join(',') + '~' +
+      (includeScores ? result.axes.map(function (a) { return a.D; }).join(',') : 'x');
+  }
+
+  // 공유 링크 → content.js buildSharePayload(kind 'type')와 같은 모양. 맞지 않으면 null.
+  function decodeShare(cat, str) {
+    const m = SHARE_RE.exec(str || '');
+    if (!m || !cat) return null;
     const code = m[1];
-    const ds = m.slice(2, 6).map(Number);
-    const ties = {};
-    E.AXES.forEach(function (a, i) { if (ds[i] === 0) ties[a.axis] = code.charAt(i); });
-    let result;
-    try { result = E.simulateScores(ds, ties); } catch (e) { return null; }
-    return result.typeCode === code ? result : null;
+    if (!cat.types[code]) return null;
+    let sim = null;
+    if (m[4] !== 'x') {
+      sim = scoresFor(code, m[4].split(',').map(Number));
+      if (!sim) return null;
+    }
+    const head = headlineCandidates(cat, code).find(function (e) { return e.id === m[2]; });
+    if (!head || !plausible(head, code, sim)) return null;
+    const pool = shareTagCandidates(cat, code);
+    const tagIds = m[3] ? m[3].split(',') : [];
+    if (tagIds.length > cat.rules.limits.shareTags || new Set(tagIds).size !== tagIds.length) return null;
+    const tags = [];
+    for (let i = 0; i < tagIds.length; i++) {
+      const e = pool.find(function (x) { return x.id === tagIds[i]; });
+      if (!e || !plausible(e, code, sim)) return null;
+      tags.push(e.text);
+    }
+    return {
+      kind: 'type', code: code, name: cat.types[code].name, character: PC.characterFor(code, cat), contentVersion: cat.rules.version,
+      headline: head.text, tags: tags,
+      axisDisplay: sim ? sim.axes.map(function (a) { return { axis: a.axis, left: a.left, right: a.right, leftDisplay: a.leftDisplay, rightDisplay: a.rightDisplay }; }) : []
+    };
+  }
+
+  /* ───────── 친구 비교 링크 (#c=) ───────── */
+
+  function encodeCompare(profile) {
+    return profile.typeCode + '.' + profile.levels.join('') + '.' + (profile.eligibleWith.length ? profile.eligibleWith.join(',') : '-');
+  }
+
+  function decodeCompare(cat, str) {
+    const m = COMPARE_RE.exec(str || '');
+    if (!m || !cat || !cat.types[m[1]]) return null;
+    const code = m[1];
+    const partners = m[3] === '-' ? [] : m[3].split(',');
+    const sorted = partners.slice().sort();
+    if (new Set(partners).size !== partners.length || partners.join() !== sorted.join()) return null;
+    const valid = partners.every(function (p) {
+      return p !== code && Object.prototype.hasOwnProperty.call(cat.relationships.pairs, [code, p].sort().join('|'));
+    });
+    if (!valid) return null;
+    return { typeCode: code, levels: m[2].split('').map(Number), eligibleWith: partners };
   }
 
   window.PTApp = {
     checkData: checkData, encodeResult: encodeResult, decodeResult: decodeResult,
-    convertLegacyCode: convertLegacyCode, convertLegacyTies: convertLegacyTies, convertLegacyResultLink: convertLegacyResultLink
+    encodeShare: encodeShare, decodeShare: decodeShare, encodeCompare: encodeCompare, decodeCompare: decodeCompare,
+    convertLegacyCode: convertLegacyCode, convertLegacyTies: convertLegacyTies, normalizeTies: normalizeTies,
+    convertLegacyResultLink: convertLegacyResultLink
   };
 
   if (!document.getElementById('app')) return;
 
   /* ───────── 공통 도구 ───────── */
 
-  const dataErrors = checkData();
+  let CAT = null;
+  let dataErrors = [];
   const DEFAULT_TITLE = document.title;
-  const state = { index: 0, answers: {}, ties: {}, tieIndex: 0, tieAxis: null, timer: null };
+  const state = { index: 0, answers: {}, ties: {}, tieIndex: 0, tieAxis: null, timer: null, view: null, result: null };
   let toastTimer = null;
 
   function $(id) { return document.getElementById(id); }
@@ -144,8 +272,17 @@
     return b;
   }
 
-  // 작성된 문구만 돌려준다. null·빈 문자열·문자열이 아닌 값은 null.
-  function authored(v) { return typeof v === 'string' && v.trim() ? v.trim() : null; }
+  // 체크박스 한 줄. onChange(checked)
+  function checkRow(label, checked, onChange, extraClass) {
+    const row = el('label', 'check-row' + (extraClass ? ' ' + extraClass : ''));
+    const box = el('input');
+    box.type = 'checkbox';
+    box.checked = checked;
+    box.addEventListener('change', function () { onChange(box.checked); });
+    row.appendChild(box);
+    row.appendChild(el('span', null, label));
+    return row;
+  }
 
   function load(key) {
     try { return JSON.parse(sessionStorage.getItem(key) || 'null'); } catch (e) { return null; }
@@ -179,7 +316,7 @@
   }
 
   function showScreen(name) {
-    ['start', 'quiz', 'tie', 'result'].forEach(function (n) { $('screen-' + n).hidden = n !== name; });
+    ['start', 'quiz', 'tie', 'result', 'compare'].forEach(function (n) { $('screen-' + n).hidden = n !== name; });
     window.scrollTo(0, 0);
   }
 
@@ -187,6 +324,8 @@
     if (location.hash.slice(1) === hash) route();
     else location.hash = hash;
   }
+
+  function siteUrl() { return location.href.split('#')[0]; }
 
   function toast(message) {
     const t = $('toast');
@@ -202,8 +341,7 @@
   }
 
   function typeName(code) { return E.TYPE_NAMES[code]; }
-  function groupOf(code) { return code.charAt(1) + code.charAt(2); }
-  function sideName(a) { return a.letter === a.left ? a.leftName : a.rightName; }
+  function axisDef(axis) { return E.AXES.find(function (a) { return a.axis === axis; }); }
 
   function traitsOf(code) {
     return E.AXES.map(function (a, i) {
@@ -211,16 +349,42 @@
     }).join(' / ');
   }
 
+  // 캐릭터 그림: characters.json에서 이미지가 준비된(ready) 경우에만 이미지를 요청하고, 아니면 대체 이모지.
+  // 예정 경로가 '/characters/X.webp'처럼 /로 시작해도 사이트 폴더 기준 상대 경로로 읽는다 (GitHub Pages 하위 주소 대응).
+  function renderVisual(box, character) {
+    clear(box);
+    box.removeAttribute('role');
+    box.removeAttribute('aria-label');
+    const fallback = function () {
+      clear(box);
+      box.textContent = character.fallbackEmoji;
+      box.setAttribute('role', 'img');
+      box.setAttribute('aria-label', character.alt);
+    };
+    if (character.imagePath) {
+      const img = el('img');
+      img.alt = character.alt;
+      img.addEventListener('error', fallback);
+      img.src = String(character.imagePath).replace(/^\/+/, '');
+      box.appendChild(img);
+    } else {
+      fallback();
+    }
+  }
+  function characterOf(code) { return PC.characterFor(code, CAT); }
+
   /* ───────── 진행 상태 ───────── */
 
-  // 옛 알파벳(v1.0)으로 저장된 진행 상태·내 결과를 새 형식으로 바꿔 다시 저장한다. 응답(문항 ID별 점수)은 그대로.
+  // 옛 형식으로 저장된 진행 상태·내 결과를 새 형식으로 바꿔 다시 저장한다. 응답(문항 ID별 점수)은 그대로.
+  //  - 진행 상태: 계산 버전(sv)이 없거나 다르면 옛 형식 → 추가 선택의 옛 축 이름만 바꾼다
+  //  - 내 결과: scoring-v1.0 → 옛 결과 주소·추가 선택을 새 알파벳으로
   function migrateLegacyStorage() {
     const p = load(PROGRESS_KEY);
-    if (p && p.qv === LEGACY.questionnaireVersion) {
-      save(PROGRESS_KEY, { qv: E.QUESTIONNAIRE_VERSION, index: p.index, answers: p.answers, ties: convertLegacyTies(p.ties) });
+    if (p && p.qv === E.QUESTIONNAIRE_VERSION && p.sv !== E.SCORING_VERSION) {
+      save(PROGRESS_KEY, { qv: E.QUESTIONNAIRE_VERSION, sv: E.SCORING_VERSION, index: p.index, answers: p.answers, ties: normalizeTies(p.ties) });
     }
     const own = load(OWN_KEY);
-    if (own && own.qv === LEGACY.questionnaireVersion && own.sv === LEGACY.scoringVersion) {
+    if (own && own.sv === LEGACY.scoringVersion) {
       const r = convertLegacyResultLink(own.r);
       if (r) {
         save(OWN_KEY, {
@@ -235,14 +399,14 @@
 
   function restoreProgress() {
     const p = load(PROGRESS_KEY);
-    if (!p || p.qv !== E.QUESTIONNAIRE_VERSION) return;
+    if (!p || p.qv !== E.QUESTIONNAIRE_VERSION || p.sv !== E.SCORING_VERSION) return;
     state.answers = cleanAnswers(p.answers);
     state.ties = cleanTies(p.ties);
     state.index = Number.isInteger(p.index) && p.index >= 0 && p.index < E.QUESTION_ORDER.length ? p.index : 0;
   }
 
   function saveProgress() {
-    save(PROGRESS_KEY, { qv: E.QUESTIONNAIRE_VERSION, index: state.index, answers: state.answers, ties: state.ties });
+    save(PROGRESS_KEY, { qv: E.QUESTIONNAIRE_VERSION, sv: E.SCORING_VERSION, index: state.index, answers: state.answers, ties: state.ties });
   }
 
   function answeredCount() {
@@ -273,8 +437,8 @@
     if (dataErrors.length) {
       $('data-error').textContent = '데이터 파일을 확인해 주세요.\n' + dataErrors.join('\n');
       $('data-error').hidden = false;
-      $('btn-start').disabled = true;
     }
+    $('btn-start').disabled = dataErrors.length > 0;
 
     const done = answeredCount();
     $('btn-resume').hidden = dataErrors.length > 0 || done === 0;
@@ -287,6 +451,7 @@
 
   function renderTypeGrid(container, currentCode) {
     clear(container);
+    if (!CAT) return;
     GROUP_ORDER.forEach(function (g) {
       const wrap = el('div', 'type-group');
       wrap.setAttribute('data-group', g);
@@ -296,7 +461,9 @@
         const code = col[0] + g + col[1];
         const tile = makeButton('', 'type-tile' + (code === currentCode ? ' current' : ''), function () { go('t=' + code); });
         tile.setAttribute('aria-label', code + ' ' + typeName(code));
-        tile.appendChild(el('span', 't-emoji', TYPES[code].emoji));
+        const v = el('span', 't-emoji');
+        renderVisual(v, characterOf(code));
+        tile.appendChild(v);
         tile.appendChild(el('span', 't-code', code));
         tile.appendChild(el('span', 't-name', typeName(code)));
         grid.appendChild(tile);
@@ -460,7 +627,7 @@
   function showOwnResult(result) {
     const encoded = encodeResult(result);
     save(OWN_KEY, {
-      qv: E.QUESTIONNAIRE_VERSION, sv: E.SCORING_VERSION, cv: CONTENT.contentVersion || null,
+      qv: E.QUESTIONNAIRE_VERSION, sv: E.SCORING_VERSION, cv: CAT.rules.version,
       r: encoded, answers: state.answers, ties: state.ties
     });
     drop(PROGRESS_KEY);
@@ -478,6 +645,10 @@
       return null;
     }
   }
+  function currentOwnResult() {
+    const own = load(OWN_KEY);
+    return own && typeof own.r === 'string' ? ownResultFor(own.r) : null;
+  }
 
   function reviewAnswers() {
     const own = load(OWN_KEY);
@@ -489,113 +660,145 @@
     go('quiz');
   }
 
-  // mode: 'own'(이 브라우저에서 검사한 결과) | 'shared'(공유받은 링크)
-  function renderResult(result, mode) {
-    const code = result.typeCode;
-    // 네 축이 모두 경계(Level 0~1)면 유형 소개 글·캐치프레이즈·해시태그를 내 설명처럼 보여주지 않는다 (명세 11.5)
-    const showStory = !result.allBoundary;
-
-    renderCard(code, mode === 'own' ? '당신의 사람 유형은?' : '공유받은 결과', copyModeFor(result));
-    renderNotices(result, mode);
-    renderActions($('result-actions'), result, mode);
-
-    $('sec-bars').hidden = false;
-    renderAnalysis(result, mode);
-
-    renderList($('sec-moments'), $('result-moments'),
-      mode === 'own' ? E.selectResonance(result, CONTENT).map(function (c) { return c.text; }) : []);
-    renderList($('sec-pairs'), $('result-pairs'),
-      E.selectPairContent(result, CONTENT).map(function (p) { return p.text; }));
-
-    $('story-note').hidden = showStory;
-    if (!showStory) {
-      $('story-note-text').textContent = '네 가지 축이 모두 경계에 가까운 결과예요. 유형 이름은 공유용 기본 캐릭터로 봐 주세요. 한쪽으로 뚜렷하게 기운 사람을 기준으로 쓴 유형 소개 글은 여기서는 생략했어요.';
-      $('story-note-link').textContent = code + ' 유형 소개 글 보기 →';
-    }
-    renderStory(code, showStory, false);
-
-    renderAdjacent(result);
-    renderActions($('result-actions-bottom'), result, mode);
-    renderTypeGrid($('result-type-grid'), code);
-  }
-
-  function renderTypePage(code) {
-    renderCard(code, '16가지 사람 유형', 'full');
-    clear($('result-notices'));
-    renderActions($('result-actions'), null, 'type');
-    $('sec-bars').hidden = true;
-    renderList($('sec-moments'), $('result-moments'), TYPES[code].moments || []);
-    renderList($('sec-pairs'), $('result-pairs'), []);
-    $('story-note').hidden = true;
-    renderStory(code, true, true);
-    $('sec-adjacent').hidden = true;
-    renderActions($('result-actions-bottom'), null, 'type');
-    renderTypeGrid($('result-type-grid'), code);
-  }
-
-  // 결과 카드 문구 수준: 'full' = 캐치프레이즈·해시태그(강한 문구)까지, 'base' = 기본 한 줄(tagline)만, 'none' = 없음
-  function copyModeFor(result) {
-    if (result.axes.every(function (a) { return a.level >= STRONG_COPY_MIN_LEVEL; })) return 'full';
-    return result.allBoundary ? 'none' : 'base';
-  }
-
-  function cardCopy(t, copyMode) {
-    const line = copyMode === 'full' ? authored(t.catchphrase) || authored(t.tagline)
-      : copyMode === 'base' ? authored(t.tagline) : null;
-    const tags = copyMode === 'full' && Array.isArray(t.hashtags) ? t.hashtags.filter(authored) : [];
-    return { line: line, tags: tags };
-  }
-
-  function renderCard(code, eyebrow, copyMode) {
-    const t = TYPES[code];
+  // 결과 카드 (1~3): 캐릭터, 코드, 이름, 성향, 캐치프레이즈(헤드라인), 해시태그
+  function renderCard(code, eyebrow, headlineText, tagTexts) {
     $('screen-result').setAttribute('data-group', groupOf(code));
     $('screen-result').setAttribute('data-code', code);
     document.title = code + ' ' + typeName(code) + ' — 사람 유형 검사';
     $('result-eyebrow').textContent = eyebrow;
-    $('result-emoji').textContent = t.emoji;
+    renderVisual($('result-visual'), characterOf(code));
     $('result-code').textContent = code;
     $('result-name').textContent = typeName(code);
     $('result-traits').textContent = traitsOf(code);
 
-    const copy = cardCopy(t, copyMode);
-    $('result-catch').hidden = !copy.line;
-    $('result-catch').textContent = copy.line ? '“' + copy.line + '”' : '';
+    $('result-catch').hidden = !headlineText;
+    $('result-catch').textContent = headlineText ? '“' + headlineText + '”' : '';
 
     const tags = $('result-hashtags');
     clear(tags);
-    copy.tags.forEach(function (h) { tags.appendChild(el('span', null, '#' + h)); });
-    tags.hidden = copy.tags.length === 0;
+    (tagTexts || []).forEach(function (h) { tags.appendChild(el('span', null, h)); });
+    tags.hidden = tags.children.length === 0;
   }
 
-  function renderNotices(result, mode) {
+  function hideDetailSections() {
+    ['sec-bars', 'sec-pairs', 'sec-moments', 'sec-points', 'sec-fact', 'sec-archetype', 'story-note', 'sec-adjacent', 'sec-compare', 'share-panel']
+      .forEach(function (id) { $(id).hidden = true; });
+    clear($('share-panel'));
+    clear($('result-notices'));
+  }
+
+  // 내 결과: content.js buildResultContent가 고른 콘텐츠만 그린다. 비어 있는 섹션은 숨긴다.
+  function renderOwn(result) {
+    const view = PC.buildResultContent(result, CAT);
+    const L = CAT.rules.labels;
+    state.view = view;
+    state.result = result;
+    hideDetailSections();
+
+    renderCard(view.code, '당신의 사람 유형은?', view.headline.text, view.tags.map(function (t) { return t.text; }));
+    renderOwnNotices(view);
+    renderActions($('result-actions'), 'own');
+
+    renderBars(view.axisDisplay, view.highlightAxes, true);
+    $('bars-title').textContent = '나의 성향 분석';
+
+    renderList($('sec-pairs'), $('result-pairs'), view.pairs);
+    $('pairs-label').textContent = L.interpretation;
+    renderList($('sec-moments'), $('result-moments'), view.resonance);
+    $('moments-title').textContent = L.directEvidence;
+    renderPoints(view.charmPoints, view.misunderstandingPoints, L.interpretation);
+    renderFact(view.realityCheck, L.characterJoke);
+    renderArchetype(view.archetypeExamples, L);
+
+    $('story-note').hidden = Boolean(view.archetypeExamples);
+    if (!view.archetypeExamples) {
+      $('story-note-text').textContent = '이 유형의 대표 캐릭터 설명은 네 가지 축이 모두 뚜렷하게 나타날 때 결과에 함께 보여 드려요. 유형 소개에서 대표 캐릭터 예시를 볼 수 있어요.';
+      $('story-note-link').textContent = view.code + ' 유형 소개 보기 →';
+    }
+
+    renderGroup(view.code);
+    renderAdjacent(result, view.adjacentTypes);
+    $('sec-compare').hidden = false;
+    renderInviteBox($('compare-invite'), result);
+    renderActions($('result-actions-bottom'), 'own');
+    renderTypeGrid($('result-type-grid'), view.code);
+  }
+
+  // 공유받은 결과: 공유 링크에 담긴 필드(payload)만 그린다.
+  function renderShared(payload) {
+    hideDetailSections();
+    renderCard(payload.code, '공유받은 결과', payload.headline, payload.tags);
+    $('result-notices').appendChild(el('div', 'notice', '공유한 사람이 고른 내용만 보여요. 문항별 응답과 세부 분석은 담겨 있지 않아요.'));
+    renderActions($('result-actions'), 'shared');
+    if (payload.axisDisplay.length) {
+      renderBars(payload.axisDisplay.map(function (a) {
+        const d = axisDef(a.axis);
+        return { axis: a.axis, name: d.name, left: a.left, right: a.right, leftName: d.leftName, rightName: d.rightName, leftDisplay: a.leftDisplay, rightDisplay: a.rightDisplay };
+      }), [], false);
+      $('bars-title').textContent = '성향 지수';
+    }
+    renderGroup(payload.code);
+    renderActions($('result-actions-bottom'), 'shared');
+    renderTypeGrid($('result-type-grid'), payload.code);
+  }
+
+  // 유형 소개 화면: 유형의 대표 캐릭터 예시. 개인 결과가 아니라는 표시를 붙인다.
+  function renderTypePage(code) {
+    const t = CAT.types[code];
+    const L = CAT.rules.labels;
+    state.view = null;
+    hideDetailSections();
+    renderCard(code, '16가지 사람 유형', t.catchphrase.strong.text, (CAT.hashtags[code] || []).map(function (h) { return h.text; }));
+    $('result-notices').appendChild(el('div', 'notice', L.archetypeExample));
+    renderActions($('result-actions'), 'type');
+    renderPoints(t.charmPoints, t.misunderstandingPoints, L.interpretation);
+    renderFact(t.realityCheck, L.characterJoke);
+    renderArchetype({
+      label: L.archetypeExample, paragraphs: t.baseDescription.paragraphs, sceneCandidates: t.sceneCandidates,
+      situations: t.situations, possibleQuotes: t.possibleQuotes, flavorTags: []
+    }, L);
+    renderGroup(code);
+    renderActions($('result-actions-bottom'), 'type');
+    renderTypeGrid($('result-type-grid'), code);
+  }
+
+  function renderOwnNotices(view) {
     const box = $('result-notices');
-    clear(box);
-    if (mode === 'own' && result.reviewSuggested) {
+    view.notes.forEach(function (note) {
       const n = el('div', 'notice');
-      n.appendChild(el('p', null, '모든 문항에 같은 답을 선택했어요. 필요하다면 응답을 다시 확인할 수 있어요.'));
-      n.appendChild(makeButton('응답 다시 확인하기', 'btn-text btn-link', reviewAnswers));
+      n.appendChild(el('p', null, note));
+      if (note === CAT.rules.reviewNote) n.appendChild(makeButton('응답 다시 확인하기', 'btn-text btn-link', reviewAnswers));
+      box.appendChild(n);
+    });
+    const invite = decodeCompare(CAT, load(INVITE_KEY));
+    if (invite) {
+      const n = el('div', 'notice');
+      n.appendChild(el('p', null, '친구가 보낸 비교 요청이 있어요 (' + invite.typeCode + ' ' + typeName(invite.typeCode) + ').'));
+      n.appendChild(makeButton('비교 보러 가기', 'btn-text btn-link', function () { go('c=' + load(INVITE_KEY)); }));
       box.appendChild(n);
     }
-    if (result.allNeutral) {
-      box.appendChild(el('div', 'notice', "모든 문항에 '반반이다'를 골라서 구체적인 성향을 판별하기 어려웠어요. 유형 코드는 마지막 추가 선택으로 정해졌어요."));
-    }
   }
 
-  function renderAnalysis(result, mode) {
-    $('bars-title').textContent = mode === 'own' ? '나의 성향 분석' : '성향 분석';
-    const top = result.axes.filter(function (a) { return result.highlightAxes.indexOf(a.axis) !== -1; });
-    $('highlight-line').textContent = top.length
-      ? '가장 두드러지는 성향: ' + top.map(function (a) { return sideName(a) + ' ' + a.leadingDisplay + '%'; }).join(', ')
-      : '75% 이상으로 두드러지는 대표 성향은 없어요. 축마다 기운 정도를 확인해 보세요.';
-
+  // 축별 막대. full = 내 결과(강도 배지·설명·패턴 안내 포함), 아니면 공유받은 성향 지수만.
+  function renderBars(axes, highlightAxes, full) {
+    $('sec-bars').hidden = false;
     const box = $('result-bars');
     clear(box);
-    result.axes.forEach(function (a) {
-      box.appendChild(axisRow(a, result.highlightAxes.indexOf(a.axis) !== -1));
-    });
+    axes.forEach(function (a) { box.appendChild(axisRow(a, highlightAxes.indexOf(a.axis) !== -1, full)); });
+    const line = $('highlight-line');
+    line.hidden = !full;
+    if (full) {
+      const top = axes.filter(function (a) { return highlightAxes.indexOf(a.axis) !== -1; });
+      line.textContent = top.length
+        ? '가장 두드러지는 성향: ' + top.map(function (a) {
+          return (a.letter === a.left ? a.leftName : a.rightName) + ' ' + Math.max(a.leftDisplay, a.rightDisplay) + '%';
+        }).join(', ')
+        : '75% 이상으로 두드러지는 대표 성향은 없어요. 축마다 기운 정도를 확인해 보세요.';
+    }
+    $('bars-fine').textContent = CAT.rules.labels.percentage;
   }
 
-  function axisRow(a, isTop) {
+  function axisRow(a, isTop, full) {
     const row = el('div', 'bar-row' + (isTop ? ' top' : ''));
     row.setAttribute('data-axis', a.axis);
 
@@ -603,12 +806,12 @@
     head.appendChild(el('span', 'bar-axis', a.name));
     const badges = el('span', 'badges');
     if (isTop) badges.appendChild(el('span', 'badge badge-top', '대표 성향'));
-    badges.appendChild(el('span', 'badge badge-level', a.levelName));
+    if (full) badges.appendChild(el('span', 'badge badge-level', a.levelName));
     head.appendChild(badges);
     row.appendChild(head);
 
-    const leftWins = a.D < 0;
-    const rightWins = a.D > 0;
+    const leftWins = a.leftDisplay > a.rightDisplay;
+    const rightWins = a.rightDisplay > a.leftDisplay;
     const labels = el('div', 'bar-labels');
     labels.appendChild(el('span', leftWins ? 'win' : null, a.left + ' ' + a.leftName + ' ' + a.leftDisplay + '%'));
     labels.appendChild(el('span', rightWins ? 'win' : null, a.right + ' ' + a.rightName + ' ' + a.rightDisplay + '%'));
@@ -616,147 +819,265 @@
 
     const track = el('div', 'bar-track');
     track.setAttribute('role', 'img');
-    track.setAttribute('aria-label', a.leftName + ' ' + a.leftDisplay + '%, ' + a.rightName + ' ' + a.rightDisplay + '%, ' + a.levelName);
-    const fromRight = a.letter === a.right;
-    const fill = el('div', 'bar-fill ' + (fromRight ? 'from-right' : 'from-left') + (a.D === 0 ? ' even' : ''));
+    track.setAttribute('aria-label', a.leftName + ' ' + a.leftDisplay + '%, ' + a.rightName + ' ' + a.rightDisplay + '%' + (full ? ', ' + a.levelName : ''));
+    const fromRight = full ? a.letter === a.right : rightWins;
+    const fill = el('div', 'bar-fill ' + (fromRight ? 'from-right' : 'from-left') + (leftWins || rightWins ? '' : ' even'));
     fill.style.width = (fromRight ? a.rightDisplay : a.leftDisplay) + '%';
     track.appendChild(fill);
     track.appendChild(el('div', 'bar-mid'));
     row.appendChild(track);
 
-    const msg = axisMessage(a);
-    if (msg) row.appendChild(el('p', 'axis-msg', msg));
-    axisNotes(a).forEach(function (n) { row.appendChild(el('p', 'axis-note', n)); });
+    if (full) {
+      if (a.text) row.appendChild(el('p', 'axis-msg', a.text));
+      [a.patternNote, a.tieNote].filter(Boolean).forEach(function (n) { row.appendChild(el('p', 'axis-note', n)); });
+    }
     return row;
   }
 
-  // 축별 설명: Level 0 → balance, Level 1~4 → 해당 글자·강도 문구. 전 문항 중립이면 행동 설명을 하지 않는다.
-  function axisMessage(a) {
-    if (a.pattern === 'all_neutral') return null;
-    if (a.level === 0) return authored(CONTENT.balance && CONTENT.balance[a.axis]);
-    const byLetter = CONTENT.strength && CONTENT.strength[a.letter];
-    return authored(byLetter && byLetter[a.level]);
-  }
-
-  // 응답 패턴·추가 선택 안내 (명세 9.2, 10.2). 패턴 문구가 작성돼 있으면 그것을 쓴다.
-  function axisNotes(a) {
-    const notes = [];
-    const byAxis = a.pattern && CONTENT.patterns ? CONTENT.patterns[a.axis] : null;
-    const written = byAxis ? authored(byAxis[a.pattern]) : null;
-    if (written) notes.push(written);
-    else if (a.pattern === 'all_neutral') notes.push("이 축의 문항에 모두 '반반이다'를 골라서, 어느 쪽 성향인지 판별하기 어려워요.");
-    else if (a.pattern === 'mixed') notes.push('이 축에서는 양쪽 방향의 응답이 함께 나타났어요.');
-    else if (a.pattern === 'neutral_heavy') notes.push("이 축은 '반반이다' 응답이 절반 이상이라, 가볍게 참고해 주세요.");
-    if (a.tieBreakUsed) {
-      // 글자 읽는 소리 끝 받침이 ㄹ이 아닌 받침이면(엠) '으로', 받침 없음·ㄹ받침(엘·알)이면 '로'
-      const ro = a.letter === 'M' ? '으로' : '로';
-      notes.push(a.leftName + '과 ' + a.rightName + '의 점수가 같아요. 마지막 선택을 반영해 유형 코드에는 ' +
-        a.letter + ro + ' 표시했지만, 어느 한쪽 성향이 더 강하다고 해석하지는 않아요.');
-    }
-    return notes;
-  }
-
+  // items: [{text}] 또는 문자열 배열. 비어 있으면 섹션을 숨긴다.
   function renderList(section, list, items) {
     clear(list);
-    items.filter(authored).forEach(function (text) { list.appendChild(el('li', null, text)); });
+    (items || []).forEach(function (it) {
+      const text = typeof it === 'string' ? it : it && it.text;
+      if (typeof text === 'string' && text.trim()) list.appendChild(el('li', null, text));
+    });
     section.hidden = list.children.length === 0;
   }
 
-  function renderStory(code, show, isTypePage) {
-    const t = TYPES[code];
-    const g = groupOf(code);
-    $('type-story').hidden = !show;
-    if (!show) return;
-    $('story-title').textContent = isTypePage ? '이런 사람이에요' : '이 유형은 이런 사람이에요';
+  function renderPoints(charms, misunderstandings, label) {
+    const c = (charms || [])[0];
+    const m = (misunderstandings || [])[0];
+    $('result-charm').textContent = c ? c.text : '';
+    $('result-misunderstood').textContent = m ? m.text : '';
+    $('charm-card').hidden = !c;
+    $('mis-card').hidden = !m;
+    $('points-label').textContent = label;
+    $('sec-points').hidden = !(c || m);
+  }
 
-    const desc = $('result-desc');
+  function renderFact(entry, label) {
+    $('result-factbomb').textContent = entry ? entry.text : '';
+    $('fact-label').textContent = label;
+    $('sec-fact').hidden = !entry;
+  }
+
+  function renderArchetype(ax, L) {
+    $('sec-archetype').hidden = !ax;
+    if (!ax) return;
+    $('archetype-label').textContent = ax.label;
+    const desc = $('archetype-desc');
     clear(desc);
-    (t.description || []).filter(authored).forEach(function (p) { desc.appendChild(el('p', null, p)); });
+    (ax.paragraphs || []).forEach(function (p) { desc.appendChild(el('p', null, p)); });
 
-    const charm = authored(t.charm);
-    const misunderstood = authored(t.misunderstood);
-    $('result-charm').textContent = charm || '';
-    $('result-misunderstood').textContent = misunderstood || '';
-    $('sec-points').hidden = !(charm || misunderstood);
-    $('result-charm').parentNode.hidden = !charm;
-    $('result-misunderstood').parentNode.hidden = !misunderstood;
+    renderList($('archetype-scenes-wrap'), $('archetype-scenes'), ax.sceneCandidates);
 
-    const quotes = $('result-quotes');
+    const dl = $('archetype-situations');
+    clear(dl);
+    Object.keys(ax.situations || {}).forEach(function (k) {
+      const e = ax.situations[k];
+      if (!e || !e.text) return;
+      dl.appendChild(el('dt', null, k));
+      dl.appendChild(el('dd', null, e.text));
+    });
+    $('archetype-situations-wrap').hidden = dl.children.length === 0;
+
+    const quotes = $('archetype-quotes');
     clear(quotes);
-    (t.quotes || []).filter(authored).forEach(function (q) { quotes.appendChild(el('li', null, '“' + q + '”')); });
-    quotes.parentNode.hidden = quotes.children.length === 0;
+    (ax.possibleQuotes || []).forEach(function (q) { quotes.appendChild(el('li', null, '“' + q.text + '”')); });
+    $('archetype-quotes-wrap').hidden = quotes.children.length === 0;
 
-    $('result-factbomb').textContent = authored(t.factBomb) || '';
-    $('result-factbomb').parentNode.hidden = !authored(t.factBomb);
+    const tags = $('archetype-tags');
+    clear(tags);
+    (ax.flavorTags || []).forEach(function (t) { tags.appendChild(el('span', null, t.text)); });
+    $('flavor-label').textContent = L.characterFlavor;
+    $('archetype-tags-wrap').hidden = tags.children.length === 0;
+  }
 
+  function renderGroup(code) {
+    const g = groupOf(code);
     $('group-title').textContent = g + ' · ' + GROUPS[g].name;
     $('group-desc').textContent = GROUPS[g].desc;
   }
 
-  function renderAdjacent(result) {
+  function renderAdjacent(result, adjacent) {
     const box = $('result-adjacent');
     clear(box);
-    result.adjacentTypes.forEach(function (code) {
+    adjacent.forEach(function (adj) {
+      const code = adj.code;
       let i = 0;
       while (i < 4 && code.charAt(i) === result.typeCode.charAt(i)) i += 1;
       const a = result.axes[i];
       const tile = makeButton('', 'adjacent-tile', function () { go('t=' + code); });
       tile.setAttribute('data-group', groupOf(code));
-      tile.appendChild(el('span', 't-emoji', TYPES[code].emoji));
+      const v = el('span', 't-emoji');
+      renderVisual(v, characterOf(code));
+      tile.appendChild(v);
       const textBox = el('span', 'adj-text');
       textBox.appendChild(el('span', 't-code', code));
-      textBox.appendChild(el('span', 't-name', typeName(code)));
+      textBox.appendChild(el('span', 't-name', adj.name));
       textBox.appendChild(el('span', 'adj-why', a.name + '이 경계에 가까워요'));
       tile.appendChild(textBox);
       box.appendChild(tile);
     });
-    $('sec-adjacent').hidden = result.adjacentTypes.length === 0;
+    $('sec-adjacent').hidden = adjacent.length === 0;
   }
 
-  function renderActions(container, result, mode) {
+  function startQuizButton(label, wide) {
+    const b = makeButton(label, 'btn btn-primary' + (wide ? ' btn-wide' : ''), function () {
+      resetQuiz();
+      go('quiz');
+    });
+    b.disabled = dataErrors.length > 0;
+    return b;
+  }
+
+  function renderActions(container, mode) {
     clear(container);
     if (mode === 'own') {
-      container.appendChild(makeButton('결과 공유하기', 'btn btn-primary', function () { shareResult(result); }));
-      container.appendChild(makeButton('링크 복사', 'btn btn-secondary', function () {
-        copyText(location.href, '링크를 복사했어요');
+      container.appendChild(makeButton('결과 공유하기', 'btn btn-primary', openSharePanel));
+      container.appendChild(makeButton('친구와 비교하기', 'btn btn-secondary', function () {
+        $('sec-compare').scrollIntoView({ behavior: 'smooth', block: 'start' });
       }));
       container.appendChild(makeButton('다시 검사하기', 'btn btn-secondary btn-wide', function () {
         resetQuiz();
         go('quiz');
       }));
+    } else if (mode === 'shared') {
+      container.appendChild(startQuizButton('나도 검사하기', false));
+      const code = $('screen-result').getAttribute('data-code');
+      container.appendChild(makeButton('유형 소개 보기', 'btn btn-secondary', function () { go('t=' + code); }));
     } else {
-      const start = makeButton(mode === 'shared' ? '나도 검사하기' : '검사하러 가기', 'btn btn-primary btn-wide', function () {
-        resetQuiz();
-        go('quiz');
-      });
-      start.disabled = dataErrors.length > 0;
-      container.appendChild(start);
+      container.appendChild(startQuizButton('검사하러 가기', true));
     }
   }
 
-  /* ───────── 공유 ───────── */
+  /* ───────── 공유 (사용자가 직접 고르고 동의한 내용만) ───────── */
 
-  function shareText(result) {
-    const code = result.typeCode;
-    const t = TYPES[code];
-    const lines = ['나의 사람 유형은 ' + code + ' — ' + typeName(code) + '!'];
-    const copy = cardCopy(t, copyModeFor(result));
-    if (copy.line) lines.push(copy.line);
-    if (copy.tags.length) lines.push(copy.tags.map(function (h) { return '#' + h; }).join(' '));
+  function shareCardTitle(id) {
+    const card = CAT.rules.shareCards.find(function (c) { return c.id === id; });
+    return card ? card.title : id;
+  }
+
+  function scoreSummary(axisDisplay) {
+    return axisDisplay.map(function (a) {
+      const d = axisDef(a.axis);
+      if (a.leftDisplay === a.rightDisplay) return d.leftName + '·' + d.rightName + ' 50%';
+      return a.leftDisplay > a.rightDisplay ? d.leftName + ' ' + a.leftDisplay + '%' : d.rightName + ' ' + a.rightDisplay + '%';
+    }).join(' · ');
+  }
+
+  // 공유 문구: buildSharePayload가 돌려준 필드만 쓴다.
+  function shareMessage(payload) {
+    const lines = [];
+    if (payload.kind === 'type') {
+      lines.push(payload.character.fallbackEmoji + ' 나의 사람 유형은 ' + payload.code + ' — ' + payload.name + '!');
+      if (payload.headline) lines.push('“' + payload.headline + '”');
+      if (payload.tags.length) lines.push(payload.tags.join(' '));
+      if (payload.axisDisplay.length) lines.push(scoreSummary(payload.axisDisplay));
+    } else {
+      lines.push(payload.code + ' ' + payload.name + ' — ' + shareCardTitle('facts'));
+      payload.resonanceTexts.forEach(function (t) { lines.push('· ' + t); });
+    }
+    lines.push(CAT.rules.shareCTA);
     return lines.join('\n');
   }
 
-  function shareResult(result) {
-    const text = shareText(result);
-    const url = location.href;
-    const fallback = function () { copyText(text + '\n' + url, '결과 문구와 링크를 복사했어요'); };
-    if (navigator.share) {
-      navigator.share({ title: document.title, text: text, url: url }).catch(function (e) {
-        if (!e || e.name !== 'AbortError') fallback();
+  function openSharePanel() {
+    const view = state.view, result = state.result;
+    if (!view) return;
+    const panel = $('share-panel');
+    const maxFacts = CAT.rules.limits.factShare;
+    const sel = {
+      kind: 'type',
+      tags: view.shareTags.map(function (t) { return t.id; }),
+      scores: true,
+      facts: view.resonance.slice(0, maxFacts).map(function (r) { return r.id; }),
+      consent: false
+    };
+    const options = function () {
+      return { selectedTags: sel.tags, selectedIds: sel.facts, includeScores: sel.scores };
+    };
+    // 실제로 나갈 내용. consent는 사용자가 체크한 값을 그대로 넘긴다 (체크 전에는 null).
+    const outgoing = function (consent) {
+      const payload = PC.buildSharePayload(view, sel.kind, Object.assign(options(), { consent: consent }));
+      if (!payload) return null;
+      return {
+        payload: payload,
+        text: shareMessage(payload),
+        url: sel.kind === 'type' ? siteUrl() + '#s=' + encodeShare(view, result, sel.tags, sel.scores) : siteUrl()
+      };
+    };
+
+    const draw = function () {
+      clear(panel);
+      panel.hidden = false;
+      panel.appendChild(el('h2', 'panel-title', '결과 공유하기'));
+      panel.appendChild(el('p', 'section-label', '공유할 내용을 고르세요. 문항별 응답, 추가 선택, 세부 분석은 공유되지 않아요.'));
+
+      const kinds = el('div', 'seg');
+      ['type', 'facts'].forEach(function (k) {
+        if (k === 'facts' && !view.resonance.length) return;
+        const b = makeButton(shareCardTitle(k), 'seg-btn', function () { sel.kind = k; sel.consent = false; draw(); });
+        b.setAttribute('aria-pressed', sel.kind === k ? 'true' : 'false');
+        kinds.appendChild(b);
       });
-    } else {
-      fallback();
-    }
+      panel.appendChild(kinds);
+
+      const opts = el('div', 'share-options');
+      if (sel.kind === 'type') {
+        view.shareTags.forEach(function (t) {
+          opts.appendChild(checkRow(t.text, sel.tags.indexOf(t.id) !== -1, function (on) {
+            sel.tags = view.shareTags.map(function (x) { return x.id; }).filter(function (id) { return id === t.id ? on : sel.tags.indexOf(id) !== -1; });
+            sel.consent = false;
+            draw();
+          }));
+        });
+        opts.appendChild(checkRow('성향 지수(%) 함께 공유', sel.scores, function (on) { sel.scores = on; sel.consent = false; draw(); }));
+      } else {
+        view.resonance.forEach(function (r) {
+          const checked = sel.facts.indexOf(r.id) !== -1;
+          const row = checkRow(r.text, checked, function (on) {
+            sel.facts = view.resonance.map(function (x) { return x.id; }).filter(function (id) { return id === r.id ? on : sel.facts.indexOf(id) !== -1; });
+            sel.consent = false;
+            draw();
+          });
+          if (!checked && sel.facts.length >= maxFacts) row.querySelector('input').disabled = true;
+          opts.appendChild(row);
+        });
+        opts.appendChild(el('p', 'fine', '최대 ' + maxFacts + '개까지 고를 수 있어요.'));
+      }
+      panel.appendChild(opts);
+
+      const preview = outgoing(true);
+      panel.appendChild(el('p', 'section-label', '미리보기'));
+      panel.appendChild(el('pre', 'share-preview', preview ? preview.text + '\n' + preview.url : ''));
+
+      panel.appendChild(checkRow('미리보기에 보이는 내용만 공유된다는 것을 확인했어요.', sel.consent, function (on) { sel.consent = on; draw(); }, 'consent'));
+
+      const acts = el('div', 'result-actions panel-actions');
+      const shareBtn = makeButton('공유하기', 'btn btn-primary', function () {
+        const out = outgoing(sel.consent);
+        if (!out) return;
+        if (navigator.share) {
+          navigator.share({ title: document.title, text: out.text, url: out.url }).catch(function (e) {
+            if (!e || e.name !== 'AbortError') copyText(out.text + '\n' + out.url, '공유 문구와 링크를 복사했어요');
+          });
+        } else {
+          copyText(out.text + '\n' + out.url, '공유 문구와 링크를 복사했어요');
+        }
+      });
+      const copyBtn = makeButton('문구·링크 복사', 'btn btn-secondary', function () {
+        const out = outgoing(sel.consent);
+        if (out) copyText(out.text + '\n' + out.url, '공유 문구와 링크를 복사했어요');
+      });
+      shareBtn.disabled = copyBtn.disabled = !sel.consent || !preview;
+      acts.appendChild(shareBtn);
+      acts.appendChild(copyBtn);
+      acts.appendChild(makeButton('닫기', 'btn-text btn-wide', function () { panel.hidden = true; clear(panel); }));
+      panel.appendChild(acts);
+    };
+    draw();
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function copyText(str, okMessage) {
@@ -786,6 +1107,152 @@
     return ok;
   }
 
+  function shareOrCopy(text, url, okMessage) {
+    if (navigator.share) {
+      navigator.share({ title: document.title, text: text, url: url }).catch(function (e) {
+        if (!e || e.name !== 'AbortError') copyText(text + '\n' + url, okMessage);
+      });
+    } else {
+      copyText(text + '\n' + url, okMessage);
+    }
+  }
+
+  /* ───────── 친구 비교 (두 사람 모두 동의) ───────── */
+
+  // 비교 링크 만들기: 내가 동의해야 링크가 만들어진다. 링크에는 응답이 담기지 않는다.
+  function renderInviteBox(container, result) {
+    let consent = false;
+    const draw = function () {
+      clear(container);
+      container.appendChild(el('p', 'muted', '비교 링크를 친구에게 보내면, 친구가 자기 검사 결과로 동의한 뒤 두 사람의 성향 차이를 볼 수 있어요. 궁합 점수나 최고·최악의 궁합은 보여 주지 않아요.'));
+      container.appendChild(checkRow('비교 링크에 내 유형 코드, 축별 성향 강도(5단계), 캐릭터 조합 문구를 보여 줄 수 있는지 여부가 담기는 것에 동의해요. 문항별 응답은 담기지 않아요.', consent, function (on) { consent = on; draw(); }, 'consent'));
+      const acts = el('div', 'result-actions panel-actions');
+      const link = function () {
+        if (!consent) return null;
+        const profile = PC.comparisonProfile(result, CAT);
+        return profile ? siteUrl() + '#c=' + encodeCompare(profile) : null;
+      };
+      const text = '나랑 성향 비교해 볼래? 나는 ' + result.typeCode + ' ' + typeName(result.typeCode) + '!';
+      const shareBtn = makeButton('비교 링크 보내기', 'btn btn-primary', function () {
+        const url = link();
+        if (url) shareOrCopy(text, url, '비교 링크를 복사했어요');
+      });
+      const copyBtn = makeButton('비교 링크 복사', 'btn btn-secondary', function () {
+        const url = link();
+        if (url) copyText(url, '비교 링크를 복사했어요');
+      });
+      shareBtn.disabled = copyBtn.disabled = !consent;
+      acts.appendChild(shareBtn);
+      acts.appendChild(copyBtn);
+      container.appendChild(acts);
+    };
+    draw();
+  }
+
+  function compareCard(code, who) {
+    const card = el('div', 'compare-card');
+    card.setAttribute('data-group', groupOf(code));
+    card.appendChild(el('span', 'compare-who', who));
+    const v = el('span', 'compare-emoji');
+    renderVisual(v, characterOf(code));
+    card.appendChild(v);
+    card.appendChild(el('span', 't-code', code));
+    card.appendChild(el('span', 't-name', typeName(code)));
+    return card;
+  }
+
+  function renderCompare(profile, token) {
+    const own = currentOwnResult();
+    document.title = '친구 비교 — 사람 유형 검사';
+    const cards = $('compare-cards');
+    clear(cards);
+    if (own) cards.appendChild(compareCard(own.typeCode, '나'));
+    cards.appendChild(compareCard(profile.typeCode, '친구'));
+    $('compare-result').hidden = true;
+
+    const gate = $('compare-gate');
+    clear(gate);
+    const bottom = $('compare-bottom');
+    clear(bottom);
+    if (!own) {
+      gate.appendChild(el('p', 'muted', '친구(' + profile.typeCode + ' ' + typeName(profile.typeCode) + ')가 성향 비교를 요청했어요. 비교하려면 먼저 내 검사 결과가 필요해요. 검사를 마치면 이 비교로 돌아올 수 있어요.'));
+      const b = makeButton('검사하고 비교하기', 'btn btn-primary btn-block', function () {
+        save(INVITE_KEY, token);
+        resetQuiz();
+        go('quiz');
+      });
+      b.disabled = dataErrors.length > 0;
+      gate.appendChild(b);
+      return;
+    }
+    let consent = false;
+    const draw = function () {
+      clear(gate);
+      gate.appendChild(el('p', 'muted', '친구가 동의해서 보낸 비교 링크예요. 내 결과를 쓰는 데 동의하면 이 화면에서만 비교 결과가 보여요. 어디로도 전송되지 않아요.'));
+      gate.appendChild(checkRow('이 비교에 내 검사 결과를 사용하는 데 동의해요.', consent, function (on) { consent = on; draw(); }, 'consent'));
+      const b = makeButton('비교 보기', 'btn btn-primary btn-block', function () {
+        const cmp = PC.compareWithProfile(own, profile, CAT, { consentOwn: consent, consentFriend: true });
+        if (cmp) { drop(INVITE_KEY); renderComparison(cmp, own); }
+      });
+      b.disabled = !consent;
+      gate.appendChild(b);
+    };
+    draw();
+    bottom.appendChild(makeButton('내 결과 보기', 'btn btn-secondary btn-wide', function () { go('r=' + encodeResult(own)); }));
+  }
+
+  function renderComparison(cmp, own) {
+    const L = CAT.rules.labels;
+    $('compare-gate').hidden = false;
+    clear($('compare-gate'));
+    $('compare-result').hidden = false;
+    $('compare-label').textContent = cmp.displayMode === 'characterJoke' ? L.characterJoke : L.interpretation;
+    $('compare-headline').textContent = '“' + cmp.headline + '”';
+    $('compare-desc').textContent = cmp.description || '';
+    $('compare-desc').hidden = !cmp.description;
+    $('compare-fact').textContent = cmp.realityCheck || '';
+    $('compare-fact').hidden = !cmp.realityCheck;
+    const list = $('compare-axes');
+    clear(list);
+    cmp.axisComparisons.forEach(function (c) {
+      const li = el('li');
+      li.setAttribute('data-mode', c.mode);
+      const head = el('div', 'axis-compare-head');
+      head.appendChild(el('span', 'bar-axis', axisDef(c.axis).name));
+      head.appendChild(el('span', 'badge badge-level', COMPARE_MODE[c.mode]));
+      li.appendChild(head);
+      li.appendChild(el('p', null, c.text));
+      list.appendChild(li);
+    });
+    $('compare-note').textContent = cmp.note;
+
+    // 친구도 같은 비교를 보려면 내 비교 링크가 필요하다. 비교 결과 공유는 친구 유형이 함께 나가므로 따로 확인받는다.
+    const more = $('compare-more');
+    clear(more);
+    more.appendChild(el('h2', 'panel-title', '친구에게도 보여 주기'));
+    const invite = el('div');
+    renderInviteBox(invite, own);
+    more.appendChild(invite);
+    let ok = false;
+    const shareBox = el('div', 'sub-block');
+    const drawShare = function () {
+      clear(shareBox);
+      shareBox.appendChild(el('p', 'section-label', shareCardTitle('friends') + ' 공유'));
+      shareBox.appendChild(checkRow('친구의 유형도 함께 공유된다는 것을 확인했어요.', ok, function (on) { ok = on; drawShare(); }, 'consent'));
+      const b = makeButton('비교 결과 공유하기', 'btn btn-secondary btn-block', function () {
+        if (!ok) return;
+        // contentRules.shareCards 'friends' 필드: codes, names, headline, axisComparisons (축별로는 방향 비교만)
+        const axes = cmp.axisComparisons.map(function (c) { return axisDef(c.axis).name + ' ' + COMPARE_MODE[c.mode]; }).join(' · ');
+        const text = [shareCardTitle('friends'), cmp.codes[0] + ' ' + cmp.names[0] + ' × ' + cmp.codes[1] + ' ' + cmp.names[1], '“' + cmp.headline + '”', axes, CAT.rules.shareCTA].join('\n');
+        shareOrCopy(text, siteUrl(), '비교 결과 문구를 복사했어요');
+      });
+      b.disabled = !ok;
+      shareBox.appendChild(b);
+    };
+    drawShare();
+    more.appendChild(shareBox);
+  }
+
   /* ───────── 키보드 ───────── */
 
   function onKeyDown(e) {
@@ -813,34 +1280,61 @@
 
   function route() {
     stopTimer();
+    if (!CAT) return;
     const params = new URLSearchParams(location.hash.slice(1));
 
     // 옛 알파벳 주소는 새 주소로 바꿔서 다시 연다 (기록을 남기지 않는 replace).
     // '#…'만 넘기면 <base>가 있는 환경에서 다른 주소로 풀릴 수 있어 현재 주소 전체를 기준으로 만든다.
-    const here = location.href.split('#')[0];
     if (params.has('r') && convertLegacyResultLink(params.get('r'))) {
-      location.replace(here + '#r=' + convertLegacyResultLink(params.get('r')));
+      location.replace(siteUrl() + '#r=' + convertLegacyResultLink(params.get('r')));
       return;
     }
     if (params.has('t') && convertLegacyCode(params.get('t'))) {
-      location.replace(here + '#t=' + convertLegacyCode(params.get('t')));
+      location.replace(siteUrl() + '#t=' + convertLegacyCode(params.get('t')));
       return;
     }
 
     if (params.has('r')) {
       const raw = params.get('r');
       const own = ownResultFor(raw);
-      const result = own || decodeResult(raw);
-      if (result) {
-        renderResult(result, own ? 'own' : 'shared');
+      if (own) {
+        renderOwn(own);
         showScreen('result');
+        return;
+      }
+      const scored = decodeResult(raw);
+      if (scored) {
+        renderShared({
+          kind: 'type', code: scored.typeCode, name: CAT.types[scored.typeCode].name, headline: null, tags: [],
+          axisDisplay: scored.axes.map(function (a) { return { axis: a.axis, left: a.left, right: a.right, leftDisplay: a.leftDisplay, rightDisplay: a.rightDisplay }; })
+        });
+        showScreen('result');
+        return;
+      }
+    }
+
+    if (params.has('s')) {
+      const payload = decodeShare(CAT, params.get('s'));
+      if (payload) {
+        renderShared(payload);
+        showScreen('result');
+        return;
+      }
+    }
+
+    if (params.has('c')) {
+      const token = params.get('c');
+      const profile = decodeCompare(CAT, token);
+      if (profile) {
+        renderCompare(profile, token);
+        showScreen('compare');
         return;
       }
     }
 
     if (params.has('t')) {
       const code = params.get('t');
-      if (CODE_RE.test(code) && TYPES[code]) {
+      if (CODE_RE.test(code) && CAT.types[code]) {
         renderTypePage(code);
         showScreen('result');
         return;
@@ -875,11 +1369,19 @@
     showScreen('start');
   }
 
-  if (E) {
-    migrateLegacyStorage();
-    restoreProgress();
-    $('versions').textContent = [E.QUESTIONNAIRE_VERSION, E.SCORING_VERSION, CONTENT.contentVersion].filter(Boolean).join(' · ');
+  function loadFailed(err) {
+    dataErrors = checkData(null);
+    const local = location.protocol === 'file:';
+    $('data-error').textContent = '결과 콘텐츠를 불러오지 못했어요.' +
+      (local ? '\n파일을 직접 열면 브라우저가 콘텐츠 파일(JSON) 읽기를 막아요. 공개된 사이트 주소로 열거나, 로컬 미리보기 서버로 열어 주세요.' : '\n잠시 후 새로고침해 주세요.') +
+      (err && err.message ? '\n(' + err.message + ')' : '');
+    $('data-error').hidden = false;
+    $('btn-start').disabled = true;
+    $('start-meta').textContent = '';
+    showScreen('start');
+    document.documentElement.setAttribute('data-ready', 'error');
   }
+
   $('btn-start').addEventListener('click', function () { resetQuiz(); go('quiz'); });
   $('btn-resume').addEventListener('click', function () { go('quiz'); });
   $('btn-prev').addEventListener('click', prevQuestion);
@@ -890,14 +1392,19 @@
     if (CODE_RE.test(code || '')) go('t=' + code);
   });
   document.addEventListener('keydown', onKeyDown);
-  window.addEventListener('hashchange', route);
-  if (E) route();
-  else { renderStartError(); }
 
-  function renderStartError() {
-    $('data-error').textContent = dataErrors.join('\n');
-    $('data-error').hidden = false;
-    $('btn-start').disabled = true;
-    showScreen('start');
+  if (!E || !PC || !window.PTLoadCatalog) {
+    loadFailed(new Error('스크립트 파일 누락'));
+    return;
   }
+  migrateLegacyStorage();
+  restoreProgress();
+  window.PTLoadCatalog(CONFIG.contentBase).then(function (cat) {
+    CAT = cat;
+    dataErrors = checkData(cat);
+    $('versions').textContent = [E.QUESTIONNAIRE_VERSION, E.SCORING_VERSION, cat.rules.version].join(' · ');
+    window.addEventListener('hashchange', route);
+    route();
+    document.documentElement.setAttribute('data-ready', '1');
+  }, loadFailed);
 })();

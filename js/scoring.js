@@ -7,12 +7,14 @@
  *
  * v1.1 (2026-12-16): 성향 알파벳만 변경 — S→G, P→L, N→O, F→R (MBTI 글자와 겹치지 않게).
  * 계산은 v1.0과 같다. 같은 응답이면 원점수·%·강도·패턴이 v1.0과 똑같다 (dev/test-scoring.html에서 v1.0 사본과 비교).
+ * 콘텐츠 패키지(docs/personality_json_v1.1/src/scoring.mjs)와 로직·버전 표기가 같다. 문항이 바뀌지 않았으므로
+ * 문항 버전은 패키지와 같이 questionnaire-v1.0을 유지한다.
  */
 (function (global) {
 'use strict';
 
 const SCORING_VERSION = 'scoring-v1.1';
-const QUESTIONNAIRE_VERSION = 'questionnaire-v1.1';
+const QUESTIONNAIRE_VERSION = 'questionnaire-v1.0';
 const AXES = [
   { axis:'G/L', name:'분위기의 무게감', left:'G', right:'L', leftName:'진중형', rightName:'장난형', plus:[1,3,5,7], minus:[2,4,6,8] },
   { axis:'C/U', name:'사람의 결', left:'C', right:'U', leftName:'보편형', rightName:'독특형', plus:[10,12,14,16], minus:[9,11,13,15] },

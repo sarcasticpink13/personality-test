@@ -154,7 +154,9 @@ button:focus-visible { outline: 3px solid #8fb3d1; outline-offset: 2px; }
   background: var(--accent-soft); border-radius: 24px;
   padding: 28px 22px 24px; text-align: center; margin-bottom: 14px;
 }
-.result-emoji { font-size: 64px; line-height: 1; margin: 6px 0 12px; }
+.result-visual { font-size: 64px; line-height: 1; margin: 6px 0 12px; }
+.result-visual img { display: block; width: 140px; height: 140px; object-fit: contain; margin: 0 auto; }
+.t-emoji img, .compare-emoji img { width: 1.4em; height: 1.4em; object-fit: contain; vertical-align: middle; }
 .result-code { font-size: 15px; font-weight: 800; letter-spacing: .14em; color: var(--accent); margin: 0 0 2px; }
 .result-name { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
 .result-traits { font-size: 14px; color: var(--muted); margin: 0 0 16px; }
@@ -163,6 +165,7 @@ button:focus-visible { outline: 3px solid #8fb3d1; outline-offset: 2px; }
   font-size: 16px; font-weight: 600;
 }
 .hashtags { margin: 14px 0 0; font-size: 14px; color: var(--accent); font-weight: 600; }
+.hashtags span { white-space: nowrap; }   /* '#'과 단어가 줄바꿈으로 갈라지지 않게 */
 .hashtags span + span { margin-left: 8px; }
 
 .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 28px; }
@@ -227,6 +230,59 @@ button:focus-visible { outline: 3px solid #8fb3d1; outline-offset: 2px; }
 .factbomb {
   margin: 0; background: var(--ink); color: #fff; border-radius: 14px; padding: 16px 18px; font-weight: 600;
 }
+
+/* 섹션 안내 (표시 방식 라벨: 직접 응답 근거 / 해석 / 대표 캐릭터 예시 / 재미로 보기) */
+.section-label { margin: -6px 0 10px; font-size: 12px; color: var(--muted); }
+.sub-block { margin-top: 18px; }
+.sub-title { font-size: 15px; font-weight: 800; margin: 0 0 8px; color: var(--accent); }
+.dot-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.dot-list li { position: relative; padding-left: 16px; }
+.dot-list li::before { content: "·"; position: absolute; left: 4px; font-weight: 800; color: var(--accent); }
+.situation-list { margin: 0; display: grid; gap: 8px; }
+.situation-list dt { font-size: 13px; font-weight: 800; color: var(--accent); }
+.situation-list dd { margin: 2px 0 0; padding: 10px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.hashtags-left { text-align: left; margin-top: 0; }
+
+/* 공유 · 비교 패널 */
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 28px; }
+.panel-title { font-size: 17px; font-weight: 800; margin: 0 0 8px; }
+.panel .section-label { margin: 0 0 10px; }
+.seg { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+.seg-btn {
+  appearance: none; font: inherit; font-size: 14px; cursor: pointer; border-radius: 99px;
+  padding: 7px 12px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+}
+.seg-btn[aria-pressed="true"] { border-color: var(--navy); background: var(--navy-soft); font-weight: 700; }
+.share-options { display: grid; gap: 6px; margin-bottom: 12px; }
+.check-row { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; cursor: pointer; }
+.check-row input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--navy); }
+.check-row.consent { padding: 10px 12px; background: var(--navy-soft); border-radius: 12px; margin: 10px 0; }
+.share-preview {
+  margin: 0; white-space: pre-wrap; word-break: break-all; font: inherit; font-size: 13px;
+  background: var(--bg); border-radius: 12px; padding: 12px; color: var(--ink);
+}
+.panel-actions { margin: 6px 0 0; }
+
+/* 친구 비교 */
+.compare-title { font-size: 26px; font-weight: 800; margin-bottom: 16px; }
+.compare-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-bottom: 16px; }
+.compare-card {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center;
+  background: var(--accent-soft); border-radius: 16px; padding: 14px 8px;
+}
+.compare-who { font-size: 12px; font-weight: 700; color: var(--muted); }
+.compare-emoji { font-size: 40px; line-height: 1.2; }
+.compare-card .t-code { font-size: 13px; font-weight: 800; letter-spacing: .08em; color: var(--accent); }
+.compare-card .t-name { font-weight: 700; }
+#compare-gate .btn-block { margin-top: 10px; }
+.compare-headline { margin-bottom: 12px; text-align: center; background: var(--navy-soft); }
+.compare-desc { margin: 0 0 12px; }
+#compare-fact { margin-bottom: 20px; }
+.axis-compare { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 8px; }
+.axis-compare li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.axis-compare li p { margin: 6px 0 0; font-size: 15px; }
+.axis-compare-head { display: flex; justify-content: space-between; align-items: center; }
+#compare-more { margin-top: 20px; }
 
 /* ── 16유형 그리드 ── */
 .type-group { margin-bottom: 14px; }

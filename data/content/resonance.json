@@ -1,0 +1,386 @@
+{
+  "Q01": {
+    "text": "별것 아닌 일상 대화를 하다가도 중간에 농담 하나씩 끼워 넣음.",
+    "dedupeKey": "humor-start",
+    "axis": "G/L",
+    "agreeDirection": "L",
+    "requires": {
+      "questionRequirements": {
+        "Q01": 4
+      }
+    },
+    "displayMode": "directEvidence"
+  },
+  "Q02": {
+    "text": "친구에게 오늘 있었던 일을 이야기하면 그냥 있었던 일에 대한 사실 전달로 끝남.",
+    "dedupeKey": "plain-story",
+    "axis": "G/L",
+    "agreeDirection": "G",
+    "requires": {
+      "questionRequirements": {
+        "Q02": 4
+      }
+    },
+    "displayMode": "directEvidence"
+  },
+  "Q03": {
+    "text": "그냥 '나 도착했어'라고 하면 될 것을 굳이 웃긴 말투로 보냄.",
+    "dedupeKey": "message-playfulness",
+    "axis": "G/L",
+    "agreeDirection": "L",
+    "requires": {
+      "questionRequirements": {
+        "Q03": 4
+      }
+    },
+    "displayMode": "directEvidence"
+  },
+  "Q04": {
+    "text": "친구가 장난을 걸었는데 장난으로 받아치기보다 그 말에 그냥 담담하게 대답함.",
+    "dedupeKey": "joke-response",
+    "axis": "G/L",
+    "agreeDirection": "G",
+    "requires": {
+      "questionRequirements": {
+        "Q04": 4
+      }
+    },
+    "displayMode": "directEvidence"
+  },
+  "Q05": {
+    "text": "길을 잘못 드는 것 같은 사소한 해프닝도 나름의 농담거리가 됨.",
+    "dedupeKey": "event-humor",
+    "axis": "G/L",
+    "agreeDirection": "L",
+    "requires": {
+      "questionRequirements": {
+        "Q05": 4
+      }
+    },
+    "displayMode": "directEvidence"
+  },
+  "Q06": {
+    "text": "아무리 친한 친구와 있어도 장난 없이 차분하게 이야기하는 시간이 꽤 많음.",
+    "dedupeKey": "plain-story",
+    "axis": "G/L",
+    "agreeDirection": "G",
+    "requires": {
+      "questionRequirements": {
+        "Q06": 4
+      }
+    },
+    "displayMode": "directEvidence"
+  },
+  "Q07": {
+    "text": "친구 앞에서 웃긴 표정이나 과장된 말투로 장난침.",
+    "dedupeKey": "expressive-play",
+    "axis": "G/L",
+    "agreeDirection": "L",
+    "requires": {
+      "questionRequirements": {
+        "Q07": 4
+      }
+    },
+    "displayMode": "directEvidence"
+  },
+  "Q08": {
+    "text": "생일 축하 메시지에 굳이 웃긴 멘트를 넣어야 한다는 생각이 별로 안 듦.",
+    "dedupeKey": "plain-message",
+    "axis": "G/L",
+    "agreeDirection": "G",
+    "requires": {
+      "questionRequirements": {
+        "Q08": 4
+      }
+    },
+    "displayMode": "directEvidence"
+  },
+  "Q09": {
+    "text": "다 같이 어떤 일을 겪고 나면 다른 사람들이 기억하는 장면과 내가 기억하는 장면이 대체로 비슷함.",
+    "dedupeKey": "shared-attention",
+    "axis": "C/U",
+    "agreeDirection": "C",
+    "requires": {
+      "questionRequirements": {
+        "Q09": 4
+      }
+    },
+    "displayMode": "directEvidence"
+  },
+  "Q10": {
+    "text": "진지하게 한 말인데 주변에서 '어떻게 거기서 그런 생각을 해?'라는 반응이 돌아옴.",
+    "dedupeKey": "unexpected-thought",
+    "axis": "C/U",
+    "agreeDirection": "U",
+    "requires": {
+      "questionRequirements": {
+        "Q10": 4
+      }
+    },
+    "displayMode": "directEvidence"
+  },
+  "Q11": {
+    "text": "친구들이 연락이나 약속 문제에 대해 이야기하면 내 생각도 대부분 비슷한 방향임.",
+    "dedupeKey": "shared-judgment",
+    "axis": "C/U",
+    "agreeDirection": "C",
+    "requires": {
+      "questionRequirements": {
+        "Q11": 4
+      }
+    },
+    "displayMode": "directEvidence"
+  },
+  "Q12": {
+    "text": "나한테는 당연한 생활 방식인데 다른 사람한테 설명하면 의외라는 반응이 나옴.",
+    "dedupeKey": "unusual-routine",
+    "axis": "C/U",
+    "agreeDirection": "U",
+    "requires": {
+      "questionRequirements": {
+        "Q12": 4
+      }
+    },
+    "displayMode": "directEvidence"
+  },
+  "Q13": {
+    "text": "다른 사람의 이야기를 듣고 각자 느낀 감정을 말하면 나도 비슷한 감정을 느낀 경우가 많음.",
+    "dedupeKey": "shared-feeling",
+    "axis": "C/U",
+    "agreeDirection": "C",
+    "requires": {
+      "questionRequirements": {
+        "Q13": 4
+      }
+    },
+    "displayMode": "directEvidence"
+  },
+  "Q14": {
+    "text": "다 같이 같은 이야기를 듣고 있는데 혼자 남들이 신경 쓰지 않는 부분에 꽂힘.",
+    "dedupeKey": "different-attention",
+    "axis": "C/U",
+    "agreeDirection": "U",
+    "requires": {
+      "questionRequirements": {
+        "Q14": 4
+      }
+    },
+    "displayMode": "directEvidence"
+  },
+  "Q15": {
+    "text": "내 생각이나 생활 습관을 이야기하면 주변에서 '나도 그래'라는 말이 자주 나옴.",
+    "dedupeKey": "shared-routine",
+    "axis": "C/U",
+    "agreeDirection": "C",
+    "requires": {
+      "questionRequirements": {
+        "Q15": 4
+      }
+    },
+    "displayMode": "directEvidence"
+  },
+  "Q16": {
+    "text": "친구들이 다 비슷한 감상을 이야기할 때 혼자 다른 느낌을 받은 적이 꽤 많음.",
+    "dedupeKey": "different-feeling",
+    "axis": "C/U",
+    "agreeDirection": "U",
+    "requires": {
+      "questionRequirements": {
+        "Q16": 4
+      }
+    },
+    "displayMode": "directEvidence"
+  },
+  "Q17": {
+    "text": "평소 듣는 노래를 친구에게 틀어주면 대체로 한 번쯤 들어봤다고 함.",
+    "dedupeKey": "music-familiarity",
+    "axis": "M/O",
+    "agreeDirection": "M",
+    "requires": {
+      "questionRequirements": {
+        "Q17": 4
+      }
+    },
+    "displayMode": "directEvidence"
+  },
+  "Q18": {
+    "text": "좋아하는 작품이나 아티스트를 이야기하면 일단 그게 뭔지부터 설명해야 할 때가 많음.",
+    "dedupeKey": "niche-discovery",
+    "axis": "M/O",
+    "agreeDirection": "O",
+    "requires": {
+      "questionRequirements": {
+        "Q18": 4
+      }
+    },
+    "displayMode": "directEvidence"
+  },
+  "Q19": {
+    "text": "내가 평소 즐기는 취미는 주변에서도 어렵지 않게 하는 사람을 찾을 수 있음.",
+    "dedupeKey": "common-hobby",
+    "axis": "M/O",
+    "agreeDirection": "M",
+    "requires": {
+      "questionRequirements": {
+        "Q19": 4
+      }
+    },
+    "displayMode": "directEvidence"
+  },
+  "Q20": {
+    "text": "내가 시간을 내서 즐기는 취미 중에는 주변 사람들이 한 번도 해본 적 없는 것도 있음.",
+    "dedupeKey": "niche-hobby",
+    "axis": "M/O",
+    "agreeDirection": "O",
+    "requires": {
+      "questionRequirements": {
+        "Q20": 4
+      }
+    },
+    "displayMode": "directEvidence"
+  },
+  "Q21": {
+    "text": "다들 재미있다고 하는 화제작을 보면 실제로 나도 재미있어하는 경우가 많음.",
+    "dedupeKey": "popular-content",
+    "axis": "M/O",
+    "agreeDirection": "M",
+    "requires": {
+      "questionRequirements": {
+        "Q21": 4
+      }
+    },
+    "displayMode": "directEvidence"
+  },
+  "Q22": {
+    "text": "혼자 볼 콘텐츠를 고르다 보면 어느새 사람들이 잘 모르는 작품이나 장르를 즐기고 있음.",
+    "dedupeKey": "niche-discovery",
+    "axis": "M/O",
+    "agreeDirection": "O",
+    "requires": {
+      "questionRequirements": {
+        "Q22": 4
+      }
+    },
+    "displayMode": "directEvidence"
+  },
+  "Q23": {
+    "text": "내가 예쁘다고 느끼는 옷이나 디자인이 또래들 사이에서도 꽤 자주 보임.",
+    "dedupeKey": "common-aesthetic",
+    "axis": "M/O",
+    "agreeDirection": "M",
+    "requires": {
+      "questionRequirements": {
+        "Q23": 4
+      }
+    },
+    "displayMode": "directEvidence"
+  },
+  "Q24": {
+    "text": "내가 즐기는 콘텐츠 중에는 특정 장르를 좋아하는 사람들만 알고 있는 것들이 꽤 있음.",
+    "dedupeKey": "subculture-interest",
+    "axis": "M/O",
+    "agreeDirection": "O",
+    "requires": {
+      "questionRequirements": {
+        "Q24": 4
+      }
+    },
+    "displayMode": "directEvidence"
+  },
+  "Q25": {
+    "text": "고맙거나 미안한 마음을 전할 때도 말투가 갑자기 다른 사람처럼 바뀌지 않음.",
+    "dedupeKey": "emotion-expression",
+    "axis": "R/A",
+    "agreeDirection": "R",
+    "requires": {
+      "questionRequirements": {
+        "Q25": 4
+      }
+    },
+    "displayMode": "directEvidence"
+  },
+  "Q26": {
+    "text": "칭찬받아서 기분은 좋은데 표정이랑 말투가 갑자기 고장 남.",
+    "dedupeKey": "compliment-awkwardness",
+    "axis": "R/A",
+    "agreeDirection": "A",
+    "requires": {
+      "questionRequirements": {
+        "Q26": 4
+      }
+    },
+    "displayMode": "directEvidence"
+  },
+  "Q27": {
+    "text": "여러 사람이 대화할 때 내가 할 말을 꺼내는 과정이 비교적 자연스럽게 이어짐.",
+    "dedupeKey": "conversation-timing",
+    "axis": "R/A",
+    "agreeDirection": "R",
+    "requires": {
+      "questionRequirements": {
+        "Q27": 4
+      }
+    },
+    "displayMode": "directEvidence"
+  },
+  "Q28": {
+    "text": "머릿속에 할 말은 있었는데 타이밍을 재다가 이미 다른 주제로 넘어가 있음.",
+    "dedupeKey": "conversation-timing",
+    "axis": "R/A",
+    "agreeDirection": "A",
+    "requires": {
+      "questionRequirements": {
+        "Q28": 4
+      }
+    },
+    "displayMode": "directEvidence"
+  },
+  "Q29": {
+    "text": "대화가 잠깐 끊겨도 갑자기 표정이나 자세가 어색해지지는 않음.",
+    "dedupeKey": "silence-comfort",
+    "axis": "R/A",
+    "agreeDirection": "R",
+    "requires": {
+      "questionRequirements": {
+        "Q29": 4
+      }
+    },
+    "displayMode": "directEvidence"
+  },
+  "Q30": {
+    "text": "평소에는 멀쩡하다가 사진 찍는 순간 표정과 자세가 갑자기 어색해짐.",
+    "dedupeKey": "camera-awkwardness",
+    "axis": "R/A",
+    "agreeDirection": "A",
+    "requires": {
+      "questionRequirements": {
+        "Q30": 4
+      }
+    },
+    "displayMode": "directEvidence"
+  },
+  "Q31": {
+    "text": "사람들 앞에서 사소한 실수를 해도 그다음 말이나 행동을 평소처럼 이어갈 수 있음.",
+    "dedupeKey": "mistake-recovery",
+    "axis": "R/A",
+    "agreeDirection": "R",
+    "requires": {
+      "questionRequirements": {
+        "Q31": 4
+      }
+    },
+    "displayMode": "directEvidence"
+  },
+  "Q32": {
+    "text": "부탁이나 거절할 말을 머릿속으로 정해놨는데 실제로 말하면 갑자기 말투가 딱딱해짐.",
+    "dedupeKey": "request-awkwardness",
+    "axis": "R/A",
+    "agreeDirection": "A",
+    "requires": {
+      "questionRequirements": {
+        "Q32": 4
+      }
+    },
+    "displayMode": "directEvidence"
+  }
+}
