@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>사람 유형 검사 — 나는 어떤 결의 사람일까?</title>
+  <meta name="description" content="나는 다른 사람들에게 어떤 결의 사람으로 느껴질까? 4가지 축, 16가지 캐릭터로 알아보는 사람 유형 검사.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="사람 유형 검사 — 나는 어떤 결의 사람일까?">
+  <meta property="og:description" content="진중 vs 장난, 보편 vs 독특, 대중취향 vs 마이너취향, 자연 vs 뚝딱. 16가지 캐릭터 중 나는?">
+  <meta name="theme-color" content="#2f4858">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="app">
+
+    <!-- 시작 화면 -->
+    <section id="screen-start" class="screen">
+      <p class="eyebrow">4가지 축 · 16가지 캐릭터</p>
+      <h1 class="hero-title">나는 사람들에게<br>어떤 결의 사람일까?</h1>
+      <p class="hero-lead">'나는 어떤 성격인가'가 아니라 <strong>'다른 사람들에게 나는 어떻게 느껴지는가'</strong>를 알아보는 검사예요. 친구, 회사, 연애에서 다들 느끼지만 말로 하기는 어려웠던 사람의 결을 찾아드려요.</p>
+
+      <ul class="axis-chips" id="axis-chips"></ul>
+
+      <div id="data-error" class="notice notice-error" hidden></div>
+      <div id="draft-notice" class="notice" hidden>지금은 <strong>임시 문항</strong>으로 동작하는 미리보기 버전이에요.</div>
+
+      <button type="button" class="btn btn-primary btn-block" id="btn-start">검사 시작하기</button>
+      <p class="meta" id="start-meta"></p>
+
+      <h2 class="section-title">16가지 사람 유형</h2>
+      <div id="start-type-grid"></div>
+    </section>
+
+    <!-- 문항 화면 -->
+    <section id="screen-quiz" class="screen" hidden>
+      <div class="quiz-top">
+        <button type="button" class="btn-text" id="btn-prev">← 이전</button>
+        <span class="quiz-count" id="quiz-count"></span>
+      </div>
+      <div class="progress" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+      <h2 class="question" id="question-text"></h2>
+      <div class="options" id="options" role="radiogroup" aria-labelledby="question-text"></div>
+      <p class="hint">숫자 키 1~5로도 고를 수 있어요.</p>
+    </section>
+
+    <!-- 결과 / 유형 상세 화면 -->
+    <section id="screen-result" class="screen" hidden>
+      <div class="result-card" id="result-card">
+        <p class="eyebrow" id="result-eyebrow"></p>
+        <div class="result-emoji" id="result-emoji" aria-hidden="true"></div>
+        <p class="result-code" id="result-code"></p>
+        <h1 class="result-name" id="result-name"></h1>
+        <p class="result-traits" id="result-traits"></p>
+        <blockquote class="result-catch" id="result-catch"></blockquote>
+        <p class="hashtags" id="result-hashtags" hidden></p>
+      </div>
+
+      <div class="result-actions" id="result-actions"></div>
+
+      <div class="result-section" id="sec-bars" hidden>
+        <h2 class="section-title">나의 성향 분석</h2>
+        <div id="result-bars"></div>
+      </div>
+
+      <div class="result-section">
+        <h2 class="section-title">이런 사람이에요</h2>
+        <div id="result-desc" class="prose"></div>
+      </div>
+
+      <div class="result-section" id="sec-moments" hidden>
+        <h2 class="section-title">이런 순간, 유독 나 같다</h2>
+        <ul id="result-moments" class="check-list"></ul>
+      </div>
+
+      <div class="result-section two-col" id="sec-points" hidden>
+        <div class="point-card">
+          <h3>나의 매력 포인트</h3>
+          <p id="result-charm"></p>
+        </div>
+        <div class="point-card">
+          <h3>오해받기 쉬운 포인트</h3>
+          <p id="result-misunderstood"></p>
+        </div>
+      </div>
+
+      <div class="result-section">
+        <h2 class="section-title">주변에서 듣는 말</h2>
+        <ul id="result-quotes" class="quote-list"></ul>
+      </div>
+
+      <div class="result-section">
+        <h2 class="section-title">한 줄 팩폭</h2>
+        <p class="factbomb" id="result-factbomb"></p>
+      </div>
+
+      <div class="result-section">
+        <h2 class="section-title" id="group-title"></h2>
+        <p class="muted" id="group-desc"></p>
+      </div>
+
+      <div class="result-actions" id="result-actions-bottom"></div>
+
+      <h2 class="section-title">16가지 사람 유형</h2>
+      <div id="result-type-grid"></div>
+    </section>
+
+    <footer class="site-footer">
+      <p>이 검사는 재미로 보는 성향 분류예요. 검증된 심리검사가 아니며, 답변은 어디에도 저장되지 않아요.</p>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/types.js"></script>
+  <script src="data/questions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
