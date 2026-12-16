@@ -1,26 +1,29 @@
 /*
- * scoring.js — 결정론적 채점 엔진 (scoring-v1.0). 화면·AI·난수에 의존하지 않는다.
- * 출처: docs/personality_test_development_spec_v1.0.md 13.2절 scoring.mjs.
+ * scoring.js — 결정론적 채점 엔진 (scoring-v1.1). 화면·AI·난수에 의존하지 않는다.
+ * 출처: docs/personality_test_development_spec_v1.1.md 13.2절 scoring.mjs.
  * 명세 코드는 ES module이지만, 파일을 더블클릭해도 열리도록 일반 <script>로 옮겼다.
  * 바꾼 것은 export → window.PTScoring 공개 방식뿐이고, 계산 로직·함수 이름·반환 형식은 명세와 같다.
  * 검사 화면(index.html), 시뮬레이터(dev/simulator.html), 테스트(dev/test-scoring.html)가 모두 이 파일 하나를 쓴다.
+ *
+ * v1.1 (2026-12-16): 성향 알파벳만 변경 — S→G, P→L, N→O, F→R (MBTI 글자와 겹치지 않게).
+ * 계산은 v1.0과 같다. 같은 응답이면 원점수·%·강도·패턴이 v1.0과 똑같다 (dev/test-scoring.html에서 v1.0 사본과 비교).
  */
 (function (global) {
 'use strict';
 
-const SCORING_VERSION = 'scoring-v1.0';
-const QUESTIONNAIRE_VERSION = 'questionnaire-v1.0';
+const SCORING_VERSION = 'scoring-v1.1';
+const QUESTIONNAIRE_VERSION = 'questionnaire-v1.1';
 const AXES = [
-  { axis:'S/P', name:'분위기의 무게감', left:'S', right:'P', leftName:'진중형', rightName:'장난형', plus:[1,3,5,7], minus:[2,4,6,8] },
+  { axis:'G/L', name:'분위기의 무게감', left:'G', right:'L', leftName:'진중형', rightName:'장난형', plus:[1,3,5,7], minus:[2,4,6,8] },
   { axis:'C/U', name:'사람의 결', left:'C', right:'U', leftName:'보편형', rightName:'독특형', plus:[10,12,14,16], minus:[9,11,13,15] },
-  { axis:'M/N', name:'취향의 대중성', left:'M', right:'N', leftName:'대중취향형', rightName:'마이너취향형', plus:[18,20,22,24], minus:[17,19,21,23] },
-  { axis:'F/A', name:'표현의 자연스러움', left:'F', right:'A', leftName:'자연형', rightName:'뚝딱형', plus:[26,28,30,32], minus:[25,27,29,31] }
+  { axis:'M/O', name:'취향의 대중성', left:'M', right:'O', leftName:'대중취향형', rightName:'마이너취향형', plus:[18,20,22,24], minus:[17,19,21,23] },
+  { axis:'R/A', name:'표현의 자연스러움', left:'R', right:'A', leftName:'자연형', rightName:'뚝딱형', plus:[26,28,30,32], minus:[25,27,29,31] }
 ];
 const TYPE_NAMES = {
-  SCMF:'담백한 정석파', SCMA:'정석파 뚝딱이', PCMF:'생활형 분위기 메이커', PCMA:'엇박자 예능캐',
-  SCNF:'생활형 취향 덕후', SCNA:'조용한 덕질 뚝딱이', PCNF:'덕질하는 분위기 메이커', PCNA:'머쓱한 덕후 개그캐',
-  SUMF:'태연한 마이웨이', SUMA:'다른 주파수의 진지파', PUMF:'예측불허 드립러', PUMA:'돌발 드립 뚝딱이',
-  SUNF:'고요한 독립 행성', SUNA:'자기 세계의 뚝딱이', PUNF:'자체 장르 예능캐', PUNA:'버퍼링 세계관 개그캐'
+  GCMR:'담백한 정석파', GCMA:'정석파 뚝딱이', LCMR:'생활형 분위기 메이커', LCMA:'엇박자 예능캐',
+  GCOR:'생활형 취향 덕후', GCOA:'조용한 덕질 뚝딱이', LCOR:'덕질하는 분위기 메이커', LCOA:'머쓱한 덕후 개그캐',
+  GUMR:'태연한 마이웨이', GUMA:'다른 주파수의 진지파', LUMR:'예측불허 드립러', LUMA:'돌발 드립 뚝딱이',
+  GUOR:'고요한 독립 행성', GUOA:'자기 세계의 뚝딱이', LUOR:'자체 장르 예능캐', LUOA:'엉뚱한 덕후 뚝딱이'
 };
 const LEVEL_NAMES = ['균형형','경계형','우세형','뚜렷형','강한형'];
 function qid(n) { return 'Q' + String(n).padStart(2,'0'); }
@@ -30,10 +33,10 @@ const ANSWER_OPTIONS = [
   {value:3,label:'반반이다'}, {value:4,label:'대체로 그렇다'}, {value:5,label:'매우 그렇다'}
 ];
 const TIE_QUESTIONS = {
-  'S/P': {id:'T01', options:[{value:'S',text:'친한 사람과 대화할 때 장난 없이 담백하게 이야기하는 모습이 내 평소 모습에 더 가깝다.'},{value:'P',text:'별것 아닌 대화에도 농담이나 장난을 섞는 모습이 내 평소 모습에 더 가깝다.'}]},
+  'G/L': {id:'T01', options:[{value:'G',text:'친한 사람과 대화할 때 장난 없이 담백하게 이야기하는 모습이 내 평소 모습에 더 가깝다.'},{value:'L',text:'별것 아닌 대화에도 농담이나 장난을 섞는 모습이 내 평소 모습에 더 가깝다.'}]},
   'C/U': {id:'T02', options:[{value:'C',text:'다른 사람들과 같은 일을 겪으면 대체로 비슷한 포인트에 주목하고 반응하는 편이다.'},{value:'U',text:'다른 사람들과 같은 일을 겪어도 남들과 다른 포인트에 주목하고 반응하는 편이다.'}]},
-  'M/N': {id:'T03', options:[{value:'M',text:'내가 즐기는 취미와 콘텐츠는 주변 또래에게도 익숙한 것들이 더 많다.'},{value:'N',text:'내가 즐기는 취미와 콘텐츠는 주변 또래에게 잘 알려지지 않은 것들이 더 많다.'}]},
-  'F/A': {id:'T04', options:[{value:'F',text:'사람들 앞에서 하고 싶은 말이나 행동을 할 때 표현이 비교적 자연스럽게 나오는 편이다.'},{value:'A',text:'사람들 앞에서 하고 싶은 말이나 행동을 할 때 표현이 경직되거나 어색해지는 편이다.'}]}
+  'M/O': {id:'T03', options:[{value:'M',text:'내가 즐기는 취미와 콘텐츠는 주변 또래에게도 익숙한 것들이 더 많다.'},{value:'O',text:'내가 즐기는 취미와 콘텐츠는 주변 또래에게 잘 알려지지 않은 것들이 더 많다.'}]},
+  'R/A': {id:'T04', options:[{value:'R',text:'사람들 앞에서 하고 싶은 말이나 행동을 할 때 표현이 비교적 자연스럽게 나오는 편이다.'},{value:'A',text:'사람들 앞에서 하고 싶은 말이나 행동을 할 때 표현이 경직되거나 어색해지는 편이다.'}]}
 };
 const ids = Array.from({length:32},(_,i)=>qid(i+1));
 const axisIndex = Object.fromEntries(AXES.map((a,i)=>[a.axis,i]));
@@ -179,7 +182,7 @@ function selectResonance(result,catalog={},limit=6) {
   return selected;
 }
 
-// catalog.pairs['P+U'] = {strong:'...', soft:'...'}
+// catalog.pairs['L+U'] = {strong:'...', soft:'...'}
 function selectPairContent(result,catalog={}) {
   if(!result.typeCode) return [];
   return result.pairInsights.flatMap(p=>{

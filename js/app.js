@@ -7,10 +7,11 @@
  *   (없음)                     시작 화면
  *   #quiz                      기본 문항 32개 (명세 4장 순서)
  *   #tie                       원점수가 정확히 0인 축의 추가 A/B 선택 (있을 때만)
- *   #r=1.PUMF.12.14.-12.-13    결과. 1 = 결과 주소 형식 v1(scoring-v1.0), 유형 코드, 축별 원점수 4개(-16~16)
+ *   #r=2.LUMR.12.14.-12.-13    결과. 2 = 결과 주소 형식 v2(scoring-v1.1, 알파벳 G/L·C/U·M/O·R/A), 유형 코드, 축별 원점수 4개(-16~16)
  *                              공유 링크에는 원점수만 담기고 개별 답변은 담기지 않는다.
  *                              답한 사람 본인의 브라우저에서는 저장해 둔 답변으로 다시 채점해 공감 문구까지 보여준다.
- *   #t=SUNF                    유형 소개 화면
+ *   #t=GUOR                    유형 소개 화면
+ *   옛 알파벳 주소(#r=1.PUMF..., #t=SUNF)는 새 주소로 바꿔서 연다. 화면에는 새 글자만 나온다.
  *
  * 답변은 이 브라우저 탭의 sessionStorage에만 둔다 (탭을 닫으면 사라짐). 서버로 보내지 않는다.
  */
@@ -24,14 +25,46 @@
   const CONTENT = window.PT_RESULT_CONTENT || {};
 
   const CONFIG = { advanceDelay: 220 };   // 답을 고른 뒤 다음 화면으로 넘어가기까지 (ms)
-  const LINK_VERSION = '1';               // 결과 주소 형식. 계산 규칙이 바뀌면 새 번호를 쓰고 옛 번호도 계속 읽게 한다
+  const LINK_VERSION = '2';               // 결과 주소 형식. 계산 규칙·식별자가 바뀌면 새 번호를 쓰고 옛 번호도 계속 읽게 한다
   const PROGRESS_KEY = 'pt-progress';
   const OWN_KEY = 'pt-own-result';
-  const GROUP_ORDER = ['CM', 'CN', 'UM', 'UN'];
-  const COLUMN_ORDER = [['S', 'F'], ['S', 'A'], ['P', 'F'], ['P', 'A']];
-  const CODE_RE = /^[SP][CU][MN][FA]$/;
+  // 강한 캐릭터 문구(catchphrase·hashtags)는 네 축이 모두 이 강도 이상일 때만 개인 결과에 보인다 (명세 11.5, 요청서 6장)
+  const STRONG_COPY_MIN_LEVEL = 2;
+  const GROUP_ORDER = ['CM', 'CO', 'UM', 'UO'];
+  const COLUMN_ORDER = [['G', 'R'], ['G', 'A'], ['L', 'R'], ['L', 'A']];
+  const CODE_RE = /^[GL][CU][MO][RA]$/;
   const D_RE = '(0|-?[1-9]|-?1[0-6])';
-  const RESULT_RE = new RegExp('^' + LINK_VERSION + '\\.([SP][CU][MN][FA])\\.' + [D_RE, D_RE, D_RE, D_RE].join('\\.') + '$');
+  const DS_RE = [D_RE, D_RE, D_RE, D_RE].join('\\.');
+  const RESULT_RE = new RegExp('^' + LINK_VERSION + '\\.([GL][CU][MO][RA])\\.' + DS_RE + '$');
+
+  // 알파벳 변경(v1.1) 이전 식별자 → 새 식별자. 옛 링크·옛 저장 데이터를 바꿀 때만 쓰고, 화면에는 새 글자만 보여준다.
+  // 원점수·응답은 그대로 두고 글자만 바꾼다.
+  const LEGACY = {
+    questionnaireVersion: 'questionnaire-v1.0',
+    scoringVersion: 'scoring-v1.0',
+    letter: { S: 'G', P: 'L', C: 'C', U: 'U', M: 'M', N: 'O', F: 'R', A: 'A' },
+    axis: { 'S/P': 'G/L', 'C/U': 'C/U', 'M/N': 'M/O', 'F/A': 'R/A' },
+    codeRe: /^[SP][CU][MN][FA]$/,
+    resultRe: new RegExp('^1\\.([SP][CU][MN][FA])\\.' + DS_RE + '$')
+  };
+
+  function convertLegacyCode(code) {
+    return LEGACY.codeRe.test(code || '') ? code.split('').map(function (c) { return LEGACY.letter[c]; }).join('') : null;
+  }
+  function convertLegacyTies(ties) {
+    const out = {};
+    if (ties && typeof ties === 'object') {
+      Object.keys(LEGACY.axis).forEach(function (oldAxis) {
+        const v = ties[oldAxis];
+        if (typeof v === 'string' && Object.prototype.hasOwnProperty.call(LEGACY.letter, v)) out[LEGACY.axis[oldAxis]] = LEGACY.letter[v];
+      });
+    }
+    return out;
+  }
+  function convertLegacyResultLink(str) {
+    const m = LEGACY.resultRe.exec(str || '');
+    return m ? LINK_VERSION + '.' + convertLegacyCode(m[1]) + '.' + m.slice(2, 6).join('.') : null;
+  }
 
   const byId = {};
   QUESTIONS.forEach(function (q) { if (q && typeof q.id === 'string') byId[q.id] = q; });
@@ -53,7 +86,7 @@
       const list = !axis ? null : q.direction === 1 ? axis.plus : q.direction === -1 ? axis.minus : null;
       if (!axis) errors.push(q.id + ': 축 값이 잘못됐어요.');
       else if (!list || list.indexOf(n) === -1) errors.push(q.id + ': 계산 방향이 계산 엔진과 달라요.');
-      if (q.weight !== 1) errors.push(q.id + ': v1.0에서는 가중치가 1이어야 해요.');
+      if (q.weight !== 1) errors.push(q.id + ': 현재 명세에서는 가중치가 1이어야 해요.');
     });
     E.QUESTION_ORDER.forEach(function (id) { if (!byId[id]) errors.push(id + ' 문항이 없어요.'); });
     Object.keys(E.TYPE_NAMES).forEach(function (code) { if (!TYPES[code]) errors.push(code + ' 유형 소개가 없어요.'); });
@@ -79,7 +112,10 @@
     return result.typeCode === code ? result : null;
   }
 
-  window.PTApp = { checkData: checkData, encodeResult: encodeResult, decodeResult: decodeResult };
+  window.PTApp = {
+    checkData: checkData, encodeResult: encodeResult, decodeResult: decodeResult,
+    convertLegacyCode: convertLegacyCode, convertLegacyTies: convertLegacyTies, convertLegacyResultLink: convertLegacyResultLink
+  };
 
   if (!document.getElementById('app')) return;
 
@@ -176,6 +212,26 @@
   }
 
   /* ───────── 진행 상태 ───────── */
+
+  // 옛 알파벳(v1.0)으로 저장된 진행 상태·내 결과를 새 형식으로 바꿔 다시 저장한다. 응답(문항 ID별 점수)은 그대로.
+  function migrateLegacyStorage() {
+    const p = load(PROGRESS_KEY);
+    if (p && p.qv === LEGACY.questionnaireVersion) {
+      save(PROGRESS_KEY, { qv: E.QUESTIONNAIRE_VERSION, index: p.index, answers: p.answers, ties: convertLegacyTies(p.ties) });
+    }
+    const own = load(OWN_KEY);
+    if (own && own.qv === LEGACY.questionnaireVersion && own.sv === LEGACY.scoringVersion) {
+      const r = convertLegacyResultLink(own.r);
+      if (r) {
+        save(OWN_KEY, {
+          qv: E.QUESTIONNAIRE_VERSION, sv: E.SCORING_VERSION, cv: own.cv || null,
+          r: r, answers: own.answers, ties: convertLegacyTies(own.ties), migratedFrom: own.r
+        });
+      } else {
+        drop(OWN_KEY);
+      }
+    }
+  }
 
   function restoreProgress() {
     const p = load(PROGRESS_KEY);
@@ -348,7 +404,7 @@
 
     const box = $('tie-options');
     clear(box);
-    // 선택지 문장만 보여준다. 성향 글자(S/P 등)는 보여주지 않는다.
+    // 선택지 문장만 보여준다. 성향 글자(G/L 등)는 보여주지 않는다.
     E.TIE_QUESTIONS[axis].options.forEach(function (opt, i) {
       const b = makeButton('', 'option option-card', function () { chooseTie(axis, opt.value); });
       b.setAttribute('role', 'radio');
@@ -439,7 +495,7 @@
     // 네 축이 모두 경계(Level 0~1)면 유형 소개 글·캐치프레이즈·해시태그를 내 설명처럼 보여주지 않는다 (명세 11.5)
     const showStory = !result.allBoundary;
 
-    renderCard(code, mode === 'own' ? '당신의 사람 유형은?' : '공유받은 결과', showStory);
+    renderCard(code, mode === 'own' ? '당신의 사람 유형은?' : '공유받은 결과', copyModeFor(result));
     renderNotices(result, mode);
     renderActions($('result-actions'), result, mode);
 
@@ -464,7 +520,7 @@
   }
 
   function renderTypePage(code) {
-    renderCard(code, '16가지 사람 유형', true);
+    renderCard(code, '16가지 사람 유형', 'full');
     clear($('result-notices'));
     renderActions($('result-actions'), null, 'type');
     $('sec-bars').hidden = true;
@@ -477,7 +533,20 @@
     renderTypeGrid($('result-type-grid'), code);
   }
 
-  function renderCard(code, eyebrow, showStory) {
+  // 결과 카드 문구 수준: 'full' = 캐치프레이즈·해시태그(강한 문구)까지, 'base' = 기본 한 줄(tagline)만, 'none' = 없음
+  function copyModeFor(result) {
+    if (result.axes.every(function (a) { return a.level >= STRONG_COPY_MIN_LEVEL; })) return 'full';
+    return result.allBoundary ? 'none' : 'base';
+  }
+
+  function cardCopy(t, copyMode) {
+    const line = copyMode === 'full' ? authored(t.catchphrase) || authored(t.tagline)
+      : copyMode === 'base' ? authored(t.tagline) : null;
+    const tags = copyMode === 'full' && Array.isArray(t.hashtags) ? t.hashtags.filter(authored) : [];
+    return { line: line, tags: tags };
+  }
+
+  function renderCard(code, eyebrow, copyMode) {
     const t = TYPES[code];
     $('screen-result').setAttribute('data-group', groupOf(code));
     $('screen-result').setAttribute('data-code', code);
@@ -488,15 +557,14 @@
     $('result-name').textContent = typeName(code);
     $('result-traits').textContent = traitsOf(code);
 
-    const catchText = showStory ? authored(t.catchphrase) || authored(t.tagline) : null;
-    $('result-catch').hidden = !catchText;
-    $('result-catch').textContent = catchText ? '“' + catchText + '”' : '';
+    const copy = cardCopy(t, copyMode);
+    $('result-catch').hidden = !copy.line;
+    $('result-catch').textContent = copy.line ? '“' + copy.line + '”' : '';
 
     const tags = $('result-hashtags');
     clear(tags);
-    const list = showStory && Array.isArray(t.hashtags) ? t.hashtags.filter(authored) : [];
-    list.forEach(function (h) { tags.appendChild(el('span', null, '#' + h)); });
-    tags.hidden = list.length === 0;
+    copy.tags.forEach(function (h) { tags.appendChild(el('span', null, '#' + h)); });
+    tags.hidden = copy.tags.length === 0;
   }
 
   function renderNotices(result, mode) {
@@ -580,8 +648,8 @@
     else if (a.pattern === 'mixed') notes.push('이 축에서는 양쪽 방향의 응답이 함께 나타났어요.');
     else if (a.pattern === 'neutral_heavy') notes.push("이 축은 '반반이다' 응답이 절반 이상이라, 가볍게 참고해 주세요.");
     if (a.tieBreakUsed) {
-      // 글자 읽는 소리 끝에 받침이 있으면(엠·엔) '으로', 아니면 '로'
-      const ro = 'MN'.indexOf(a.letter) !== -1 ? '으로' : '로';
+      // 글자 읽는 소리 끝 받침이 ㄹ이 아닌 받침이면(엠) '으로', 받침 없음·ㄹ받침(엘·알)이면 '로'
+      const ro = a.letter === 'M' ? '으로' : '로';
       notes.push(a.leftName + '과 ' + a.rightName + '의 점수가 같아요. 마지막 선택을 반영해 유형 코드에는 ' +
         a.letter + ro + ' 표시했지만, 어느 한쪽 성향이 더 강하다고 해석하지는 않아요.');
     }
@@ -672,12 +740,9 @@
     const code = result.typeCode;
     const t = TYPES[code];
     const lines = ['나의 사람 유형은 ' + code + ' — ' + typeName(code) + '!'];
-    if (!result.allBoundary) {
-      const c = authored(t.catchphrase) || authored(t.tagline);
-      if (c) lines.push(c);
-      const tags = Array.isArray(t.hashtags) ? t.hashtags.filter(authored) : [];
-      if (tags.length) lines.push(tags.map(function (h) { return '#' + h; }).join(' '));
-    }
+    const copy = cardCopy(t, copyModeFor(result));
+    if (copy.line) lines.push(copy.line);
+    if (copy.tags.length) lines.push(copy.tags.map(function (h) { return '#' + h; }).join(' '));
     return lines.join('\n');
   }
 
@@ -750,6 +815,18 @@
     stopTimer();
     const params = new URLSearchParams(location.hash.slice(1));
 
+    // 옛 알파벳 주소는 새 주소로 바꿔서 다시 연다 (기록을 남기지 않는 replace).
+    // '#…'만 넘기면 <base>가 있는 환경에서 다른 주소로 풀릴 수 있어 현재 주소 전체를 기준으로 만든다.
+    const here = location.href.split('#')[0];
+    if (params.has('r') && convertLegacyResultLink(params.get('r'))) {
+      location.replace(here + '#r=' + convertLegacyResultLink(params.get('r')));
+      return;
+    }
+    if (params.has('t') && convertLegacyCode(params.get('t'))) {
+      location.replace(here + '#t=' + convertLegacyCode(params.get('t')));
+      return;
+    }
+
     if (params.has('r')) {
       const raw = params.get('r');
       const own = ownResultFor(raw);
@@ -799,6 +876,7 @@
   }
 
   if (E) {
+    migrateLegacyStorage();
     restoreProgress();
     $('versions').textContent = [E.QUESTIONNAIRE_VERSION, E.SCORING_VERSION, CONTENT.contentVersion].filter(Boolean).join(' · ');
   }

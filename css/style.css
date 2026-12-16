@@ -16,9 +16,9 @@
 
 /* 유형군별 색상 (기획안 PDF 색상 기준) */
 [data-group="CM"] { --accent: #4a7a5a; --accent-soft: #e9f2ec; }
-[data-group="CN"] { --accent: #4a6e9a; --accent-soft: #e8eef6; }
+[data-group="CO"] { --accent: #4a6e9a; --accent-soft: #e8eef6; }
 [data-group="UM"] { --accent: #9a6a30; --accent-soft: #f6efe3; }
-[data-group="UN"] { --accent: #7d5d9c; --accent-soft: #f0eaf5; }
+[data-group="UO"] { --accent: #7d5d9c; --accent-soft: #f0eaf5; }
 
 * { box-sizing: border-box; }
 
