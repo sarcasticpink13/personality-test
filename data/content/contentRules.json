@@ -121,12 +121,6 @@
         "headline",
         "axisComparisons"
       ]
-    },
-    {
-      "id": "selfVsFriend",
-      "title": "내가 보는 나 vs 친구가 보는 나",
-      "status": "future",
-      "note": "별도 타인 평가 문항 및 동의 설계 전에는 비활성화"
     }
   ],
   "shareCTA": "너는 무슨 캐릭터야?",
