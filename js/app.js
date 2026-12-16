@@ -1,166 +1,99 @@
 /*
- * 사람 유형 검사 — 화면 흐름과 결과 계산.
- * 데이터는 data/types.js(축·유형)와 data/questions.js(문항·척도)에서 읽는다.
+ * 사람 유형 검사 — 화면 흐름.
+ * 계산은 js/scoring.js(window.PTScoring)만 사용하고, 여기서는 점수를 따로 계산하지 않는다.
+ * 문항: data/questions.js · 유형 소개: content/types.js · 개인화 문구: content/result-content.js
  *
  * 주소(#) 규칙
- *   (없음)               시작 화면
- *   #quiz                문항 화면
- *   #r=PCNA-78-24-89-67  결과 화면. 숫자 4개는 축별 오른쪽 성향(P, U, N, A)의 %
- *   #t=SUNF              유형 상세 화면 (성향 막대 없음)
+ *   (없음)                     시작 화면
+ *   #quiz                      기본 문항 32개 (명세 4장 순서)
+ *   #tie                       원점수가 정확히 0인 축의 추가 A/B 선택 (있을 때만)
+ *   #r=1.PUMF.12.14.-12.-13    결과. 1 = 결과 주소 형식 v1(scoring-v1.0), 유형 코드, 축별 원점수 4개(-16~16)
+ *                              공유 링크에는 원점수만 담기고 개별 답변은 담기지 않는다.
+ *                              답한 사람 본인의 브라우저에서는 저장해 둔 답변으로 다시 채점해 공감 문구까지 보여준다.
+ *   #t=SUNF                    유형 소개 화면
+ *
+ * 답변은 이 브라우저 탭의 sessionStorage에만 둔다 (탭을 닫으면 사라짐). 서버로 보내지 않는다.
  */
 (function () {
   'use strict';
 
-  var AXES = window.PT_AXES || [];
-  var TYPES = window.PT_TYPES || {};
-  var GROUPS = window.PT_GROUPS || {};
-  var SET = window.PT_QUESTION_SET || { scale: [], questions: [] };
+  const E = window.PTScoring;
+  const QUESTIONS = window.PT_QUESTIONS || [];
+  const TYPES = window.PT_TYPES || {};
+  const GROUPS = window.PT_GROUPS || {};
+  const CONTENT = window.PT_RESULT_CONTENT || {};
 
-  var CONFIG = {
-    tieBreak: 'left',       // 축 합계가 정확히 0일 때: 'left'(S·C·M·F) 또는 'right'(P·U·N·A). 임시 규칙
-    advanceDelay: 220,      // 답을 고른 뒤 다음 문항으로 넘어가기까지 (ms)
-    secondsPerQuestion: 8   // 시작 화면의 예상 소요 시간 계산용
-  };
+  const CONFIG = { advanceDelay: 220 };   // 답을 고른 뒤 다음 화면으로 넘어가기까지 (ms)
+  const LINK_VERSION = '1';               // 결과 주소 형식. 계산 규칙이 바뀌면 새 번호를 쓰고 옛 번호도 계속 읽게 한다
+  const PROGRESS_KEY = 'pt-progress';
+  const OWN_KEY = 'pt-own-result';
+  const GROUP_ORDER = ['CM', 'CN', 'UM', 'UN'];
+  const COLUMN_ORDER = [['S', 'F'], ['S', 'A'], ['P', 'F'], ['P', 'A']];
+  const CODE_RE = /^[SP][CU][MN][FA]$/;
+  const D_RE = '(0|-?[1-9]|-?1[0-6])';
+  const RESULT_RE = new RegExp('^' + LINK_VERSION + '\\.([SP][CU][MN][FA])\\.' + [D_RE, D_RE, D_RE, D_RE].join('\\.') + '$');
 
-  // 16유형 그리드 배치 (기획안 4장 표): 행 = 유형군, 열 = 진중/자연, 진중/뚝딱, 장난/자연, 장난/뚝딱
-  var GROUP_ORDER = ['CM', 'CN', 'UM', 'UN'];
-  var COLUMN_ORDER = [['S', 'F'], ['S', 'A'], ['P', 'F'], ['P', 'A']];
-  var CODE_RE = /^[SP][CU][MN][FA]$/;
+  const byId = {};
+  QUESTIONS.forEach(function (q) { if (q && typeof q.id === 'string') byId[q.id] = q; });
 
-  /* ───────── 계산 (화면과 무관한 순수 함수) ───────── */
+  /* ───────── 데이터 점검 ───────── */
 
-  function scaleRange(scale) {
-    var values = scale.map(function (s) { return s.value; });
-    var min = Math.min.apply(null, values);
-    var max = Math.max.apply(null, values);
-    return { mid: (min + max) / 2, span: (max - min) / 2 };
-  }
-
-  // answers[i]는 questions[i]에 대한 척도 value (답하지 않았으면 null)
-  function computeResult(questions, answers, scale) {
-    var range = scaleRange(scale);
-    var axes = AXES.map(function (axis) {
-      var sum = 0;
-      var possible = 0;
-      questions.forEach(function (q, i) {
-        if (q.axis !== axis.id) return;
-        var v = answers[i];
-        if (typeof v !== 'number') return;
-        var w = typeof q.weight === 'number' ? q.weight : 1;
-        var toward = q.pole === axis.right.letter ? 1 : -1;
-        sum += (v - range.mid) * toward * w;
-        possible += range.span * w;
-      });
-      sum = Math.round(sum * 1e6) / 1e6; // 소수 가중치의 부동소수점 오차 제거
-
-      var rightPct = possible > 0 ? Math.round((sum + possible) / (2 * possible) * 100) : 50;
-      // 반올림 때문에 판정 글자와 % 방향이 어긋나지 않게 보정 (예: 50.4% → 51%)
-      if (sum > 0 && rightPct <= 50) rightPct = 51;
-      if (sum < 0 && rightPct >= 50) rightPct = 49;
-
-      var letter;
-      if (sum > 0) letter = axis.right.letter;
-      else if (sum < 0) letter = axis.left.letter;
-      else letter = CONFIG.tieBreak === 'right' ? axis.right.letter : axis.left.letter;
-
-      return { id: axis.id, letter: letter, rightPct: rightPct, leftPct: 100 - rightPct };
+  function checkData() {
+    if (!E) return ['계산 엔진(js/scoring.js)을 불러오지 못했어요.'];
+    const errors = [];
+    if (QUESTIONS.length !== 32) errors.push('문항이 32개여야 해요. 지금 ' + QUESTIONS.length + '개예요.');
+    const seen = new Set();
+    QUESTIONS.forEach(function (q, i) {
+      if (!q || typeof q.id !== 'string') { errors.push((i + 1) + '번째 문항에 ID가 없어요.'); return; }
+      if (seen.has(q.id)) errors.push(q.id + ' 문항이 중복돼요.');
+      seen.add(q.id);
+      if (typeof q.text !== 'string' || !q.text.trim()) errors.push(q.id + ': 문항 문구가 비어 있어요.');
+      const axis = E.AXES.find(function (a) { return a.axis === q.axis; });
+      const n = Number(q.id.slice(1));
+      const list = !axis ? null : q.direction === 1 ? axis.plus : q.direction === -1 ? axis.minus : null;
+      if (!axis) errors.push(q.id + ': 축 값이 잘못됐어요.');
+      else if (!list || list.indexOf(n) === -1) errors.push(q.id + ': 계산 방향이 계산 엔진과 달라요.');
+      if (q.weight !== 1) errors.push(q.id + ': v1.0에서는 가중치가 1이어야 해요.');
     });
-    return { code: axes.map(function (a) { return a.letter; }).join(''), axes: axes };
-  }
-
-  // 문항 파일 점검. 문제가 있으면 사람이 읽을 수 있는 메시지 배열을 돌려준다.
-  function validateQuestionSet(set) {
-    var errors = [];
-    var scale = set && set.scale;
-    var questions = set && set.questions;
-
-    if (!Array.isArray(scale) || scale.length < 2) {
-      errors.push('응답 척도(scale)는 2개 이상이어야 해요.');
-    } else {
-      var seen = {};
-      scale.forEach(function (s, i) {
-        if (!s || typeof s.value !== 'number' || !s.label) {
-          errors.push('척도 ' + (i + 1) + '번: value(숫자)와 label(글자)이 필요해요.');
-        } else if (seen[s.value]) {
-          errors.push('척도 ' + (i + 1) + '번: value ' + s.value + '이(가) 중복돼요.');
-        } else {
-          seen[s.value] = true;
-        }
-      });
-    }
-
-    if (!Array.isArray(questions) || questions.length === 0) {
-      errors.push('문항(questions)이 하나도 없어요.');
-      return errors;
-    }
-
-    var axisById = {};
-    AXES.forEach(function (a) { axisById[a.id] = a; });
-    var counts = {};
-
-    questions.forEach(function (q, i) {
-      var n = (i + 1) + '번 문항';
-      if (!q || typeof q !== 'object') { errors.push(n + ': 형식이 잘못됐어요.'); return; }
-      if (typeof q.text !== 'string' || !q.text.trim()) errors.push(n + ': text가 비어 있어요.');
-      var axis = axisById[q.axis];
-      if (!axis) { errors.push(n + ": axis는 'SP', 'CU', 'MN', 'FA' 중 하나여야 해요."); return; }
-      if (q.pole !== axis.left.letter && q.pole !== axis.right.letter) {
-        errors.push(n + ": " + q.axis + " 축의 pole은 '" + axis.left.letter + "' 또는 '" + axis.right.letter + "'여야 해요.");
-      }
-      if (q.weight !== undefined && !(typeof q.weight === 'number' && q.weight > 0)) {
-        errors.push(n + ': weight는 0보다 큰 숫자여야 해요.');
-      }
-      counts[q.axis] = (counts[q.axis] || 0) + 1;
-    });
-
-    AXES.forEach(function (a) {
-      if (!counts[a.id]) errors.push(a.id + ' 축(' + a.name + ') 문항이 하나도 없어요.');
-    });
+    E.QUESTION_ORDER.forEach(function (id) { if (!byId[id]) errors.push(id + ' 문항이 없어요.'); });
+    Object.keys(E.TYPE_NAMES).forEach(function (code) { if (!TYPES[code]) errors.push(code + ' 유형 소개가 없어요.'); });
     return errors;
   }
 
+  /* ───────── 결과 주소 ───────── */
+
   function encodeResult(result) {
-    return [result.code].concat(result.axes.map(function (a) { return a.rightPct; })).join('-');
+    return LINK_VERSION + '.' + result.typeCode + '.' + result.axes.map(function (a) { return a.D; }).join('.');
   }
 
-  // 주소의 결과 값을 검증해서 읽는다. 형식이 틀리면 null.
-  // %가 유형 글자와 맞지 않으면(손으로 고친 링크 등) 막대 없이 유형만 보여준다.
+  // 주소의 결과 값을 검증해서 읽는다. 형식이 틀리거나 코드와 점수가 맞지 않으면 null.
   function decodeResult(str) {
-    var m = /^([SP][CU][MN][FA])-(\d{1,3})-(\d{1,3})-(\d{1,3})-(\d{1,3})$/.exec(str || '');
-    if (!m || !TYPES[m[1]]) return null;
-    var code = m[1];
-    var pcts = m.slice(2, 6).map(Number);
-    var consistent = pcts.every(function (p, i) {
-      if (p > 100) return false;
-      return code[i] === AXES[i].right.letter ? p >= 50 : p <= 50;
-    });
-    return { code: code, rightPcts: consistent ? pcts : null };
+    const m = RESULT_RE.exec(str || '');
+    if (!m) return null;
+    const code = m[1];
+    const ds = m.slice(2, 6).map(Number);
+    const ties = {};
+    E.AXES.forEach(function (a, i) { if (ds[i] === 0) ties[a.axis] = code.charAt(i); });
+    let result;
+    try { result = E.simulateScores(ds, ties); } catch (e) { return null; }
+    return result.typeCode === code ? result : null;
   }
 
-  window.PT = {
-    CONFIG: CONFIG,
-    computeResult: computeResult,
-    validateQuestionSet: validateQuestionSet,
-    encodeResult: encodeResult,
-    decodeResult: decodeResult
-  };
+  window.PTApp = { checkData: checkData, encodeResult: encodeResult, decodeResult: decodeResult };
 
   if (!document.getElementById('app')) return;
 
-  /* ───────── 화면 ───────── */
+  /* ───────── 공통 도구 ───────── */
 
-  var questions = SET.questions || [];
-  var scale = SET.scale || [];
-  var dataErrors = validateQuestionSet(SET);
-  var DEFAULT_TITLE = document.title;
-  var OWN_KEY = 'pt-own-result';
-  var state = { index: 0, answers: [], timer: null };
-  var toastTimer = null;
+  const dataErrors = checkData();
+  const DEFAULT_TITLE = document.title;
+  const state = { index: 0, answers: {}, ties: {}, tieIndex: 0, tieAxis: null, timer: null };
+  let toastTimer = null;
 
   function $(id) { return document.getElementById(id); }
 
   function el(tag, className, text) {
-    var node = document.createElement(tag);
+    const node = document.createElement(tag);
     if (className) node.className = className;
     if (text !== undefined && text !== null) node.textContent = text;
     return node;
@@ -168,16 +101,49 @@
 
   function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
 
-  function groupOf(code) { return code.charAt(1) + code.charAt(2); }
+  function makeButton(label, className, onClick) {
+    const b = el('button', className, label);
+    b.type = 'button';
+    b.addEventListener('click', onClick);
+    return b;
+  }
 
-  function traitsOf(code) {
-    return AXES.map(function (a, i) {
-      return code.charAt(i) === a.left.letter ? a.left.label : a.right.label;
-    }).join(' / ');
+  // 작성된 문구만 돌려준다. null·빈 문자열·문자열이 아닌 값은 null.
+  function authored(v) { return typeof v === 'string' && v.trim() ? v.trim() : null; }
+
+  function load(key) {
+    try { return JSON.parse(sessionStorage.getItem(key) || 'null'); } catch (e) { return null; }
+  }
+  function save(key, value) {
+    try { sessionStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* 저장 불가 환경이면 무시 */ }
+  }
+  function drop(key) {
+    try { sessionStorage.removeItem(key); } catch (e) { /* 무시 */ }
+  }
+
+  // 저장소에서 읽은 값은 알려진 키·허용된 값만 남긴다.
+  function cleanAnswers(obj) {
+    const out = {};
+    if (obj && typeof obj === 'object') {
+      E.QUESTION_ORDER.forEach(function (id) {
+        const v = obj[id];
+        if (Number.isInteger(v) && v >= 1 && v <= 5) out[id] = v;
+      });
+    }
+    return out;
+  }
+  function cleanTies(obj) {
+    const out = {};
+    if (obj && typeof obj === 'object') {
+      E.AXES.forEach(function (a) {
+        if (obj[a.axis] === a.left || obj[a.axis] === a.right) out[a.axis] = obj[a.axis];
+      });
+    }
+    return out;
   }
 
   function showScreen(name) {
-    ['start', 'quiz', 'result'].forEach(function (n) { $('screen-' + n).hidden = n !== name; });
+    ['start', 'quiz', 'tie', 'result'].forEach(function (n) { $('screen-' + n).hidden = n !== name; });
     window.scrollTo(0, 0);
   }
 
@@ -187,41 +153,78 @@
   }
 
   function toast(message) {
-    var t = $('toast');
+    const t = $('toast');
     t.textContent = message;
     t.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
   }
 
-  function makeButton(label, className, onClick) {
-    var b = el('button', className, label);
-    b.type = 'button';
-    b.addEventListener('click', onClick);
-    return b;
+  function stopTimer() {
+    clearTimeout(state.timer);
+    state.timer = null;
   }
 
-  /* 시작 화면 */
+  function typeName(code) { return E.TYPE_NAMES[code]; }
+  function groupOf(code) { return code.charAt(1) + code.charAt(2); }
+  function sideName(a) { return a.letter === a.left ? a.leftName : a.rightName; }
+
+  function traitsOf(code) {
+    return E.AXES.map(function (a, i) {
+      return code.charAt(i) === a.left ? a.leftName : a.rightName;
+    }).join(' / ');
+  }
+
+  /* ───────── 진행 상태 ───────── */
+
+  function restoreProgress() {
+    const p = load(PROGRESS_KEY);
+    if (!p || p.qv !== E.QUESTIONNAIRE_VERSION) return;
+    state.answers = cleanAnswers(p.answers);
+    state.ties = cleanTies(p.ties);
+    state.index = Number.isInteger(p.index) && p.index >= 0 && p.index < E.QUESTION_ORDER.length ? p.index : 0;
+  }
+
+  function saveProgress() {
+    save(PROGRESS_KEY, { qv: E.QUESTIONNAIRE_VERSION, index: state.index, answers: state.answers, ties: state.ties });
+  }
+
+  function answeredCount() {
+    return E.QUESTION_ORDER.filter(function (id) { return state.answers[id] !== undefined; }).length;
+  }
+
+  function resetQuiz() {
+    stopTimer();
+    state.index = 0;
+    state.answers = {};
+    state.ties = {};
+    state.tieIndex = 0;
+    drop(PROGRESS_KEY);
+  }
+
+  /* ───────── 시작 화면 ───────── */
 
   function renderStart() {
-    var chips = $('axis-chips');
+    const chips = $('axis-chips');
     clear(chips);
-    AXES.forEach(function (a) {
-      var li = el('li');
+    E.AXES.forEach(function (a) {
+      const li = el('li');
       li.appendChild(el('span', 'axis-name', a.name));
-      li.appendChild(el('span', 'axis-poles', a.left.label + ' ↔ ' + a.right.label));
+      li.appendChild(el('span', 'axis-poles', a.leftName + ' ↔ ' + a.rightName));
       chips.appendChild(li);
     });
 
     if (dataErrors.length) {
-      $('data-error').textContent = '문항 파일(data/questions.js)을 확인해 주세요.\n' + dataErrors.join('\n');
+      $('data-error').textContent = '데이터 파일을 확인해 주세요.\n' + dataErrors.join('\n');
       $('data-error').hidden = false;
       $('btn-start').disabled = true;
     }
-    $('draft-notice').hidden = !SET.draft;
 
-    var minutes = Math.max(1, Math.round(questions.length * CONFIG.secondsPerQuestion / 60));
-    $('start-meta').textContent = '총 ' + questions.length + '문항 · 약 ' + minutes + '분';
+    const done = answeredCount();
+    $('btn-resume').hidden = dataErrors.length > 0 || done === 0;
+    $('btn-resume').textContent = '이어서 하기 (' + done + ' / ' + E.QUESTION_ORDER.length + ')';
+    $('btn-start').textContent = done > 0 ? '처음부터 다시 하기' : '검사 시작하기';
+    $('start-meta').textContent = '총 ' + E.QUESTION_ORDER.length + '문항 · 약 3~5분';
 
     renderTypeGrid($('start-type-grid'), null);
   }
@@ -229,18 +232,17 @@
   function renderTypeGrid(container, currentCode) {
     clear(container);
     GROUP_ORDER.forEach(function (g) {
-      var wrap = el('div', 'type-group');
+      const wrap = el('div', 'type-group');
       wrap.setAttribute('data-group', g);
       wrap.appendChild(el('p', 'type-group-label', g + ' · ' + GROUPS[g].name));
-      var grid = el('div', 'type-grid');
+      const grid = el('div', 'type-grid');
       COLUMN_ORDER.forEach(function (col) {
-        var code = col[0] + g + col[1];
-        var t = TYPES[code];
-        var tile = makeButton('', 'type-tile' + (code === currentCode ? ' current' : ''), function () { go('t=' + code); });
-        tile.setAttribute('aria-label', code + ' ' + t.name);
-        tile.appendChild(el('span', 't-emoji', t.emoji));
+        const code = col[0] + g + col[1];
+        const tile = makeButton('', 'type-tile' + (code === currentCode ? ' current' : ''), function () { go('t=' + code); });
+        tile.setAttribute('aria-label', code + ' ' + typeName(code));
+        tile.appendChild(el('span', 't-emoji', TYPES[code].emoji));
         tile.appendChild(el('span', 't-code', code));
-        tile.appendChild(el('span', 't-name', t.name));
+        tile.appendChild(el('span', 't-name', typeName(code)));
         grid.appendChild(tile);
       });
       wrap.appendChild(grid);
@@ -248,165 +250,405 @@
     });
   }
 
-  /* 문항 화면 */
-
-  function resetQuiz() {
-    clearTimeout(state.timer);
-    state.timer = null;
-    state.index = 0;
-    state.answers = questions.map(function () { return null; });
-  }
+  /* ───────── 기본 문항 ───────── */
 
   function renderQuestion() {
-    var q = questions[state.index];
-    $('quiz-count').textContent = (state.index + 1) + ' / ' + questions.length;
-    $('progress-fill').style.width = (state.index / questions.length * 100) + '%';
-    $('question-text').textContent = q.text;
-    $('btn-prev').disabled = state.index === 0;
+    const total = E.QUESTION_ORDER.length;
+    const id = E.QUESTION_ORDER[state.index];
+    const q = byId[id];
+    const current = state.answers[id];
 
-    var box = $('options');
+    $('quiz-label').textContent = 'QUESTION ' + String(state.index + 1).padStart(2, '0');
+    $('quiz-count').textContent = (state.index + 1) + ' / ' + total;
+    $('progress-fill').style.width = (state.index / total * 100) + '%';
+    $('question-text').textContent = q.text;
+    $('question-hint').hidden = q.text.indexOf('또래') === -1;
+    $('btn-prev').disabled = state.index === 0;
+    $('btn-next').disabled = current === undefined;
+    $('btn-next').textContent = state.index === total - 1 ? '결과 보기' : '다음';
+
+    const box = $('options');
     clear(box);
-    scale.forEach(function (s, i) {
-      var b = makeButton('', 'option', function () { answer(s.value); });
+    E.ANSWER_OPTIONS.forEach(function (opt, i) {
+      const b = makeButton('', 'option', function () { answer(opt.value); });
       b.setAttribute('role', 'radio');
-      b.setAttribute('aria-checked', state.answers[state.index] === s.value ? 'true' : 'false');
+      b.setAttribute('aria-checked', current === opt.value ? 'true' : 'false');
       b.appendChild(el('span', 'num', String(i + 1)));
-      b.appendChild(el('span', null, s.label));
+      b.appendChild(el('span', null, opt.label));
       box.appendChild(b);
     });
   }
 
   function answer(value) {
     if (state.timer) return; // 넘어가는 중 연타 방지
-    state.answers[state.index] = value;
+    const id = E.QUESTION_ORDER[state.index];
+    // 답이 바뀌면 그 축의 이전 추가 선택은 updateAnswer가 지운다 (명세 2.4, 9.1)
+    const next = E.updateAnswer(state.answers, state.ties, id, value);
+    state.answers = next.answers;
+    state.ties = next.tieBreakers;
+    saveProgress();
     Array.prototype.forEach.call($('options').children, function (b, i) {
-      b.setAttribute('aria-checked', scale[i].value === value ? 'true' : 'false');
+      b.setAttribute('aria-checked', E.ANSWER_OPTIONS[i].value === value ? 'true' : 'false');
     });
-    state.timer = setTimeout(function () {
-      state.timer = null;
-      if (state.index < questions.length - 1) {
-        state.index += 1;
-        renderQuestion();
-      } else {
-        finishQuiz();
-      }
-    }, CONFIG.advanceDelay);
+    $('btn-next').disabled = false;
+    state.timer = setTimeout(function () { state.timer = null; nextQuestion(); }, CONFIG.advanceDelay);
+  }
+
+  function nextQuestion() {
+    stopTimer();
+    if (state.answers[E.QUESTION_ORDER[state.index]] === undefined) return;
+    if (state.index < E.QUESTION_ORDER.length - 1) {
+      state.index += 1;
+      saveProgress();
+      renderQuestion();
+    } else {
+      finishQuestions();
+    }
   }
 
   function prevQuestion() {
-    clearTimeout(state.timer);
-    state.timer = null;
+    stopTimer();
     if (state.index > 0) {
       state.index -= 1;
+      saveProgress();
       renderQuestion();
     }
   }
 
-  function finishQuiz() {
-    $('progress-fill').style.width = '100%';
-    var encoded = encodeResult(computeResult(questions, state.answers, scale));
-    try { sessionStorage.setItem(OWN_KEY, encoded); } catch (e) { /* 저장 불가 환경이면 무시 */ }
-    go('r=' + encoded);
-  }
-
-  function onKeyDown(e) {
-    if ($('screen-quiz').hidden || e.altKey || e.ctrlKey || e.metaKey) return;
-    var n = parseInt(e.key, 10);
-    if (n >= 1 && n <= scale.length && n <= 9) {
-      e.preventDefault();
-      answer(scale[n - 1].value);
-    } else if (e.key === 'ArrowLeft' || e.key === 'Backspace') {
-      e.preventDefault();
-      prevQuestion();
+  function finishQuestions() {
+    const missing = E.QUESTION_ORDER.findIndex(function (id) { return state.answers[id] === undefined; });
+    if (missing !== -1) {
+      state.index = missing;
+      saveProgress();
+      renderQuestion();
+      toast('아직 답하지 않은 문항이 있어요');
+      return;
+    }
+    const result = E.scoreTest(state.answers, state.ties);
+    if (result.pending.length) {
+      state.tieIndex = tieAxesOf(result).indexOf(result.pending[0]);
+      go('tie');
+    } else {
+      showOwnResult(result);
     }
   }
 
-  /* 결과 · 유형 상세 화면 */
+  /* ───────── 50:50 추가 선택 (명세 9장) ───────── */
 
-  // mode: 'own'(방금 검사한 내 결과) | 'shared'(공유받은 링크) | 'type'(유형 둘러보기)
-  function renderResult(code, rightPcts, mode) {
-    var t = TYPES[code];
-    var g = groupOf(code);
-    $('screen-result').setAttribute('data-group', g);
-    document.title = code + ' ' + t.name + ' — 사람 유형 검사';
-
-    $('result-eyebrow').textContent =
-      mode === 'own' ? '당신의 사람 유형은?' : mode === 'shared' ? '공유받은 사람 유형' : '16가지 사람 유형';
-    $('result-emoji').textContent = t.emoji;
-    $('result-code').textContent = code;
-    $('result-name').textContent = t.name;
-    $('result-traits').textContent = traitsOf(code);
-    $('result-catch').textContent = '“' + (t.catchphrase || t.tagline) + '”';
-
-    var tags = $('result-hashtags');
-    clear(tags);
-    (t.hashtags || []).forEach(function (h) { tags.appendChild(el('span', null, '#' + h)); });
-    tags.hidden = !(t.hashtags && t.hashtags.length);
-
-    $('sec-bars').hidden = !rightPcts;
-    if (rightPcts) {
-      $('sec-bars').querySelector('.section-title').textContent = mode === 'own' ? '나의 성향 분석' : '성향 분석';
-      renderBars($('result-bars'), code, rightPcts);
-    }
-
-    var desc = $('result-desc');
-    clear(desc);
-    t.description.forEach(function (p) { desc.appendChild(el('p', null, p)); });
-
-    var moments = $('result-moments');
-    clear(moments);
-    (t.moments || []).forEach(function (m) { moments.appendChild(el('li', null, m)); });
-    $('sec-moments').hidden = !(t.moments && t.moments.length);
-
-    $('result-charm').textContent = t.charm || '';
-    $('result-misunderstood').textContent = t.misunderstood || '';
-    $('sec-points').hidden = !(t.charm || t.misunderstood);
-
-    var quotes = $('result-quotes');
-    clear(quotes);
-    t.quotes.forEach(function (q) { quotes.appendChild(el('li', null, '“' + q + '”')); });
-
-    $('result-factbomb').textContent = t.factBomb;
-    $('group-title').textContent = g + ' · ' + GROUPS[g].name;
-    $('group-desc').textContent = GROUPS[g].desc;
-
-    renderActions($('result-actions'), code, mode);
-    renderActions($('result-actions-bottom'), code, mode);
-    renderTypeGrid($('result-type-grid'), code);
+  function tieAxesOf(result) {
+    return result.axes.filter(function (a) { return a.D === 0; }).map(function (a) { return a.axis; });
   }
 
-  function renderBars(container, code, rightPcts) {
-    clear(container);
-    AXES.forEach(function (a, i) {
-      var right = rightPcts[i];
-      var left = 100 - right;
-      var rightWins = code.charAt(i) === a.right.letter;
+  function renderTie(result) {
+    const tieAxes = tieAxesOf(result);
+    if (state.tieIndex < 0 || state.tieIndex >= tieAxes.length) state.tieIndex = 0;
+    const axis = tieAxes[state.tieIndex];
+    state.tieAxis = axis;
+    $('tie-count').textContent = '추가 확인 ' + (state.tieIndex + 1) + ' / ' + tieAxes.length;
 
-      var row = el('div', 'bar-row');
-      row.appendChild(el('div', 'bar-axis', a.name));
-
-      var labels = el('div', 'bar-labels');
-      labels.appendChild(el('span', rightWins ? null : 'win', a.left.letter + ' ' + a.left.label + ' ' + left + '%'));
-      labels.appendChild(el('span', rightWins ? 'win' : null, a.right.letter + ' ' + a.right.label + ' ' + right + '%'));
-      row.appendChild(labels);
-
-      var track = el('div', 'bar-track');
-      track.setAttribute('role', 'img');
-      track.setAttribute('aria-label', a.left.label + ' ' + left + '%, ' + a.right.label + ' ' + right + '%');
-      var fill = el('div', 'bar-fill ' + (rightWins ? 'from-right' : 'from-left'));
-      fill.style.width = (rightWins ? right : left) + '%';
-      track.appendChild(fill);
-      track.appendChild(el('div', 'bar-mid'));
-      row.appendChild(track);
-
-      container.appendChild(row);
+    const box = $('tie-options');
+    clear(box);
+    // 선택지 문장만 보여준다. 성향 글자(S/P 등)는 보여주지 않는다.
+    E.TIE_QUESTIONS[axis].options.forEach(function (opt, i) {
+      const b = makeButton('', 'option option-card', function () { chooseTie(axis, opt.value); });
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', state.ties[axis] === opt.value ? 'true' : 'false');
+      b.appendChild(el('span', 'num', String(i + 1)));
+      b.appendChild(el('span', null, opt.text));
+      box.appendChild(b);
     });
   }
 
-  function renderActions(container, code, mode) {
+  function chooseTie(axis, value) {
+    if (state.timer) return;
+    const next = Object.assign({}, state.ties);
+    next[axis] = value;
+    state.ties = next;
+    saveProgress();
+    const opts = E.TIE_QUESTIONS[axis].options;
+    Array.prototype.forEach.call($('tie-options').children, function (b, i) {
+      b.setAttribute('aria-checked', opts[i].value === value ? 'true' : 'false');
+    });
+    state.timer = setTimeout(function () {
+      state.timer = null;
+      const result = E.scoreTest(state.answers, state.ties);
+      const tieAxes = tieAxesOf(result);
+      if (state.tieIndex < tieAxes.length - 1) {
+        state.tieIndex += 1;
+        renderTie(result);
+        window.scrollTo(0, 0);
+      } else if (result.pending.length) {
+        state.tieIndex = tieAxes.indexOf(result.pending[0]);
+        renderTie(result);
+        window.scrollTo(0, 0);
+      } else {
+        showOwnResult(result);
+      }
+    }, CONFIG.advanceDelay);
+  }
+
+  function prevTie() {
+    stopTimer();
+    if (state.tieIndex > 0) {
+      state.tieIndex -= 1;
+      renderTie(E.scoreTest(state.answers, state.ties));
+    } else {
+      state.index = E.QUESTION_ORDER.length - 1;
+      saveProgress();
+      go('quiz');
+    }
+  }
+
+  /* ───────── 결과 ───────── */
+
+  function showOwnResult(result) {
+    const encoded = encodeResult(result);
+    save(OWN_KEY, {
+      qv: E.QUESTIONNAIRE_VERSION, sv: E.SCORING_VERSION, cv: CONTENT.contentVersion || null,
+      r: encoded, answers: state.answers, ties: state.ties
+    });
+    drop(PROGRESS_KEY);
+    go('r=' + encoded);
+  }
+
+  // 이 브라우저에서 방금 검사한 결과면 저장된 답변으로 다시 채점한다 (문항별 공감 문구·응답 패턴 포함).
+  function ownResultFor(raw) {
+    const own = load(OWN_KEY);
+    if (!own || own.r !== raw || own.qv !== E.QUESTIONNAIRE_VERSION || own.sv !== E.SCORING_VERSION) return null;
+    try {
+      const result = E.scoreTest(cleanAnswers(own.answers), cleanTies(own.ties));
+      return result.typeCode && encodeResult(result) === raw ? result : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function reviewAnswers() {
+    const own = load(OWN_KEY);
+    stopTimer();
+    state.answers = cleanAnswers(own && own.answers);
+    state.ties = cleanTies(own && own.ties);
+    state.index = 0;
+    saveProgress();
+    go('quiz');
+  }
+
+  // mode: 'own'(이 브라우저에서 검사한 결과) | 'shared'(공유받은 링크)
+  function renderResult(result, mode) {
+    const code = result.typeCode;
+    // 네 축이 모두 경계(Level 0~1)면 유형 소개 글·캐치프레이즈·해시태그를 내 설명처럼 보여주지 않는다 (명세 11.5)
+    const showStory = !result.allBoundary;
+
+    renderCard(code, mode === 'own' ? '당신의 사람 유형은?' : '공유받은 결과', showStory);
+    renderNotices(result, mode);
+    renderActions($('result-actions'), result, mode);
+
+    $('sec-bars').hidden = false;
+    renderAnalysis(result, mode);
+
+    renderList($('sec-moments'), $('result-moments'),
+      mode === 'own' ? E.selectResonance(result, CONTENT).map(function (c) { return c.text; }) : []);
+    renderList($('sec-pairs'), $('result-pairs'),
+      E.selectPairContent(result, CONTENT).map(function (p) { return p.text; }));
+
+    $('story-note').hidden = showStory;
+    if (!showStory) {
+      $('story-note-text').textContent = '네 가지 축이 모두 경계에 가까운 결과예요. 유형 이름은 공유용 기본 캐릭터로 봐 주세요. 한쪽으로 뚜렷하게 기운 사람을 기준으로 쓴 유형 소개 글은 여기서는 생략했어요.';
+      $('story-note-link').textContent = code + ' 유형 소개 글 보기 →';
+    }
+    renderStory(code, showStory, false);
+
+    renderAdjacent(result);
+    renderActions($('result-actions-bottom'), result, mode);
+    renderTypeGrid($('result-type-grid'), code);
+  }
+
+  function renderTypePage(code) {
+    renderCard(code, '16가지 사람 유형', true);
+    clear($('result-notices'));
+    renderActions($('result-actions'), null, 'type');
+    $('sec-bars').hidden = true;
+    renderList($('sec-moments'), $('result-moments'), TYPES[code].moments || []);
+    renderList($('sec-pairs'), $('result-pairs'), []);
+    $('story-note').hidden = true;
+    renderStory(code, true, true);
+    $('sec-adjacent').hidden = true;
+    renderActions($('result-actions-bottom'), null, 'type');
+    renderTypeGrid($('result-type-grid'), code);
+  }
+
+  function renderCard(code, eyebrow, showStory) {
+    const t = TYPES[code];
+    $('screen-result').setAttribute('data-group', groupOf(code));
+    $('screen-result').setAttribute('data-code', code);
+    document.title = code + ' ' + typeName(code) + ' — 사람 유형 검사';
+    $('result-eyebrow').textContent = eyebrow;
+    $('result-emoji').textContent = t.emoji;
+    $('result-code').textContent = code;
+    $('result-name').textContent = typeName(code);
+    $('result-traits').textContent = traitsOf(code);
+
+    const catchText = showStory ? authored(t.catchphrase) || authored(t.tagline) : null;
+    $('result-catch').hidden = !catchText;
+    $('result-catch').textContent = catchText ? '“' + catchText + '”' : '';
+
+    const tags = $('result-hashtags');
+    clear(tags);
+    const list = showStory && Array.isArray(t.hashtags) ? t.hashtags.filter(authored) : [];
+    list.forEach(function (h) { tags.appendChild(el('span', null, '#' + h)); });
+    tags.hidden = list.length === 0;
+  }
+
+  function renderNotices(result, mode) {
+    const box = $('result-notices');
+    clear(box);
+    if (mode === 'own' && result.reviewSuggested) {
+      const n = el('div', 'notice');
+      n.appendChild(el('p', null, '모든 문항에 같은 답을 선택했어요. 필요하다면 응답을 다시 확인할 수 있어요.'));
+      n.appendChild(makeButton('응답 다시 확인하기', 'btn-text btn-link', reviewAnswers));
+      box.appendChild(n);
+    }
+    if (result.allNeutral) {
+      box.appendChild(el('div', 'notice', "모든 문항에 '반반이다'를 골라서 구체적인 성향을 판별하기 어려웠어요. 유형 코드는 마지막 추가 선택으로 정해졌어요."));
+    }
+  }
+
+  function renderAnalysis(result, mode) {
+    $('bars-title').textContent = mode === 'own' ? '나의 성향 분석' : '성향 분석';
+    const top = result.axes.filter(function (a) { return result.highlightAxes.indexOf(a.axis) !== -1; });
+    $('highlight-line').textContent = top.length
+      ? '가장 두드러지는 성향: ' + top.map(function (a) { return sideName(a) + ' ' + a.leadingDisplay + '%'; }).join(', ')
+      : '75% 이상으로 두드러지는 대표 성향은 없어요. 축마다 기운 정도를 확인해 보세요.';
+
+    const box = $('result-bars');
+    clear(box);
+    result.axes.forEach(function (a) {
+      box.appendChild(axisRow(a, result.highlightAxes.indexOf(a.axis) !== -1));
+    });
+  }
+
+  function axisRow(a, isTop) {
+    const row = el('div', 'bar-row' + (isTop ? ' top' : ''));
+    row.setAttribute('data-axis', a.axis);
+
+    const head = el('div', 'bar-head');
+    head.appendChild(el('span', 'bar-axis', a.name));
+    const badges = el('span', 'badges');
+    if (isTop) badges.appendChild(el('span', 'badge badge-top', '대표 성향'));
+    badges.appendChild(el('span', 'badge badge-level', a.levelName));
+    head.appendChild(badges);
+    row.appendChild(head);
+
+    const leftWins = a.D < 0;
+    const rightWins = a.D > 0;
+    const labels = el('div', 'bar-labels');
+    labels.appendChild(el('span', leftWins ? 'win' : null, a.left + ' ' + a.leftName + ' ' + a.leftDisplay + '%'));
+    labels.appendChild(el('span', rightWins ? 'win' : null, a.right + ' ' + a.rightName + ' ' + a.rightDisplay + '%'));
+    row.appendChild(labels);
+
+    const track = el('div', 'bar-track');
+    track.setAttribute('role', 'img');
+    track.setAttribute('aria-label', a.leftName + ' ' + a.leftDisplay + '%, ' + a.rightName + ' ' + a.rightDisplay + '%, ' + a.levelName);
+    const fromRight = a.letter === a.right;
+    const fill = el('div', 'bar-fill ' + (fromRight ? 'from-right' : 'from-left') + (a.D === 0 ? ' even' : ''));
+    fill.style.width = (fromRight ? a.rightDisplay : a.leftDisplay) + '%';
+    track.appendChild(fill);
+    track.appendChild(el('div', 'bar-mid'));
+    row.appendChild(track);
+
+    const msg = axisMessage(a);
+    if (msg) row.appendChild(el('p', 'axis-msg', msg));
+    axisNotes(a).forEach(function (n) { row.appendChild(el('p', 'axis-note', n)); });
+    return row;
+  }
+
+  // 축별 설명: Level 0 → balance, Level 1~4 → 해당 글자·강도 문구. 전 문항 중립이면 행동 설명을 하지 않는다.
+  function axisMessage(a) {
+    if (a.pattern === 'all_neutral') return null;
+    if (a.level === 0) return authored(CONTENT.balance && CONTENT.balance[a.axis]);
+    const byLetter = CONTENT.strength && CONTENT.strength[a.letter];
+    return authored(byLetter && byLetter[a.level]);
+  }
+
+  // 응답 패턴·추가 선택 안내 (명세 9.2, 10.2). 패턴 문구가 작성돼 있으면 그것을 쓴다.
+  function axisNotes(a) {
+    const notes = [];
+    const byAxis = a.pattern && CONTENT.patterns ? CONTENT.patterns[a.axis] : null;
+    const written = byAxis ? authored(byAxis[a.pattern]) : null;
+    if (written) notes.push(written);
+    else if (a.pattern === 'all_neutral') notes.push("이 축의 문항에 모두 '반반이다'를 골라서, 어느 쪽 성향인지 판별하기 어려워요.");
+    else if (a.pattern === 'mixed') notes.push('이 축에서는 양쪽 방향의 응답이 함께 나타났어요.');
+    else if (a.pattern === 'neutral_heavy') notes.push("이 축은 '반반이다' 응답이 절반 이상이라, 가볍게 참고해 주세요.");
+    if (a.tieBreakUsed) {
+      // 글자 읽는 소리 끝에 받침이 있으면(엠·엔) '으로', 아니면 '로'
+      const ro = 'MN'.indexOf(a.letter) !== -1 ? '으로' : '로';
+      notes.push(a.leftName + '과 ' + a.rightName + '의 점수가 같아요. 마지막 선택을 반영해 유형 코드에는 ' +
+        a.letter + ro + ' 표시했지만, 어느 한쪽 성향이 더 강하다고 해석하지는 않아요.');
+    }
+    return notes;
+  }
+
+  function renderList(section, list, items) {
+    clear(list);
+    items.filter(authored).forEach(function (text) { list.appendChild(el('li', null, text)); });
+    section.hidden = list.children.length === 0;
+  }
+
+  function renderStory(code, show, isTypePage) {
+    const t = TYPES[code];
+    const g = groupOf(code);
+    $('type-story').hidden = !show;
+    if (!show) return;
+    $('story-title').textContent = isTypePage ? '이런 사람이에요' : '이 유형은 이런 사람이에요';
+
+    const desc = $('result-desc');
+    clear(desc);
+    (t.description || []).filter(authored).forEach(function (p) { desc.appendChild(el('p', null, p)); });
+
+    const charm = authored(t.charm);
+    const misunderstood = authored(t.misunderstood);
+    $('result-charm').textContent = charm || '';
+    $('result-misunderstood').textContent = misunderstood || '';
+    $('sec-points').hidden = !(charm || misunderstood);
+    $('result-charm').parentNode.hidden = !charm;
+    $('result-misunderstood').parentNode.hidden = !misunderstood;
+
+    const quotes = $('result-quotes');
+    clear(quotes);
+    (t.quotes || []).filter(authored).forEach(function (q) { quotes.appendChild(el('li', null, '“' + q + '”')); });
+    quotes.parentNode.hidden = quotes.children.length === 0;
+
+    $('result-factbomb').textContent = authored(t.factBomb) || '';
+    $('result-factbomb').parentNode.hidden = !authored(t.factBomb);
+
+    $('group-title').textContent = g + ' · ' + GROUPS[g].name;
+    $('group-desc').textContent = GROUPS[g].desc;
+  }
+
+  function renderAdjacent(result) {
+    const box = $('result-adjacent');
+    clear(box);
+    result.adjacentTypes.forEach(function (code) {
+      let i = 0;
+      while (i < 4 && code.charAt(i) === result.typeCode.charAt(i)) i += 1;
+      const a = result.axes[i];
+      const tile = makeButton('', 'adjacent-tile', function () { go('t=' + code); });
+      tile.setAttribute('data-group', groupOf(code));
+      tile.appendChild(el('span', 't-emoji', TYPES[code].emoji));
+      const textBox = el('span', 'adj-text');
+      textBox.appendChild(el('span', 't-code', code));
+      textBox.appendChild(el('span', 't-name', typeName(code)));
+      textBox.appendChild(el('span', 'adj-why', a.name + '이 경계에 가까워요'));
+      tile.appendChild(textBox);
+      box.appendChild(tile);
+    });
+    $('sec-adjacent').hidden = result.adjacentTypes.length === 0;
+  }
+
+  function renderActions(container, result, mode) {
     clear(container);
     if (mode === 'own') {
-      container.appendChild(makeButton('결과 공유하기', 'btn btn-primary', function () { shareResult(code); }));
+      container.appendChild(makeButton('결과 공유하기', 'btn btn-primary', function () { shareResult(result); }));
       container.appendChild(makeButton('링크 복사', 'btn btn-secondary', function () {
         copyText(location.href, '링크를 복사했어요');
       }));
@@ -415,7 +657,7 @@
         go('quiz');
       }));
     } else {
-      var start = makeButton(mode === 'shared' ? '나도 검사하기' : '검사하러 가기', 'btn btn-primary btn-wide', function () {
+      const start = makeButton(mode === 'shared' ? '나도 검사하기' : '검사하러 가기', 'btn btn-primary btn-wide', function () {
         resetQuiz();
         go('quiz');
       });
@@ -424,21 +666,25 @@
     }
   }
 
-  /* 공유 */
+  /* ───────── 공유 ───────── */
 
-  function shareText(code) {
-    var t = TYPES[code];
-    var lines = ['나의 사람 유형은 ' + code + ' — ' + t.name + '!', t.catchphrase || t.tagline];
-    if (t.hashtags && t.hashtags.length) {
-      lines.push(t.hashtags.map(function (h) { return '#' + h; }).join(' '));
+  function shareText(result) {
+    const code = result.typeCode;
+    const t = TYPES[code];
+    const lines = ['나의 사람 유형은 ' + code + ' — ' + typeName(code) + '!'];
+    if (!result.allBoundary) {
+      const c = authored(t.catchphrase) || authored(t.tagline);
+      if (c) lines.push(c);
+      const tags = Array.isArray(t.hashtags) ? t.hashtags.filter(authored) : [];
+      if (tags.length) lines.push(tags.map(function (h) { return '#' + h; }).join(' '));
     }
     return lines.join('\n');
   }
 
-  function shareResult(code) {
-    var text = shareText(code);
-    var url = location.href;
-    var fallback = function () { copyText(text + '\n' + url, '결과 문구와 링크를 복사했어요'); };
+  function shareResult(result) {
+    const text = shareText(result);
+    const url = location.href;
+    const fallback = function () { copyText(text + '\n' + url, '결과 문구와 링크를 복사했어요'); };
     if (navigator.share) {
       navigator.share({ title: document.title, text: text, url: url }).catch(function (e) {
         if (!e || e.name !== 'AbortError') fallback();
@@ -449,7 +695,7 @@
   }
 
   function copyText(str, okMessage) {
-    var done = function (ok) {
+    const done = function (ok) {
       toast(ok ? okMessage : '복사하지 못했어요. 주소창의 링크를 직접 복사해 주세요.');
     };
     if (navigator.clipboard && window.isSecureContext) {
@@ -461,7 +707,7 @@
 
   // https가 아닌 환경(파일로 직접 열었을 때 등)용 복사
   function legacyCopy(str) {
-    var ta = document.createElement('textarea');
+    const ta = document.createElement('textarea');
     ta.value = str;
     ta.setAttribute('readonly', '');
     ta.style.position = 'fixed';
@@ -469,54 +715,111 @@
     ta.style.opacity = '0';
     document.body.appendChild(ta);
     ta.select();
-    var ok = false;
+    let ok = false;
     try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
     document.body.removeChild(ta);
     return ok;
   }
 
-  /* 라우팅 */
+  /* ───────── 키보드 ───────── */
+
+  function onKeyDown(e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const onQuiz = !$('screen-quiz').hidden;
+    const onTie = !$('screen-tie').hidden;
+    if (!onQuiz && !onTie) return;
+    const n = parseInt(e.key, 10);
+    if (onQuiz && n >= 1 && n <= 5) {
+      e.preventDefault();
+      answer(n);
+    } else if (onTie && (n === 1 || n === 2) && state.tieAxis) {
+      e.preventDefault();
+      chooseTie(state.tieAxis, E.TIE_QUESTIONS[state.tieAxis].options[n - 1].value);
+    } else if (e.key === 'ArrowLeft' || e.key === 'Backspace') {
+      e.preventDefault();
+      if (onQuiz) prevQuestion(); else prevTie();
+    } else if (onQuiz && e.key === 'ArrowRight') {
+      e.preventDefault();
+      nextQuestion();
+    }
+  }
+
+  /* ───────── 라우팅 ───────── */
 
   function route() {
-    var params = new URLSearchParams(location.hash.slice(1));
+    stopTimer();
+    const params = new URLSearchParams(location.hash.slice(1));
 
     if (params.has('r')) {
-      var raw = params.get('r');
-      var r = decodeResult(raw);
-      if (r) {
-        var own = false;
-        try { own = sessionStorage.getItem(OWN_KEY) === raw; } catch (e) { own = false; }
-        renderResult(r.code, r.rightPcts, own ? 'own' : 'shared');
+      const raw = params.get('r');
+      const own = ownResultFor(raw);
+      const result = own || decodeResult(raw);
+      if (result) {
+        renderResult(result, own ? 'own' : 'shared');
         showScreen('result');
         return;
       }
     }
 
     if (params.has('t')) {
-      var code = params.get('t');
+      const code = params.get('t');
       if (CODE_RE.test(code) && TYPES[code]) {
-        renderResult(code, null, 'type');
+        renderTypePage(code);
         showScreen('result');
         return;
       }
     }
 
-    if (params.has('quiz') && !dataErrors.length) {
-      if (state.answers.length !== questions.length) resetQuiz();
+    if (!dataErrors.length && params.has('quiz')) {
       document.title = DEFAULT_TITLE;
       renderQuestion();
       showScreen('quiz');
       return;
     }
 
+    if (!dataErrors.length && params.has('tie')) {
+      if (answeredCount() < E.QUESTION_ORDER.length) {
+        go('quiz');
+        return;
+      }
+      const result = E.scoreTest(state.answers, state.ties);
+      if (!tieAxesOf(result).length) {
+        showOwnResult(result);
+        return;
+      }
+      document.title = DEFAULT_TITLE;
+      renderTie(result);
+      showScreen('tie');
+      return;
+    }
+
     document.title = DEFAULT_TITLE;
+    renderStart();
     showScreen('start');
   }
 
-  renderStart();
+  if (E) {
+    restoreProgress();
+    $('versions').textContent = [E.QUESTIONNAIRE_VERSION, E.SCORING_VERSION, CONTENT.contentVersion].filter(Boolean).join(' · ');
+  }
   $('btn-start').addEventListener('click', function () { resetQuiz(); go('quiz'); });
+  $('btn-resume').addEventListener('click', function () { go('quiz'); });
   $('btn-prev').addEventListener('click', prevQuestion);
+  $('btn-next').addEventListener('click', nextQuestion);
+  $('btn-tie-prev').addEventListener('click', prevTie);
+  $('story-note-link').addEventListener('click', function () {
+    const code = $('screen-result').getAttribute('data-code');
+    if (CODE_RE.test(code || '')) go('t=' + code);
+  });
   document.addEventListener('keydown', onKeyDown);
   window.addEventListener('hashchange', route);
-  route();
+  if (E) route();
+  else { renderStartError(); }
+
+  function renderStartError() {
+    $('data-error').textContent = dataErrors.join('\n');
+    $('data-error').hidden = false;
+    $('btn-start').disabled = true;
+    showScreen('start');
+  }
 })();

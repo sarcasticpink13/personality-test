@@ -70,6 +70,14 @@ h1, h2, h3 { line-height: 1.3; margin: 0; }
 .axis-chips .axis-name { display: block; font-size: 12px; color: var(--muted); }
 .axis-chips .axis-poles { font-weight: 600; }
 
+.guide {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 14px 16px; margin: 0 0 16px; font-size: 14px; color: var(--muted);
+}
+.guide p { margin: 0 0 8px; }
+.guide p:last-child { margin-bottom: 0; }
+.btn-resume { margin-top: 8px; }
+
 .meta { text-align: center; color: var(--muted); font-size: 14px; margin: 10px 0 0; }
 #screen-start .section-title { margin-top: 40px; }
 
@@ -104,10 +112,20 @@ button:focus-visible { outline: 3px solid #8fb3d1; outline-offset: 2px; }
 .quiz-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 .quiz-count { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-.progress { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin-bottom: 36px; }
+.progress { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin-bottom: 28px; }
 .progress-fill { height: 100%; width: 0; background: var(--navy); border-radius: 99px; transition: width .25s ease; }
 
-.question { font-size: 22px; font-weight: 700; min-height: 3.9em; margin-bottom: 24px; }
+.quiz-label { margin: 0 0 8px; font-size: 13px; font-weight: 800; letter-spacing: .12em; color: var(--navy); }
+.question { font-size: 20px; font-weight: 700; min-height: 4.2em; margin-bottom: 20px; }
+.question-hint {
+  margin: -8px 0 18px; padding: 10px 12px; border-radius: 10px;
+  background: var(--navy-soft); color: var(--muted); font-size: 13px;
+}
+.quiz-nav { display: flex; justify-content: flex-end; margin-top: 16px; }
+.quiz-nav .btn { min-width: 120px; padding: 12px 18px; }
+
+.tie-title { min-height: 0; margin-bottom: 10px; }
+.tie-guide { color: var(--muted); font-size: 15px; margin: 0 0 22px; }
 
 .options { display: grid; gap: 10px; }
 .option {
@@ -125,6 +143,8 @@ button:focus-visible { outline: 3px solid #8fb3d1; outline-offset: 2px; }
 }
 .option[aria-checked="true"] { border-color: var(--navy); background: var(--navy-soft); font-weight: 700; }
 .option[aria-checked="true"] .num { background: var(--navy); color: #fff; }
+.option-card { align-items: flex-start; padding: 16px; line-height: 1.5; }
+.option-card .num { margin-top: 1px; }
 
 .hint { text-align: center; color: var(--muted); font-size: 13px; margin-top: 18px; }
 @media (hover: none) { .hint { display: none; } }
@@ -155,9 +175,31 @@ button:focus-visible { outline: 3px solid #8fb3d1; outline-offset: 2px; }
 .prose p:last-child { margin-bottom: 0; }
 .muted { color: var(--muted); margin: 0; }
 
+.btn-link { color: var(--navy); font-weight: 700; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.notice p { margin: 0 0 4px; }
+.notice p:last-child { margin-bottom: 0; }
+#result-notices .notice { margin-bottom: 10px; }
+#result-notices:not(:empty) { margin-bottom: 14px; }
+.story-note { margin-bottom: 28px; }
+
+.highlight-line { margin: -4px 0 16px; font-weight: 700; color: var(--accent); }
+.fine { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+
 /* 성향 막대 */
-.bar-row { margin-bottom: 16px; }
-.bar-axis { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.bar-row {
+  margin-bottom: 12px; padding: 14px 14px 12px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+}
+.bar-row.top { border-color: var(--accent); }
+.bar-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.bar-axis { font-size: 12px; color: var(--muted); }
+.badges { display: inline-flex; gap: 4px; flex: none; }
+.badge { font-size: 12px; font-weight: 700; border-radius: 99px; padding: 2px 8px; }
+.badge-level { background: var(--accent-soft); color: var(--accent); }
+.badge-top { background: var(--accent); color: #fff; }
+.bar-fill.even { opacity: .35; }
+.axis-msg { margin: 10px 0 0; font-size: 15px; font-weight: 600; }
+.axis-note { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
 .bar-labels { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); margin-bottom: 6px; }
 .bar-labels .win { color: var(--ink); font-weight: 800; }
 .bar-track { position: relative; height: 12px; background: var(--line); border-radius: 99px; overflow: hidden; }
@@ -166,7 +208,8 @@ button:focus-visible { outline: 3px solid #8fb3d1; outline-offset: 2px; }
 .bar-fill.from-right { right: 0; }
 .bar-mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: rgba(255, 255, 255, .9); }
 
-.check-list, .quote-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.check-list, .quote-list, .pair-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.pair-list li { background: var(--accent-soft); border-radius: 12px; padding: 12px 14px; }
 .check-list li {
   background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px 12px 40px; position: relative;
 }
@@ -201,9 +244,24 @@ button:focus-visible { outline: 3px solid #8fb3d1; outline-offset: 2px; }
 .type-tile .t-code { font-size: 12px; font-weight: 800; letter-spacing: .06em; color: var(--accent); }
 .type-tile .t-name { font-size: 11px; line-height: 1.3; color: var(--muted); }
 
+/* ── 인접 유형 ── */
+.adjacent-list { display: grid; gap: 8px; margin-top: 12px; }
+.adjacent-tile {
+  appearance: none; font: inherit; cursor: pointer; text-align: left; color: var(--ink);
+  display: flex; align-items: center; gap: 12px;
+  background: var(--accent-soft); border: 1.5px solid transparent; border-radius: 14px; padding: 12px 14px;
+}
+.adjacent-tile:hover { border-color: var(--accent); }
+.adjacent-tile .t-emoji { font-size: 28px; line-height: 1; }
+.adj-text { display: flex; flex-direction: column; }
+.adj-text .t-code { font-size: 12px; font-weight: 800; letter-spacing: .08em; color: var(--accent); }
+.adj-text .t-name { font-weight: 700; }
+.adj-text .adj-why { font-size: 12px; color: var(--muted); }
+
 /* ── 기타 ── */
 .site-footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); text-align: center; }
 .site-footer p { margin: 0; }
+.site-footer .versions { margin-top: 6px; font-size: 11px; opacity: .8; }
 
 .toast {
   position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));

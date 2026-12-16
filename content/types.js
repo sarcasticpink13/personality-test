@@ -1,30 +1,19 @@
 /*
- * 4개 축과 16개 유형 데이터.
- * 출처: docs/personality_test_design.md (기획안 1, 4, 5, 6, 7장). 문구는 기획안 그대로.
+ * 16개 유형 소개 글과 4개 유형군.
+ * 출처: docs/personality_test_design.md (기획안 4, 5, 6, 7장). 문구는 기획안 그대로.
+ * 축 이름·성향 이름·유형 이름의 기준은 계산 엔진(js/scoring.js)이다. 유형 이름이 엔진과 다르면 테스트가 실패한다.
  *
- * 유형별 선택 항목 (비어 있으면 결과 화면에서 해당 섹션이 숨겨짐):
+ * 유형별 선택 항목 (비어 있으면 화면에서 해당 칸이 숨겨짐):
  *   catchphrase    결과 카드 대표 문구 (없으면 tagline 사용)
  *   hashtags       해시태그 배열 (# 없이)
- *   moments        "이런 순간, 유독 나 같다" 문장 배열
+ *   moments        유형 소개 화면의 "이런 순간" 문장 배열
+ *                  (검사 결과 화면에서는 이 대신 실제 응답 기반 공감 문구 content/result-content.js를 쓴다)
  *   charm          나의 매력 포인트
  *   misunderstood  오해받기 쉬운 포인트
  * 기획안에는 PCNA 예시만 있어서 나머지 15개 유형은 아직 비어 있음.
+ *
+ * 개인 결과 화면에서는 네 축이 모두 경계(Level 0~1)이면 유형 소개 글을 숨긴다 (명세 11.5절).
  */
-
-window.PT_AXES = [
-  { id: 'SP', name: '분위기의 무게감',
-    left:  { letter: 'S', label: '진중', en: 'Serious' },
-    right: { letter: 'P', label: '장난', en: 'Playful' } },
-  { id: 'CU', name: '사람의 결',
-    left:  { letter: 'C', label: '보편', en: 'Conventional' },
-    right: { letter: 'U', label: '독특', en: 'Unconventional' } },
-  { id: 'MN', name: '취향의 대중성',
-    left:  { letter: 'M', label: '대중취향', en: 'Mainstream' },
-    right: { letter: 'N', label: '마이너취향', en: 'Niche' } },
-  { id: 'FA', name: '표현의 자연스러움',
-    left:  { letter: 'F', label: '자연', en: 'Fluid' },
-    right: { letter: 'A', label: '뚝딱', en: 'Awkward' } }
-];
 
 window.PT_GROUPS = {
   CM: { name: '일상의 익숙한 사람들',
