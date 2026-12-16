@@ -43,6 +43,7 @@
     "characters": 16,
     "questions": 32
   },
-  "assetsReady": false,
-  "notes": "원본 콘텐츠는 유지. 개별 적용 조건, 축별 대체 카피, 안전한 노출 규칙 추가. 실제 심리측정 검증 및 이미지 제작 미완료."
+  "assetsReady": true,
+  "notes": "원본 콘텐츠 및 개인화 규칙 유지. 16개 캐릭터 WebP 이미지 준비 완료. 실제 웹사이트 통합 및 심리측정 검증은 미완료.",
+  "assetsVersion": "character-assets-v1.0.0"
 }
