@@ -1,0 +1,17 @@
+{
+  "version": "personality-social-content-v1.0",
+  "baseCatalog": "content-v1.1.0",
+  "requiredScoringVersion": "scoring-v1.1",
+  "requiredQuestionnaireVersion": "questionnaire-v1.0",
+  "counts": {
+    "relationshipPairs": 136,
+    "legacyPairs": 10,
+    "newPairs": 126,
+    "typeNeighborEntries": 16,
+    "axisCopy": 12,
+    "guessQuestions": 12,
+    "tieQuestions": 4,
+    "orderedGuessCombinations": 256
+  },
+  "images": "existing /characters/{typeCode}.webp; no replacement assets required"
+}

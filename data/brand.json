@@ -1,0 +1,132 @@
+{
+  "version": "brand-v1.0",
+  "serviceName": "결 테스트",
+  "keyword": "결",
+  "slogan": "나는 어떤 결의 사람일까?",
+  "relationSlogan": "나랑 결이 잘 맞는 사람은?",
+  "message": "사람마다 다른 결, 만나면 또 다른 재미.",
+  "description": "말투부터 장난기, 생각하는 방식, 나만의 취향까지. 나를 이루는 네 가지 결을 발견해 보세요.",
+  "startButton": "나의 결 알아보기",
+  "terms": {
+    "myResult": "나의 결",
+    "type": "결 유형",
+    "types16": "16가지 결",
+    "similarity": "결 유사도"
+  },
+  "features": {
+    "test": { "name": "나의 결 알아보기", "copy": "나는 어떤 결의 사람일까?", "status": "live" },
+    "compare": { "name": "우리 둘의 결", "copy": "나랑 결이 잘 맞는 사람은?", "status": "live" },
+    "guess": { "name": "친구의 결 맞히기", "copy": "내가 아는 너는 어떤 결의 사람일까?", "status": "live" },
+    "gallery": { "name": "16가지 결 도감", "copy": "세상에는 어떤 결의 사람들이 있을까?", "status": "live" },
+    "groupMap": { "name": "우리의 결 지도", "copy": "끼리끼리는 과연 과학일까?", "status": "planned" },
+    "nearMap": { "name": "나와 가까운 결", "copy": null, "status": "planned" },
+    "worldStats": { "name": "세상 사람들의 결", "copy": "나와 비슷한 결을 가진 사람은 얼마나 많을까?", "status": "planned" }
+  },
+  "axisDisplayNames": {
+    "C/U": "사고와 반응의 결"
+  },
+  "meta": {
+    "title": "결 테스트 — 나는 어떤 결의 사람일까?",
+    "description": "사람마다 다른 결, 만나면 또 다른 재미. 말투부터 장난기, 생각하는 방식, 나만의 취향까지. 나를 이루는 네 가지 결을 발견해 보세요.",
+    "ogSiteName": "결 테스트",
+    "ogTitle": "결 테스트 — 나는 어떤 결의 사람일까?",
+    "ogDescription": "말투부터 장난기, 생각하는 방식, 나만의 취향까지. 나를 이루는 네 가지 결을 발견해 보세요."
+  },
+  "ui": {
+    "resultEyebrow": "당신의 결 유형은?",
+    "sharedEyebrow": "공유받은 결과",
+    "shareHeadline": "나의 결 유형은",
+    "compare": {
+      "you": "나",
+      "friend": "친구",
+      "kinds": {
+        "common": "같은 방향",
+        "opposite": "다른 방향",
+        "strength": "같은 방향 · 강도 차이",
+        "boundary": "경계·균형",
+        "insufficient": "판단 근거 부족"
+      },
+      "measuredLabel": "실제 점수로 본 두 사람의 결",
+      "similarityUnit": "점",
+      "similarityWithheld": "계산하지 않음",
+      "similarityAxes": "판단 근거가 있는 축 {n}개만 아래에서 비교해요.",
+      "commonTitle": "공통점",
+      "differenceTitle": "차이",
+      "axesTitle": "축별 비교",
+      "sceneLabel": "가상 장면 / 재미로 보기",
+      "gapLabel": "점수 차이 {gap}%p",
+      "inviteIntro": "비교 링크를 친구에게 보내면, 친구가 자기 검사 결과를 쓰는 데 동의한 뒤 두 사람의 결을 비교해 볼 수 있어요. 궁합 점수나 최고·최악의 궁합은 보여 주지 않아요.",
+      "inviteConsent": "비교 링크에 내 유형 코드, 축별 성향 점수, 캐릭터 조합 문구를 보여 줄 수 있는지 여부가 담기는 것에 동의해요. 문항별 응답은 담기지 않아요.",
+      "inviteText": "나랑 결이 잘 맞는지 비교해 볼래? 나는 {code} {name}!",
+      "gateNoResult": "친구({code} {name})가 우리 둘의 결 비교를 요청했어요. 비교하려면 먼저 내 검사 결과가 필요해요. 검사를 마치면 이 비교로 돌아올 수 있어요.",
+      "gateIntro": "친구가 동의해서 보낸 비교 링크예요. 내 결과를 쓰는 데 동의하면 이 화면에서만 비교 결과가 보여요. 어디로도 전송되지 않아요.",
+      "gateConsent": "이 비교에 내 검사 결과를 사용하는 데 동의해요.",
+      "legacyLink": "예전 형식의 비교 링크라 결 유사도를 계산할 수 없어요. 친구에게 새 비교 링크를 받아 주세요.",
+      "shareConsent": "친구의 유형도 함께 공유된다는 것을 확인했어요.",
+      "neighborsTitle": "결이 비슷한 유형 후보",
+      "neighborsSame": "같은 결",
+      "neighborsSameGroup": "같은 유형군에서 한 글자 차이",
+      "neighborsOtherGroup": "다른 유형군에서 한 글자 차이"
+    },
+    "guess": {
+      "intro": "친구의 결을 먼저 예상해 두고, 친구가 검사를 마치면 맞았는지 확인해요. 예상은 이 기기에만 저장되고, 친구에게 보내는 링크에도 담기지 않아요.",
+      "notEvaluation": "친구를 평가하는 검사가 아니라 재미로 하는 예상 게임이에요. 맞힌 개수는 친밀도나 관계 능력을 뜻하지 않아요.",
+      "labelPrompt": "누구의 결을 예상하나요? (선택 · 이 기기에만 저장)",
+      "labelPlaceholder": "예: 대학 동기",
+      "modes": {
+        "scenario12": { "title": "상황 문항 12개로 예상하기", "desc": "평소 본 친구의 모습을 떠올리며 고르면 예상 유형이 정해져요." },
+        "direct": { "title": "네 가지 결 직접 고르기", "desc": "축마다 더 가까운 쪽을 고르거나, 16가지 결에서 바로 골라요." }
+      },
+      "questionLabel": "친구의 결 맞히기",
+      "tieTitle": "단서가 반반이에요",
+      "tieCount": "추가 예상 {n} / {total}",
+      "directTitle": "친구의 결을 직접 골라 주세요",
+      "directGrid": "또는 16가지 결에서 바로 고르기",
+      "evidence": {
+        "consistent_observations": "단서가 한쪽으로 모임",
+        "mixed_observations": "단서가 엇갈림",
+        "one_observation": "단서 1개",
+        "tied_observations": "단서가 반반 → 추가 예상",
+        "no_observation": "본 적 없음 → 추가 예상",
+        "direct_guess": "직접 고름"
+      },
+      "observationCount": "관찰 단서 {n}개",
+      "confirmTitle": "이 예상으로 확정할까요?",
+      "confirmNote": "확정하면 바꿀 수 없어요. 친구가 결과를 보내기 전까지는 이 기기에서만 볼 수 있어요.",
+      "confirmButton": "예상 확정하기",
+      "editButton": "답 고치기",
+      "waitingTitle": "예상 완료! 이제 친구에게 링크를 보내세요",
+      "inviteNote": "링크에는 내 예상이 담기지 않아요. 친구가 검사를 마치고 결과를 보내 주면, 이 기기에서 예상이 맞았는지 볼 수 있어요.",
+      "inviteText": "내가 너의 결을 예상해 뒀어. 검사하고 결과를 보내 줄래?",
+      "ownInvite": "내가 만든 초대 링크예요. 친구에게 보내 주세요.",
+      "friendIntro": "친구가 당신의 결을 예상해 뒀어요. 검사를 마치고 결과를 보내 주면, 친구가 예상이 맞았는지 볼 수 있어요. 친구의 예상은 여기에 보이지 않아요.",
+      "friendNoResult": "결과를 보내려면 먼저 검사를 마쳐야 해요. 검사를 마치면 이 화면으로 돌아올 수 있어요.",
+      "friendConsent": "예상한 친구에게 내 유형 코드와 축별 성향 점수를 보내는 데 동의해요. 문항별 응답은 담기지 않아요.",
+      "replyText": "검사 결과를 보냈어! 예상이 맞았는지 확인해 봐.",
+      "notFound": "이 결과 링크는 예상을 만든 사람의 기기(브라우저)에서만 열 수 있어요.",
+      "alreadyAnswered": "이미 받은 결과로 보여 드려요. 친구가 다시 검사해도 이 결과는 바뀌지 않아요.",
+      "resumeButton": "하던 예상 이어서 하기",
+      "missing": "이 예상을 찾을 수 없어요. 이 기기에서 지웠거나 다른 브라우저에서 만든 예상일 수 있어요.",
+      "listTitle": "내가 예상한 친구",
+      "unnamed": "이름 없는 예상",
+      "listWaiting": "결과 기다리는 중",
+      "listDone": "결과 도착",
+      "deleteButton": "이 예상 삭제",
+      "deleteConfirm": "이 예상과 받은 결과를 이 기기에서 지울까요? 되돌릴 수 없어요.",
+      "storageNote": "예상과 받은 결과는 이 브라우저에만 저장돼요. 다른 기기나 브라우저에서는 보이지 않아요.",
+      "predicted": "내 예상",
+      "actual": "실제 결과",
+      "matchedCount": "{n} / 4 일치",
+      "interpretations": {
+        "match": "일치",
+        "mismatch": "불일치",
+        "boundary_match": "일치 · 경계",
+        "boundary_mismatch": "불일치 · 경계",
+        "balanced": "50:50 균형",
+        "insufficient": "판단 근거 부족"
+      },
+      "shareConsent": "친구의 유형도 함께 공유된다는 것을 확인했어요.",
+      "shareTitle": "친구의 결 맞히기 결과"
+    }
+  }
+}

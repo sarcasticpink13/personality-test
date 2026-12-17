@@ -4,10 +4,9 @@
  * 일반 <script>로 옮겼다. 바꾼 것은 import/export → window.PTScoring / window.PTContent 뿐이고, 조건 판정·우선순위·
  * 노출 상한·중복 제거·예외 처리는 원본과 같다 (dev/test-content.html이 패키지 examples/와 결과를 비교한다).
  *
- * 원본에 없는 것 (이 사이트에서 추가): comparisonProfile / compareWithProfile.
- *   정적 사이트라 두 사람의 결과가 한 브라우저에 모이지 않는다. 그래서 친구 비교 링크에는 응답 대신
- *   유형 코드·축별 강도(0~4)·관계 예시 조건 충족 여부만 담고, 받은 쪽 브라우저에서 compareResults와 같은 규칙으로 비교한다.
- *   같은 두 결과라면 compareResults와 결과가 같다 (dev/test-content.html에서 비교).
+ * 원본에 없는 것 (이 사이트에서 추가): characterFor, GENERIC_HEADLINES 상수.
+ * 친구 비교(우리 둘의 결)·친구의 결 맞히기는 js/social.js(window.PTSocial, social-content v1.0)가 맡는다.
+ * 여기 compareResults는 콘텐츠 패키지 원본 함수라 그대로 두지만 화면에서는 쓰지 않는다.
  *
  * 콘텐츠 원본은 site/data/content/*.json. 여기에는 문구를 두지 않는다 (generic 문구 2개는 원본 코드에 있던 그대로).
  */
@@ -163,29 +162,6 @@ function compareResults(a,b,c,{consentA=false,consentB=false}={}) {
   return {codes:[a.typeCode,b.typeCode],names:[TYPE_NAMES[a.typeCode],TYPE_NAMES[b.typeCode]],headline:eligible?pair.catchphrase:def.fallbackHeadline,description:eligible?pair.description??null:null,realityCheck:eligible?pair.realityCheck??null:null,displayMode:eligible?'characterJoke':'interpretation',axisComparisons,note:def.note};
 }
 
-/* ── 이 사이트에서 추가: 친구 비교 링크 ── */
-
-// 비교 링크에 담을 요약. 실제 32문항 결과에서만 만든다. 원본 응답·문항 ID·응답 패턴·원점수는 담지 않는다.
-// eligibleWith: 관계 예시(relationships.pairs) 중 이 사람이 자기 쪽 조건(requiresEach)을 충족하는 상대 유형 목록.
-function comparisonProfile(result,c) {
-  if(!result?.typeCode||result.source!==ACTUAL)return null;
-  const code=result.typeCode;
-  const eligibleWith=Object.entries(c.relationships.pairs)
-    .filter(([key,p])=>key.split('|').includes(code)&&matchesRequirements(result,p.requiresEach[code]))
-    .map(([key])=>{const [x,y]=key.split('|');return x===code?y:x;})
-    .sort();
-  return {typeCode:code,levels:result.axes.map(a=>a.level),eligibleWith};
-}
-
-// 내 결과(실제 32문항) + 친구가 보낸 요약으로 비교. 규칙은 compareResults와 같다 (a = 나, b = 친구).
-function compareWithProfile(own,friend,c,{consentOwn=false,consentFriend=false}={}) {
-  if(!consentOwn||!consentFriend||!own?.typeCode||own.source!==ACTUAL||!friend?.typeCode)return null;
-  const def=c.relationships, key=[own.typeCode,friend.typeCode].sort().join('|'), pair=def.pairs[key];
-  const eligible=Boolean(pair)&&matchesRequirements(own,pair.requiresEach[own.typeCode])&&friend.eligibleWith.includes(own.typeCode);
-  const axisComparisons=own.axes.map((x,i)=>{const y={letter:friend.typeCode[i],level:friend.levels[i]}; const boundary=x.level<=1||y.level<=1; const mode=boundary?'boundary':x.letter===y.letter?'same':'different';return {axis:x.axis,mode,text:boundary?def.boundaryText:def.axisComparisons[x.axis][mode]};});
-  return {codes:[own.typeCode,friend.typeCode],names:[TYPE_NAMES[own.typeCode],TYPE_NAMES[friend.typeCode]],headline:eligible?pair.catchphrase:def.fallbackHeadline,description:eligible?pair.description??null:null,realityCheck:eligible?pair.realityCheck??null:null,displayMode:eligible?'characterJoke':'interpretation',axisComparisons,note:def.note};
-}
-
 /* ── migrate.mjs (원본 그대로): 옛 식별자 변환 ── */
 const LETTERS={S:'G',P:'L',C:'C',U:'U',M:'M',N:'O',F:'R',A:'A'};
 const AXIS={'S/P':'G/L','C/U':'C/U','M/N':'M/O','F/A':'R/A'};
@@ -212,7 +188,7 @@ const characterFor=(code,c)=>safeCharacter(c.characters[code]);
 
 global.PTContent = Object.freeze({
   matchesRequirements, assembleCatalog, buildResultContent, scoreAndBuild, previewAndBuild,
-  buildSharePayload, compareResults, comparisonProfile, compareWithProfile, migrateTypeCode, migrateTieBreakers,
+  buildSharePayload, compareResults, migrateTypeCode, migrateTieBreakers,
   characterFor, GENERIC_HEADLINES: Object.freeze({...GENERIC_HEADLINES})
 });
 })(window);

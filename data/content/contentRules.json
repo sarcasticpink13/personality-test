@@ -92,7 +92,7 @@
   "shareCards": [
     {
       "id": "type",
-      "title": "나의 성향 캐릭터",
+      "title": "나의 결 캐릭터",
       "fields": [
         "code",
         "name",
@@ -114,7 +114,7 @@
     },
     {
       "id": "friends",
-      "title": "우리 둘의 캐릭터 조합",
+      "title": "우리 둘의 결",
       "fields": [
         "codes",
         "names",

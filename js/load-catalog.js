@@ -1,5 +1,5 @@
 /*
- * load-catalog.js — 결과 콘텐츠 JSON 10개를 읽어 PTContent.assembleCatalog로 묶는다.
+ * load-catalog.js — 결과 콘텐츠 JSON 10개를 읽어 PTContent.assembleCatalog로 묶는다. 친구 비교·맞히기 콘텐츠(data/social/)도 여기서 읽는다.
  * 패키지의 load-catalog.node.mjs(Node 전용)를 브라우저용으로 바꾼 것. 콘텐츠를 고칠 때는 data/content/*.json만 고치면 된다.
  *
  * 주의: 브라우저는 파일을 직접 연 경우(file://) JSON 읽기를 막는다. GitHub Pages 주소나 dev/preview.py(로컬 서버)로 열어야 한다.
@@ -34,6 +34,18 @@ function loadCatalog(base) {
   });
 }
 
+// 우리 둘의 결·친구의 결 맞히기 콘텐츠 (personality-social-content-v1.0, data/social/*.json = 패키지 data/ 복사본)
+const SOCIAL_NAMES = { relationship: 'relationshipContent', guess: 'guessContent', manifest: 'manifest' };
+function loadSocial(base) {
+  const keys = Object.keys(SOCIAL_NAMES);
+  return Promise.all(keys.map(function (k) { return readJson(base + SOCIAL_NAMES[k] + '.json'); })).then(function (list) {
+    const out = {};
+    keys.forEach(function (k, i) { out[k] = list[i]; });
+    return out;
+  });
+}
+
 global.PTLoadCatalog = loadCatalog;
+global.PTLoadSocial = loadSocial;
 global.PTReadJson = readJson;
 })(window);

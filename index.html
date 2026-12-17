@@ -3,22 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>사람 유형 검사 — 나는 어떤 결의 사람일까?</title>
-  <meta name="description" content="나는 다른 사람들에게 어떤 결의 사람으로 느껴질까? 4가지 축, 16가지 캐릭터로 알아보는 사람 유형 검사.">
+  <!-- 브랜드 문구의 기준은 data/brand.json (meta). 검색·링크 미리보기는 스크립트를 실행하지 않으므로 여기에도 같은 값을 둔다 (테스트가 일치를 확인). -->
+  <title>결 테스트 — 나는 어떤 결의 사람일까?</title>
+  <meta name="description" content="사람마다 다른 결, 만나면 또 다른 재미. 말투부터 장난기, 생각하는 방식, 나만의 취향까지. 나를 이루는 네 가지 결을 발견해 보세요.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="사람 유형 검사 — 나는 어떤 결의 사람일까?">
-  <meta property="og:description" content="진중 vs 장난, 보편 vs 독특, 대중취향 vs 마이너취향, 자연 vs 뚝딱. 16가지 캐릭터 중 나는?">
+  <meta property="og:site_name" content="결 테스트">
+  <meta property="og:title" content="결 테스트 — 나는 어떤 결의 사람일까?">
+  <meta property="og:description" content="말투부터 장난기, 생각하는 방식, 나만의 취향까지. 나를 이루는 네 가지 결을 발견해 보세요.">
   <meta name="theme-color" content="#2f4858">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <main id="app">
 
+    <!-- 페이지 상단 브랜드명 (로고가 정해지면 .brand-mark 자리에 넣는다) -->
+    <header class="site-header">
+      <button type="button" class="brand-home" id="brand-home"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name" data-brand="serviceName">결 테스트</span></button>
+    </header>
+
     <!-- 시작 화면 -->
     <section id="screen-start" class="screen">
-      <p class="eyebrow">4가지 축 · 16가지 캐릭터</p>
-      <h1 class="hero-title">나는 사람들에게<br>어떤 결의 사람일까?</h1>
-      <p class="hero-lead">'나는 어떤 성격인가'가 아니라 <strong>'다른 사람들에게 나는 어떻게 느껴지는가'</strong>를 알아보는 검사예요. 친구, 회사, 연애에서 다들 느끼지만 말로 하기는 어려웠던 사람의 결을 찾아드려요.</p>
+      <p class="eyebrow" data-brand="message">사람마다 다른 결, 만나면 또 다른 재미.</p>
+      <h1 class="hero-title" data-brand="slogan">나는 어떤 결의 사람일까?</h1>
+      <p class="hero-lead" data-brand="description">말투부터 장난기, 생각하는 방식, 나만의 취향까지. 나를 이루는 네 가지 결을 발견해 보세요.</p>
 
       <ul class="axis-chips" id="axis-chips"></ul>
 
@@ -29,11 +36,15 @@
 
       <div id="data-error" class="notice notice-error" hidden></div>
 
-      <button type="button" class="btn btn-primary btn-block" id="btn-start" disabled>검사 시작하기</button>
+      <button type="button" class="btn btn-primary btn-block" id="btn-start" disabled>나의 결 알아보기</button>
       <button type="button" class="btn btn-secondary btn-block btn-resume" id="btn-resume" hidden></button>
       <p class="meta" id="start-meta">불러오는 중…</p>
 
-      <h2 class="section-title">16가지 사람 유형</h2>
+      <!-- 다른 기능 (이름·대표 카피는 data/brand.json features) -->
+      <div class="feature-links" id="feature-links"></div>
+
+      <h2 class="section-title" data-brand="features.gallery.name">16가지 결 도감</h2>
+      <p class="section-copy" data-brand="features.gallery.copy">세상에는 어떤 결의 사람들이 있을까?</p>
       <div id="start-type-grid"></div>
     </section>
 
@@ -89,7 +100,7 @@
 
       <!-- 4~6. 성향 지수, 강도별 설명, 가장 두드러지는 성향 -->
       <div class="result-section" id="sec-bars" hidden>
-        <h2 class="section-title" id="bars-title">나의 성향 분석</h2>
+        <h2 class="section-title" id="bars-title">나의 결</h2>
         <div id="result-bars"></div>
         <p class="highlight-line" id="highlight-line"></p>
         <p class="fine" id="bars-fine"></p>
@@ -167,35 +178,40 @@
 
       <!-- 12. 경계 성향 및 인접 유형 -->
       <div class="result-section" id="sec-adjacent" hidden>
-        <h2 class="section-title">함께 비교해 볼 유형</h2>
+        <h2 class="section-title">함께 비교해 볼 결 유형</h2>
         <p class="muted" id="adjacent-desc">경계에 가까운 축이 있어서, 그 한 글자만 바꾼 유형의 설명에서도 내 모습을 발견할 수 있어요.</p>
         <div id="result-adjacent" class="adjacent-list"></div>
       </div>
 
-      <!-- 13. 친구 비교 (공유는 위 결과 공유하기 버튼) -->
+      <!-- 13. 우리 둘의 결 (친구 비교) · 친구의 결 맞히기 -->
       <div class="result-section" id="sec-compare" hidden>
-        <h2 class="section-title">친구와 비교하기</h2>
+        <h2 class="section-title" data-brand="features.compare.name">우리 둘의 결</h2>
+        <p class="section-copy" data-brand="features.compare.copy">나랑 결이 잘 맞는 사람은?</p>
         <div id="compare-invite"></div>
+        <div class="sub-block" id="result-neighbors"></div>
+        <div class="sub-block" id="result-guess-link"></div>
       </div>
 
       <div class="result-actions" id="result-actions-bottom"></div>
 
-      <h2 class="section-title">16가지 사람 유형</h2>
+      <h2 class="section-title" data-brand="features.gallery.name">16가지 결 도감</h2>
+      <p class="section-copy" data-brand="features.gallery.copy">세상에는 어떤 결의 사람들이 있을까?</p>
       <div id="result-type-grid"></div>
     </section>
 
-    <!-- 친구 비교 화면 (#c=...) -->
+    <!-- 우리 둘의 결 (친구 비교 화면, #c=...) -->
     <section id="screen-compare" class="screen" hidden>
-      <p class="eyebrow">친구 비교</p>
-      <h1 class="compare-title" id="compare-title">우리 둘의 캐릭터 조합</h1>
+      <p class="eyebrow" data-brand="features.compare.name">우리 둘의 결</p>
+      <h1 class="compare-title" id="compare-title" data-brand="features.compare.copy">나랑 결이 잘 맞는 사람은?</h1>
       <div class="compare-cards" id="compare-cards"></div>
       <div id="compare-gate"></div>
       <div id="compare-result" hidden>
+        <div class="similarity-box" id="compare-similarity"></div>
         <p class="section-label" id="compare-label"></p>
         <blockquote class="result-catch compare-headline" id="compare-headline"></blockquote>
-        <p class="compare-desc" id="compare-desc" hidden></p>
-        <p class="factbomb" id="compare-fact" hidden></p>
-        <h2 class="section-title">축별 비교</h2>
+        <div class="compare-scene" id="compare-scene" hidden></div>
+        <div class="compare-points" id="compare-points"></div>
+        <h2 class="section-title" id="compare-axes-title">축별 비교</h2>
         <ul class="axis-compare" id="compare-axes"></ul>
         <p class="fine" id="compare-note"></p>
         <div class="panel" id="compare-more"></div>
@@ -203,8 +219,14 @@
       <div class="result-actions" id="compare-bottom"></div>
     </section>
 
+    <!-- 친구의 결 맞히기 (#guess, #gq=, #gt, #gd, #gc, #gr=, #gi=, #ga=) — 화면 내용은 js/app.js가 그린다 -->
+    <section id="screen-guess" class="screen" hidden>
+      <p class="eyebrow" data-brand="features.guess.name">친구의 결 맞히기</p>
+      <div id="guess-root"></div>
+    </section>
+
     <footer class="site-footer">
-      <p>이 검사는 재미로 보는 성향 분류예요. 검증된 심리검사가 아니에요. 답변은 어디로도 전송되지 않고, 공유할 때는 직접 고른 내용만 담겨요.</p>
+      <p>결 테스트는 재미로 보는 성향 분류예요. 검증된 심리검사가 아니에요. 답변은 어디로도 전송되지 않고, 공유할 때는 직접 고른 내용만 담겨요.</p>
       <p class="versions" id="versions"></p>
     </footer>
   </main>
@@ -213,6 +235,7 @@
 
   <script src="js/scoring.js"></script>
   <script src="js/content.js"></script>
+  <script src="js/social.js"></script>
   <script src="js/load-catalog.js"></script>
   <script src="data/questions.js"></script>
   <script src="content/groups.js"></script>

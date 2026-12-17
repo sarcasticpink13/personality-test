@@ -1,6 +1,12 @@
-/* 사람 유형 검사 — 기본 스타일 (모바일 우선) */
+/* 결 테스트 — 기본 스타일 (모바일 우선)
+ * 브랜드 이름·문구는 data/brand.json. 로고·브랜드 색은 아직 없어서 --brand-* 변수만 두고 기존 색을 그대로 쓴다.
+ * 나중에 시각 아이덴티티가 정해지면 --brand-* 값과 .brand-mark(로고 자리)만 바꾸면 된다.
+ */
 
 :root {
+  --brand-ink: #2f4858;
+  --brand-soft: #e9eef2;
+  --brand-mark: none;          /* 로고 이미지 자리: url(../brand/logo.svg) 등 */
   --ink: #1f2d3a;
   --muted: #5d6b78;
   --line: #e3e8ee;
@@ -291,8 +297,6 @@ button:focus-visible { outline: 3px solid #8fb3d1; outline-offset: 2px; }
 .compare-card .t-name { font-weight: 700; }
 #compare-gate .btn-block { margin-top: 10px; }
 .compare-headline { margin-bottom: 12px; text-align: center; background: var(--navy-soft); }
-.compare-desc { margin: 0 0 12px; }
-#compare-fact { margin-bottom: 20px; }
 .axis-compare { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 8px; }
 .axis-compare li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
 .axis-compare li p { margin: 6px 0 0; font-size: 15px; }
@@ -328,6 +332,88 @@ button:focus-visible { outline: 3px solid #8fb3d1; outline-offset: 2px; }
 .adj-text .t-code { font-size: 12px; font-weight: 800; letter-spacing: .08em; color: var(--accent); }
 .adj-text .t-name { font-weight: 700; }
 .adj-text .adj-why { font-size: 12px; color: var(--muted); }
+
+/* ── 상단 브랜드 · 기능 바로가기 ── */
+.site-header { display: flex; align-items: center; margin: -8px 0 20px; }
+.brand-home {
+  appearance: none; font: inherit; cursor: pointer; background: none; border: 0; padding: 4px 0;
+  display: inline-flex; align-items: center; gap: 8px; color: var(--brand-ink);
+}
+.brand-mark { display: none; width: 22px; height: 22px; background: var(--brand-mark) center / contain no-repeat; }
+.brand-name { font-size: 16px; font-weight: 800; letter-spacing: .02em; }
+.section-copy { margin: -4px 0 12px; color: var(--muted); font-size: 14px; }
+.feature-links:not(:empty) { margin-top: 12px; display: grid; gap: 8px; }
+.feature-link {
+  appearance: none; font: inherit; cursor: pointer; text-align: left; color: var(--ink); width: 100%;
+  display: flex; flex-direction: column; gap: 2px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px;
+}
+.feature-link:hover { border-color: var(--brand-ink); }
+.feature-link:disabled { opacity: .45; cursor: not-allowed; }
+.feature-name { font-weight: 800; }
+.feature-copy { font-size: 14px; color: var(--muted); }
+
+/* ── 우리 둘의 결 (비교 결과) ── */
+.similarity-box { text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+.similarity-title { margin: 0; font-size: 13px; font-weight: 700; color: var(--muted); }
+.similarity-score { margin: 2px 0 0; font-weight: 800; color: var(--navy); }
+.similarity-num { font-size: 40px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.similarity-unit { font-size: 16px; margin-left: 2px; }
+.similarity-score.withheld { font-size: 20px; color: var(--muted); }
+.similarity-label { margin: 4px 0 0; font-weight: 700; }
+.similarity-box .fine { margin-top: 8px; }
+.compare-scene { background: var(--card); border: 1px dashed var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 16px; }
+.compare-scene .section-label { margin: 0 0 4px; }
+.compare-scene p { margin: 0; }
+.point-group { margin-bottom: 16px; }
+.point-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.point-list li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.point-list li p { margin: 6px 0 0; font-size: 15px; }
+.point-list li p.fine { font-size: 12px; }
+.pair-track { position: relative; height: 12px; margin: 12px 0 6px; background: var(--line); border-radius: 99px; }
+.pair-track .bar-mid { background: rgba(255, 255, 255, .9); }
+.pair-dot {
+  position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%;
+  border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(31, 45, 58, .25); z-index: 1;
+}
+.pair-dot.me { background: var(--navy); }
+.pair-dot.friend { background: #c58b3a; }
+.axis-compare li p.pair-values { margin-top: 0; font-size: 13px; color: var(--muted); }
+.axis-compare li[data-kind="insufficient"] { background: var(--bg); }
+.neighbor-list { margin-top: 0; }
+
+/* ── 친구의 결 맞히기 ── */
+.field { display: block; margin: 16px 0; }
+.field-label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.field-input {
+  display: block; width: 100%; font: inherit; color: var(--ink);
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px;
+}
+.field-input:focus { outline: 2px solid var(--navy-soft); border-color: var(--navy); }
+.mode-list { display: grid; gap: 8px; margin-bottom: 12px; }
+.option-unknown { color: var(--muted); }
+.direct-axes { display: grid; gap: 4px; margin-bottom: 8px; }
+.direct-axis { margin: 0 0 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.direct-row .seg-btn { flex: 1 1 0; }
+.guess-preview { margin-top: 4px; }
+.guess-grid { margin-top: 8px; }
+.guess-grid-label { margin: 28px 0 0; font-size: 13px; font-weight: 700; }
+.guess-label-line { margin: -8px 0 12px; color: var(--muted); font-weight: 700; }
+.guess-count { margin: 0 0 4px; text-align: center; font-size: 15px; font-weight: 800; color: var(--navy); }
+.guess-headline { margin: 0 0 16px; text-align: center; font-size: 17px; font-weight: 700; }
+.guess-evidence { margin-bottom: 12px; }
+.guess-list { display: grid; gap: 8px; margin-bottom: 12px; }
+.guess-item {
+  appearance: none; font: inherit; cursor: pointer; text-align: left; color: var(--ink); width: 100%;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+}
+.guess-item:hover { border-color: var(--navy); }
+.guess-item-label { font-weight: 700; }
+.guess-item-meta { flex: none; font-size: 12px; color: var(--muted); }
+.guess-share { margin-top: 16px; }
+.guess-share .btn-block + .btn-block { margin-top: 8px; }
+#guess-root .btn-text.btn-wide { display: block; margin: 8px auto 0; }
 
 /* ── 기타 ── */
 .site-footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); text-align: center; }

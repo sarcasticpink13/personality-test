@@ -1,0 +1,4608 @@
+{
+  "version": "social-relationships-v1.0",
+  "typeNames": {
+    "GCMR": "담백한 정석파",
+    "GCMA": "정석파 뚝딱이",
+    "LCMR": "생활형 분위기 메이커",
+    "LCMA": "엇박자 예능캐",
+    "GCOR": "생활형 취향 덕후",
+    "GCOA": "조용한 덕질 뚝딱이",
+    "LCOR": "덕질하는 분위기 메이커",
+    "LCOA": "머쓱한 덕후 개그캐",
+    "GUMR": "태연한 마이웨이",
+    "GUMA": "다른 주파수의 진지파",
+    "LUMR": "예측불허 드립러",
+    "LUMA": "돌발 드립 뚝딱이",
+    "GUOR": "고요한 독립 행성",
+    "GUOA": "자기 세계의 뚝딱이",
+    "LUOR": "자체 장르 예능캐",
+    "LUOA": "엉뚱한 덕후 뚝딱이"
+  },
+  "axisOrder": [
+    "G/L",
+    "C/U",
+    "M/O",
+    "R/A"
+  ],
+  "pairCatalog": {
+    "GCMR|GCMR": {
+      "pairId": "GCMR|GCMR",
+      "types": [
+        "GCMR",
+        "GCMR"
+      ],
+      "headline": "둘이 만나면 특별한 이벤트 없이도 다음 약속이 잡힘.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": []
+    },
+    "GCMA|GCMR": {
+      "pairId": "GCMA|GCMR",
+      "types": [
+        "GCMA",
+        "GCMR"
+      ],
+      "headline": "둘 다 진중한데 한 명만 갑자기 뚝딱거림",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ],
+      "differentDirectionAxes": [
+        "R/A"
+      ],
+      "legacyRequiresEach": {
+        "GCMR": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "GCMA": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        }
+      }
+    },
+    "GCMR|LCMR": {
+      "pairId": "GCMR|LCMR",
+      "types": [
+        "GCMR",
+        "LCMR"
+      ],
+      "headline": "담백한 한마디에 장난스러운 한마디가 붙는 조합.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "G/L"
+      ]
+    },
+    "GCMR|LCMA": {
+      "pairId": "GCMR|LCMA",
+      "types": [
+        "GCMR",
+        "LCMA"
+      ],
+      "headline": "한 명은 농담하다 머쓱해지고 한 명은 담담하게 반응함.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "C/U",
+        "M/O"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "R/A"
+      ]
+    },
+    "GCMR|GCOR": {
+      "pairId": "GCMR|GCOR",
+      "types": [
+        "GCMR",
+        "GCOR"
+      ],
+      "headline": "사람은 익숙한데 서로의 추천 목록을 열면 새로운 장르가 나옴.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "C/U",
+        "M/O"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "M/O"
+      ]
+    },
+    "GCMR|GCOA": {
+      "pairId": "GCMR|GCOA",
+      "types": [
+        "GCMR",
+        "GCOA"
+      ],
+      "headline": "둘 다 차분한데 한 명의 취향 소개에는 설명이 조금 더 필요함.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U"
+      ],
+      "differentDirectionAxes": [
+        "M/O",
+        "R/A"
+      ]
+    },
+    "GCMR|LCOR": {
+      "pairId": "GCMR|LCOR",
+      "types": [
+        "GCMR",
+        "LCOR"
+      ],
+      "headline": "잔잔한 일상에 처음 듣는 콘텐츠와 농담이 섞임.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "M/O"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "C/U",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "M/O"
+      ]
+    },
+    "GCMR|LCOA": {
+      "pairId": "GCMR|LCOA",
+      "types": [
+        "GCMR",
+        "LCOA"
+      ],
+      "headline": "한 명은 평소처럼 듣고 한 명은 밈 설명하다 머쓱해짐.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "C/U"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ]
+    },
+    "GCMR|GUMR": {
+      "pairId": "GCMR|GUMR",
+      "types": [
+        "GCMR",
+        "GUMR"
+      ],
+      "headline": "같이 진지하게 이야기하다가 서로 다른 결론에 도착함.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "C/U"
+      ]
+    },
+    "GCMR|GUMA": {
+      "pairId": "GCMR|GUMA",
+      "types": [
+        "GCMR",
+        "GUMA"
+      ],
+      "headline": "한 명은 익숙한 관점, 한 명은 예상 밖의 관점을 어렵게 설명함.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "M/O"
+      ],
+      "differentDirectionAxes": [
+        "C/U",
+        "R/A"
+      ]
+    },
+    "GCMR|LUMR": {
+      "pairId": "GCMR|LUMR",
+      "types": [
+        "GCMR",
+        "LUMR"
+      ],
+      "headline": "평범한 대화에 갑자기 예상 밖의 비유가 등장함.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "C/U"
+      ]
+    },
+    "GCMR|LUMA": {
+      "pairId": "GCMR|LUMA",
+      "types": [
+        "GCMR",
+        "LUMA"
+      ],
+      "headline": "담백한 대화 중 돌발 드립이 나오고 설명이 따라옴.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "M/O"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ]
+    },
+    "GCMR|GUOR": {
+      "pairId": "GCMR|GUOR",
+      "types": [
+        "GCMR",
+        "GUOR"
+      ],
+      "headline": "평범한 하루와 각자의 독특한 취향이 마주치는 조합.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "C/U",
+        "M/O"
+      ]
+    },
+    "GCMR|GUOA": {
+      "pairId": "GCMR|GUOA",
+      "types": [
+        "GCMR",
+        "GUOA"
+      ],
+      "headline": "한 명의 익숙한 일상에 다른 한 명의 낯선 생각과 서툰 설명이 더해짐.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L"
+      ],
+      "differentDirectionAxes": [
+        "C/U",
+        "M/O",
+        "R/A"
+      ]
+    },
+    "GCMR|LUOR": {
+      "pairId": "GCMR|LUOR",
+      "types": [
+        "GCMR",
+        "LUOR"
+      ],
+      "headline": "한쪽은 담백한 일상, 한쪽은 독자적인 유머 장르.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ]
+    },
+    "GCMR|LUOA": {
+      "pairId": "GCMR|LUOA",
+      "types": [
+        "GCMR",
+        "LUOA"
+      ],
+      "headline": "익숙한 일상에 갑자기 다른 장르가 등장함",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [],
+      "differentDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "legacyRequiresEach": {
+        "GCMR": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "LUOA": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        }
+      }
+    },
+    "GCMA|GCMA": {
+      "pairId": "GCMA|GCMA",
+      "types": [
+        "GCMA",
+        "GCMA"
+      ],
+      "headline": "둘 다 할 말은 익숙한데 꺼내는 순간 약간 머쓱해짐.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": []
+    },
+    "GCMA|LCMR": {
+      "pairId": "GCMA|LCMR",
+      "types": [
+        "GCMA",
+        "LCMR"
+      ],
+      "headline": "자연스럽게 농담하는 친구 옆에 진지하게 반응하다 뚝딱하는 친구.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "C/U",
+        "M/O"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "R/A"
+      ]
+    },
+    "GCMA|LCMA": {
+      "pairId": "GCMA|LCMA",
+      "types": [
+        "GCMA",
+        "LCMA"
+      ],
+      "headline": "둘 다 머쓱해지는 순간은 있는데 한 명은 장난으로 시작함.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "G/L"
+      ]
+    },
+    "GCMA|GCOR": {
+      "pairId": "GCMA|GCOR",
+      "types": [
+        "GCMA",
+        "GCOR"
+      ],
+      "headline": "한쪽은 익숙한 취향에 어색한 설명, 한쪽은 낯선 취향에 담백한 설명.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U"
+      ],
+      "differentDirectionAxes": [
+        "M/O",
+        "R/A"
+      ]
+    },
+    "GCMA|GCOA": {
+      "pairId": "GCMA|GCOA",
+      "types": [
+        "GCMA",
+        "GCOA"
+      ],
+      "headline": "둘 다 차분하고 뚝딱거리는데 추천 목록은 전혀 다른 장르.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "M/O"
+      ]
+    },
+    "GCMA|LCOR": {
+      "pairId": "GCMA|LCOR",
+      "types": [
+        "GCMA",
+        "LCOR"
+      ],
+      "headline": "진지하게 말하다 머쓱한 친구와 취향을 장난스럽게 소개하는 친구.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "C/U"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ]
+    },
+    "GCMA|LCOA": {
+      "pairId": "GCMA|LCOA",
+      "types": [
+        "GCMA",
+        "LCOA"
+      ],
+      "headline": "둘 다 말할 때 머쓱할 수 있는데 한쪽은 밈 설명이 추가됨.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "C/U",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "M/O"
+      ]
+    },
+    "GCMA|GUMR": {
+      "pairId": "GCMA|GUMR",
+      "types": [
+        "GCMA",
+        "GUMR"
+      ],
+      "headline": "생각의 방향은 다른데 말이 자연스럽게 나오는 쪽도 다름.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "C/U",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "M/O"
+      ],
+      "differentDirectionAxes": [
+        "C/U",
+        "R/A"
+      ]
+    },
+    "GCMA|GUMA": {
+      "pairId": "GCMA|GUMA",
+      "types": [
+        "GCMA",
+        "GUMA"
+      ],
+      "headline": "둘 다 진지하게 설명하는데 생각의 출발점이 서로 다름.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "C/U"
+      ]
+    },
+    "GCMA|LUMR": {
+      "pairId": "GCMA|LUMR",
+      "types": [
+        "GCMA",
+        "LUMR"
+      ],
+      "headline": "태연한 돌발 드립과 진지한 뚝딱 반응의 만남.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "M/O"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ]
+    },
+    "GCMA|LUMA": {
+      "pairId": "GCMA|LUMA",
+      "types": [
+        "GCMA",
+        "LUMA"
+      ],
+      "headline": "한 명은 진지하게 뚝딱, 한 명은 엉뚱한 드립으로 뚝딱.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "C/U"
+      ]
+    },
+    "GCMA|GUOR": {
+      "pairId": "GCMA|GUOR",
+      "types": [
+        "GCMA",
+        "GUOR"
+      ],
+      "headline": "익숙한 생각을 서툴게 전하는 쪽과 낯선 생각을 담담하게 전하는 쪽.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L"
+      ],
+      "differentDirectionAxes": [
+        "C/U",
+        "M/O",
+        "R/A"
+      ]
+    },
+    "GCMA|GUOA": {
+      "pairId": "GCMA|GUOA",
+      "types": [
+        "GCMA",
+        "GUOA"
+      ],
+      "headline": "둘 다 설명하다 머쓱해지지만 설명하고 싶은 내용은 다름.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "C/U",
+        "M/O"
+      ]
+    },
+    "GCMA|LUOR": {
+      "pairId": "GCMA|LUOR",
+      "types": [
+        "GCMA",
+        "LUOR"
+      ],
+      "headline": "정석적인 반응과 독자적인 장난이 서로 다른 방향으로 흐름.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [],
+      "differentDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ]
+    },
+    "GCMA|LUOA": {
+      "pairId": "GCMA|LUOA",
+      "types": [
+        "GCMA",
+        "LUOA"
+      ],
+      "headline": "한 명은 익숙한 말을 어렵게 꺼내고 한 명은 낯선 농담을 어렵게 꺼냄.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ]
+    },
+    "LCMR|LCMR": {
+      "pairId": "LCMR|LCMR",
+      "types": [
+        "LCMR",
+        "LCMR"
+      ],
+      "headline": "사소한 일상 이야기가 둘만의 웃긴 에피소드로 바뀜.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": []
+    },
+    "LCMA|LCMR": {
+      "pairId": "LCMA|LCMR",
+      "types": [
+        "LCMA",
+        "LCMR"
+      ],
+      "headline": "드립 치는 사람과 드립 치다 고장 나는 사람",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ],
+      "differentDirectionAxes": [
+        "R/A"
+      ],
+      "legacyRequiresEach": {
+        "LCMR": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "LCMA": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "M": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        }
+      }
+    },
+    "GCOR|LCMR": {
+      "pairId": "GCOR|LCMR",
+      "types": [
+        "GCOR",
+        "LCMR"
+      ],
+      "headline": "일상 드립을 던지는 친구와 조용히 새로운 취향을 보여주는 친구.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "M/O"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "C/U",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "M/O"
+      ]
+    },
+    "GCOA|LCMR": {
+      "pairId": "GCOA|LCMR",
+      "types": [
+        "GCOA",
+        "LCMR"
+      ],
+      "headline": "농담 한마디로 시작해서 조용한 취향 소개로 이어지는 조합.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "C/U"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ]
+    },
+    "LCMR|LCOR": {
+      "pairId": "LCMR|LCOR",
+      "types": [
+        "LCMR",
+        "LCOR"
+      ],
+      "headline": "둘 다 장난은 좋아하지만 농담에 끌어오는 소재는 다양함.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "M/O"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "M/O"
+      ]
+    },
+    "LCMR|LCOA": {
+      "pairId": "LCMR|LCOA",
+      "types": [
+        "LCMR",
+        "LCOA"
+      ],
+      "headline": "일상 드립은 바로 통하는데 취향 밈에는 설명 시간이 필요할 수 있음.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U"
+      ],
+      "differentDirectionAxes": [
+        "M/O",
+        "R/A"
+      ]
+    },
+    "GUMR|LCMR": {
+      "pairId": "GUMR|LCMR",
+      "types": [
+        "GUMR",
+        "LCMR"
+      ],
+      "headline": "일부러 웃기는 사람 × 의도치 않게 웃기는 사람",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "C/U"
+      ],
+      "legacyRequiresEach": {
+        "LCMR": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "M": 3,
+            "R": 3
+          },
+          "anyQuestionGroups": [
+            {
+              "Q01": 4,
+              "Q05": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "GUMR": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "M": 3,
+            "R": 3
+          },
+          "anyQuestionGroups": [
+            {
+              "Q10": 4
+            }
+          ],
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        }
+      }
+    },
+    "GUMA|LCMR": {
+      "pairId": "GUMA|LCMR",
+      "types": [
+        "GUMA",
+        "LCMR"
+      ],
+      "headline": "평범한 장난과 진지한 예상 밖 질문이 한 대화에 섞임.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "M/O"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ]
+    },
+    "LCMR|LUMR": {
+      "pairId": "LCMR|LUMR",
+      "types": [
+        "LCMR",
+        "LUMR"
+      ],
+      "headline": "공감형 유머와 예측불허 유머의 만남",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "C/U"
+      ],
+      "legacyRequiresEach": {
+        "LCMR": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "LUMR": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        }
+      }
+    },
+    "LCMR|LUMA": {
+      "pairId": "LCMR|LUMA",
+      "types": [
+        "LCMR",
+        "LUMA"
+      ],
+      "headline": "둘 다 농담을 던지지만 한 명의 드립은 방향도 착지도 예상 밖.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "M/O"
+      ],
+      "differentDirectionAxes": [
+        "C/U",
+        "R/A"
+      ]
+    },
+    "GUOR|LCMR": {
+      "pairId": "GUOR|LCMR",
+      "types": [
+        "GUOR",
+        "LCMR"
+      ],
+      "headline": "일상에 웃음을 더하는 친구와 일상에서 다른 의미를 발견하는 친구.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ]
+    },
+    "GUOA|LCMR": {
+      "pairId": "GUOA|LCMR",
+      "types": [
+        "GUOA",
+        "LCMR"
+      ],
+      "headline": "장난스러운 일상 이야기와 서툰 자기 세계 소개가 만남.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [],
+      "differentDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ]
+    },
+    "LCMR|LUOR": {
+      "pairId": "LCMR|LUOR",
+      "types": [
+        "LCMR",
+        "LUOR"
+      ],
+      "headline": "익숙한 소재를 웃기게 만드는 사람과 낯선 소재를 자기 방식으로 웃기는 사람.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "C/U",
+        "M/O"
+      ]
+    },
+    "LCMR|LUOA": {
+      "pairId": "LCMR|LUOA",
+      "types": [
+        "LCMR",
+        "LUOA"
+      ],
+      "headline": "일상 드립으로 시작했는데 어느새 낯선 밈의 설명회가 열림.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L"
+      ],
+      "differentDirectionAxes": [
+        "C/U",
+        "M/O",
+        "R/A"
+      ]
+    },
+    "LCMA|LCMA": {
+      "pairId": "LCMA|LCMA",
+      "types": [
+        "LCMA",
+        "LCMA"
+      ],
+      "headline": "둘 다 장난을 쳤는데 정작 기억나는 건 그 뒤의 머쓱함.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": []
+    },
+    "GCOR|LCMA": {
+      "pairId": "GCOR|LCMA",
+      "types": [
+        "GCOR",
+        "LCMA"
+      ],
+      "headline": "한쪽은 장난을 수습하고 한쪽은 차분하게 자기 취향을 즐김.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "C/U"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ]
+    },
+    "GCOA|LCMA": {
+      "pairId": "GCOA|LCMA",
+      "types": [
+        "GCOA",
+        "LCMA"
+      ],
+      "headline": "둘 다 어색한 순간이 있지만 한쪽은 농담, 한쪽은 취향 소개에서 드러남.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "C/U",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "M/O"
+      ]
+    },
+    "LCMA|LCOR": {
+      "pairId": "LCMA|LCOR",
+      "types": [
+        "LCMA",
+        "LCOR"
+      ],
+      "headline": "농담하다 머쓱한 친구와 마이너 소재를 자연스럽게 풀어내는 친구.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U"
+      ],
+      "differentDirectionAxes": [
+        "M/O",
+        "R/A"
+      ]
+    },
+    "LCMA|LCOA": {
+      "pairId": "LCMA|LCOA",
+      "types": [
+        "LCMA",
+        "LCOA"
+      ],
+      "headline": "둘 다 장난치다 머쓱해지는데 한 명은 밈의 배경 설명까지 붙음.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "M/O"
+      ]
+    },
+    "GUMR|LCMA": {
+      "pairId": "GUMR|LCMA",
+      "types": [
+        "GUMR",
+        "LCMA"
+      ],
+      "headline": "한 명은 웃기려다 머쓱하고 다른 한 명은 진지한데 엉뚱함.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "M/O"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ]
+    },
+    "GUMA|LCMA": {
+      "pairId": "GUMA|LCMA",
+      "types": [
+        "GUMA",
+        "LCMA"
+      ],
+      "headline": "둘 다 표현할 때 머쓱해질 수 있지만 장난과 진심의 방향이 다름.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "C/U"
+      ]
+    },
+    "LCMA|LUMR": {
+      "pairId": "LCMA|LUMR",
+      "types": [
+        "LCMA",
+        "LUMR"
+      ],
+      "headline": "익숙한 드립의 어색한 전달과 독특한 드립의 자연스러운 전달.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "M/O"
+      ],
+      "differentDirectionAxes": [
+        "C/U",
+        "R/A"
+      ]
+    },
+    "LCMA|LUMA": {
+      "pairId": "LCMA|LUMA",
+      "types": [
+        "LCMA",
+        "LUMA"
+      ],
+      "headline": "둘 다 농담하다 말이 꼬일 수 있는데 한 명은 발상부터 예상 밖.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "C/U"
+      ]
+    },
+    "GUOR|LCMA": {
+      "pairId": "GUOR|LCMA",
+      "types": [
+        "GUOR",
+        "LCMA"
+      ],
+      "headline": "머쓱한 일상 농담 옆에서 차분한 독립 세계가 펼쳐짐.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [],
+      "differentDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ]
+    },
+    "GUOA|LCMA": {
+      "pairId": "GUOA|LCMA",
+      "types": [
+        "GUOA",
+        "LCMA"
+      ],
+      "headline": "둘 다 말의 착지가 쉽지 않은데 한 명은 농담, 한 명은 진지한 자기 생각.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ]
+    },
+    "LCMA|LUOR": {
+      "pairId": "LCMA|LUOR",
+      "types": [
+        "LCMA",
+        "LUOR"
+      ],
+      "headline": "익숙한 장난의 머쓱함과 자기만의 유머 장르가 만남.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L"
+      ],
+      "differentDirectionAxes": [
+        "C/U",
+        "M/O",
+        "R/A"
+      ]
+    },
+    "LCMA|LUOA": {
+      "pairId": "LCMA|LUOA",
+      "types": [
+        "LCMA",
+        "LUOA"
+      ],
+      "headline": "둘 다 드립을 수습하는데 한 명은 맥락 설명까지 수습해야 함.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "C/U",
+        "M/O"
+      ]
+    },
+    "GCOR|GCOR": {
+      "pairId": "GCOR|GCOR",
+      "types": [
+        "GCOR",
+        "GCOR"
+      ],
+      "headline": "둘 다 일상에서는 담백한데 추천 목록을 보면 각자의 색이 보임.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": []
+    },
+    "GCOA|GCOR": {
+      "pairId": "GCOA|GCOR",
+      "types": [
+        "GCOA",
+        "GCOR"
+      ],
+      "headline": "둘 다 낯선 취향을 즐기지만 한쪽은 자연스럽게, 한쪽은 머쓱하게 소개함.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ],
+      "differentDirectionAxes": [
+        "R/A"
+      ]
+    },
+    "GCOR|LCOR": {
+      "pairId": "GCOR|LCOR",
+      "types": [
+        "GCOR",
+        "LCOR"
+      ],
+      "headline": "취향의 대중성은 비슷하고, 텐션은 다름",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "G/L"
+      ],
+      "legacyRequiresEach": {
+        "GCOR": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "LCOR": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        }
+      }
+    },
+    "GCOR|LCOA": {
+      "pairId": "GCOR|LCOA",
+      "types": [
+        "GCOR",
+        "LCOA"
+      ],
+      "headline": "차분한 취향 공유와 장난스럽다가 길어지는 취향 설명.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "C/U",
+        "M/O"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "R/A"
+      ]
+    },
+    "GCOR|GUMR": {
+      "pairId": "GCOR|GUMR",
+      "types": [
+        "GCOR",
+        "GUMR"
+      ],
+      "headline": "한 명은 취향이 낯설고 한 명은 감상이 예상 밖임.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "C/U",
+        "M/O"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "C/U",
+        "M/O"
+      ]
+    },
+    "GCOR|GUMA": {
+      "pairId": "GCOR|GUMA",
+      "types": [
+        "GCOR",
+        "GUMA"
+      ],
+      "headline": "특이한 추천 목록과 예상 밖의 질문, 그리고 조금 다른 전달 방식.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L"
+      ],
+      "differentDirectionAxes": [
+        "C/U",
+        "M/O",
+        "R/A"
+      ]
+    },
+    "GCOR|LUMR": {
+      "pairId": "GCOR|LUMR",
+      "types": [
+        "GCOR",
+        "LUMR"
+      ],
+      "headline": "평범한 듯 독특한 취향과 대중적인 소재에서 나오는 엉뚱한 드립.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ]
+    },
+    "GCOR|LUMA": {
+      "pairId": "GCOR|LUMA",
+      "types": [
+        "GCOR",
+        "LUMA"
+      ],
+      "headline": "담담한 취향 소개 옆에서 돌발 드립이 등장하고 수습됨.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [],
+      "differentDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ]
+    },
+    "GCOR|GUOR": {
+      "pairId": "GCOR|GUOR",
+      "types": [
+        "GCOR",
+        "GUOR"
+      ],
+      "headline": "둘 다 취향은 비주류 쪽인데 일상을 해석하는 결은 다를 수 있음.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "C/U"
+      ]
+    },
+    "GCOR|GUOA": {
+      "pairId": "GCOR|GUOA",
+      "types": [
+        "GCOR",
+        "GUOA"
+      ],
+      "headline": "개인적인 취향을 즐기는 두 사람, 생각과 표현에는 서로 다른 색.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "M/O"
+      ],
+      "differentDirectionAxes": [
+        "C/U",
+        "R/A"
+      ]
+    },
+    "GCOR|LUOR": {
+      "pairId": "GCOR|LUOR",
+      "types": [
+        "GCOR",
+        "LUOR"
+      ],
+      "headline": "조용히 취향을 즐기는 사람과 취향에서 자기만의 농담을 만드는 사람.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "C/U"
+      ]
+    },
+    "GCOR|LUOA": {
+      "pairId": "GCOR|LUOA",
+      "types": [
+        "GCOR",
+        "LUOA"
+      ],
+      "headline": "한 사람의 차분한 취향 이야기와 다른 사람의 엉뚱한 밈 설명이 만남.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "M/O"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ]
+    },
+    "GCOA|GCOA": {
+      "pairId": "GCOA|GCOA",
+      "types": [
+        "GCOA",
+        "GCOA"
+      ],
+      "headline": "둘 다 좋아하는 건 분명한데 소개해 달라고 하면 잠깐 말이 멈춤.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": []
+    },
+    "GCOA|LCOR": {
+      "pairId": "GCOA|LCOR",
+      "types": [
+        "GCOA",
+        "LCOR"
+      ],
+      "headline": "조용히 취향을 간직하는 친구와 장난스럽게 취향을 공유하는 친구.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "C/U",
+        "M/O"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "R/A"
+      ]
+    },
+    "GCOA|LCOA": {
+      "pairId": "GCOA|LCOA",
+      "types": [
+        "GCOA",
+        "LCOA"
+      ],
+      "headline": "조용한 덕질과 머쓱한 덕질",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "G/L"
+      ],
+      "legacyRequiresEach": {
+        "GCOA": {
+          "minLevels": {
+            "G": 3,
+            "C": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "LCOA": {
+          "minLevels": {
+            "L": 3,
+            "C": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        }
+      }
+    },
+    "GCOA|GUMR": {
+      "pairId": "GCOA|GUMR",
+      "types": [
+        "GCOA",
+        "GUMR"
+      ],
+      "headline": "낯선 취향을 서툴게 소개하는 쪽과 낯선 관점을 태연하게 말하는 쪽.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L"
+      ],
+      "differentDirectionAxes": [
+        "C/U",
+        "M/O",
+        "R/A"
+      ]
+    },
+    "GCOA|GUMA": {
+      "pairId": "GCOA|GUMA",
+      "types": [
+        "GCOA",
+        "GUMA"
+      ],
+      "headline": "둘 다 설명할 때 머쓱한데 한 명은 취향, 한 명은 관점의 설명이 필요함.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "C/U",
+        "M/O"
+      ]
+    },
+    "GCOA|LUMR": {
+      "pairId": "GCOA|LUMR",
+      "types": [
+        "GCOA",
+        "LUMR"
+      ],
+      "headline": "조용한 취향과 자연스럽게 튀어나오는 독특한 농담의 만남.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [],
+      "differentDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ]
+    },
+    "GCOA|LUMA": {
+      "pairId": "GCOA|LUMA",
+      "types": [
+        "GCOA",
+        "LUMA"
+      ],
+      "headline": "둘 다 전달 과정은 머쓱하지만 한쪽은 취향, 한쪽은 돌발 드립.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ]
+    },
+    "GCOA|GUOR": {
+      "pairId": "GCOA|GUOR",
+      "types": [
+        "GCOA",
+        "GUOR"
+      ],
+      "headline": "비주류 취향을 각자 즐기는데 생각을 전하는 결이 다름.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "M/O"
+      ],
+      "differentDirectionAxes": [
+        "C/U",
+        "R/A"
+      ]
+    },
+    "GCOA|GUOA": {
+      "pairId": "GCOA|GUOA",
+      "types": [
+        "GCOA",
+        "GUOA"
+      ],
+      "headline": "둘 다 취향을 설명하기 어려운데 한 명은 생각의 맥락도 설명해야 함.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "C/U"
+      ]
+    },
+    "GCOA|LUOR": {
+      "pairId": "GCOA|LUOR",
+      "types": [
+        "GCOA",
+        "LUOR"
+      ],
+      "headline": "조용한 취향 소개와 과감한 자체 장르 농담이 대비됨.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "M/O"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ]
+    },
+    "GCOA|LUOA": {
+      "pairId": "GCOA|LUOA",
+      "types": [
+        "GCOA",
+        "LUOA"
+      ],
+      "headline": "둘 다 낯선 취향을 설명하다 머쓱해지지만 한쪽은 드립까지 시도함.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "C/U"
+      ]
+    },
+    "LCOR|LCOR": {
+      "pairId": "LCOR|LCOR",
+      "types": [
+        "LCOR",
+        "LCOR"
+      ],
+      "headline": "각자의 취향에서 가져온 소재와 익숙한 일상 농담이 섞임.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": []
+    },
+    "LCOA|LCOR": {
+      "pairId": "LCOA|LCOR",
+      "types": [
+        "LCOA",
+        "LCOR"
+      ],
+      "headline": "취향 관련 장난은 즐기는데 한 명은 설명할수록 머쓱해짐.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ],
+      "differentDirectionAxes": [
+        "R/A"
+      ]
+    },
+    "GUMR|LCOR": {
+      "pairId": "GUMR|LCOR",
+      "types": [
+        "GUMR",
+        "LCOR"
+      ],
+      "headline": "낯선 콘텐츠를 장난스럽게 소개하는 친구와 익숙한 콘텐츠를 독특하게 해석하는 친구.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ]
+    },
+    "GUMA|LCOR": {
+      "pairId": "GUMA|LCOR",
+      "types": [
+        "GUMA",
+        "LCOR"
+      ],
+      "headline": "취향 소재의 농담과 진지한 다른 관점이 예상치 못하게 만남.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [],
+      "differentDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ]
+    },
+    "LCOR|LUMR": {
+      "pairId": "LCOR|LUMR",
+      "types": [
+        "LCOR",
+        "LUMR"
+      ],
+      "headline": "한 명은 마이너 소재로 장난치고 한 명은 평범한 소재도 엉뚱하게 바꿈.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "C/U",
+        "M/O"
+      ]
+    },
+    "LCOR|LUMA": {
+      "pairId": "LCOR|LUMA",
+      "types": [
+        "LCOR",
+        "LUMA"
+      ],
+      "headline": "취향 드립은 자연스럽게, 돌발 드립은 가끔 수습이 필요하게.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L"
+      ],
+      "differentDirectionAxes": [
+        "C/U",
+        "M/O",
+        "R/A"
+      ]
+    },
+    "GUOR|LCOR": {
+      "pairId": "GUOR|LCOR",
+      "types": [
+        "GUOR",
+        "LCOR"
+      ],
+      "headline": "한 사람은 취향을 장난으로 풀고 한 사람은 다른 관점까지 담담하게 풀어냄.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "C/U"
+      ]
+    },
+    "GUOA|LCOR": {
+      "pairId": "GUOA|LCOR",
+      "types": [
+        "GUOA",
+        "LCOR"
+      ],
+      "headline": "장난스러운 취향 이야기와 조용하고 서툰 자기 세계 소개.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "M/O"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ]
+    },
+    "LCOR|LUOR": {
+      "pairId": "LCOR|LUOR",
+      "types": [
+        "LCOR",
+        "LUOR"
+      ],
+      "headline": "비주류 소재의 장난기라는 공통점에 서로 다른 사고방식이 더해짐.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "C/U"
+      ]
+    },
+    "LCOR|LUOA": {
+      "pairId": "LCOR|LUOA",
+      "types": [
+        "LCOR",
+        "LUOA"
+      ],
+      "headline": "취향을 소재로 장난치는 둘, 한 명은 발상과 설명 모두 예측 불가.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "M/O"
+      ],
+      "differentDirectionAxes": [
+        "C/U",
+        "R/A"
+      ]
+    },
+    "LCOA|LCOA": {
+      "pairId": "LCOA|LCOA",
+      "types": [
+        "LCOA",
+        "LCOA"
+      ],
+      "headline": "밈을 던진 뒤 서로 설명이 길어져 둘 다 머쓱해질 수 있음.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": []
+    },
+    "GUMR|LCOA": {
+      "pairId": "GUMR|LCOA",
+      "types": [
+        "GUMR",
+        "LCOA"
+      ],
+      "headline": "마이너 밈을 설명하는 친구와 진지한 예상 밖 반응을 하는 친구.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [],
+      "differentDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ]
+    },
+    "GUMA|LCOA": {
+      "pairId": "GUMA|LCOA",
+      "types": [
+        "GUMA",
+        "LCOA"
+      ],
+      "headline": "한 명은 드립의 맥락을, 한 명은 생각의 맥락을 설명하다 머쓱해짐.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ]
+    },
+    "LCOA|LUMR": {
+      "pairId": "LCOA|LUMR",
+      "types": [
+        "LCOA",
+        "LUMR"
+      ],
+      "headline": "낯선 소재를 서툴게 쓰는 장난과 익숙한 소재를 독특하게 쓰는 장난.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L"
+      ],
+      "differentDirectionAxes": [
+        "C/U",
+        "M/O",
+        "R/A"
+      ]
+    },
+    "LCOA|LUMA": {
+      "pairId": "LCOA|LUMA",
+      "types": [
+        "LCOA",
+        "LUMA"
+      ],
+      "headline": "둘 다 장난 뒤 설명이 붙는데 하나는 소재, 하나는 발상의 설명.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "C/U",
+        "M/O"
+      ]
+    },
+    "GUOR|LCOA": {
+      "pairId": "GUOR|LCOA",
+      "types": [
+        "GUOR",
+        "LCOA"
+      ],
+      "headline": "신나게 취향을 공유하다 머쓱한 친구와 담담하게 자기 세계를 말하는 친구.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "M/O"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ]
+    },
+    "GUOA|LCOA": {
+      "pairId": "GUOA|LCOA",
+      "types": [
+        "GUOA",
+        "LCOA"
+      ],
+      "headline": "둘 다 자기 취향을 꺼내다 머쓱해질 수 있는데 한 명은 장난기가 더해짐.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "C/U"
+      ]
+    },
+    "LCOA|LUOR": {
+      "pairId": "LCOA|LUOR",
+      "types": [
+        "LCOA",
+        "LUOR"
+      ],
+      "headline": "취향 드립을 수습하는 쪽과 독특한 취향 드립을 자연스럽게 넘기는 쪽.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "M/O"
+      ],
+      "differentDirectionAxes": [
+        "C/U",
+        "R/A"
+      ]
+    },
+    "LCOA|LUOA": {
+      "pairId": "LCOA|LUOA",
+      "types": [
+        "LCOA",
+        "LUOA"
+      ],
+      "headline": "둘 다 밈 설명회를 열 수 있는데 한 명은 생각의 연결부터 예상 밖.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "C/U"
+      ]
+    },
+    "GUMR|GUMR": {
+      "pairId": "GUMR|GUMR",
+      "types": [
+        "GUMR",
+        "GUMR"
+      ],
+      "headline": "둘 다 진지하게 말하는데 서로 예상 못 한 관점이 나옴.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": []
+    },
+    "GUMA|GUMR": {
+      "pairId": "GUMA|GUMR",
+      "types": [
+        "GUMA",
+        "GUMR"
+      ],
+      "headline": "둘 다 관점은 독특한데 한 명은 태연하게, 한 명은 머쓱하게 말함.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ],
+      "differentDirectionAxes": [
+        "R/A"
+      ]
+    },
+    "GUMR|LUMR": {
+      "pairId": "GUMR|LUMR",
+      "types": [
+        "GUMR",
+        "LUMR"
+      ],
+      "headline": "진심으로 엉뚱한 사람과 장난으로 엉뚱한 사람",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "G/L"
+      ],
+      "legacyRequiresEach": {
+        "GUMR": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "LUMR": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "M": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        }
+      }
+    },
+    "GUMR|LUMA": {
+      "pairId": "GUMR|LUMA",
+      "types": [
+        "GUMR",
+        "LUMA"
+      ],
+      "headline": "한 명은 진지한 예상 밖 이야기, 한 명은 장난스러운 돌발 드립과 수습.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "C/U",
+        "M/O"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "R/A"
+      ]
+    },
+    "GUMR|GUOR": {
+      "pairId": "GUMR|GUOR",
+      "types": [
+        "GUMR",
+        "GUOR"
+      ],
+      "headline": "둘 다 독특한 감상인데 즐기는 콘텐츠의 대중성은 다름.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "M/O"
+      ]
+    },
+    "GUMR|GUOA": {
+      "pairId": "GUMR|GUOA",
+      "types": [
+        "GUMR",
+        "GUOA"
+      ],
+      "headline": "독특한 생각을 공유하는 둘, 취향과 표현 방식에서 차이가 남.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U"
+      ],
+      "differentDirectionAxes": [
+        "M/O",
+        "R/A"
+      ]
+    },
+    "GUMR|LUOR": {
+      "pairId": "GUMR|LUOR",
+      "types": [
+        "GUMR",
+        "LUOR"
+      ],
+      "headline": "진지한 예상 밖 관점과 독특한 취향이 섞인 장난의 만남.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "C/U",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "M/O"
+      ]
+    },
+    "GUMR|LUOA": {
+      "pairId": "GUMR|LUOA",
+      "types": [
+        "GUMR",
+        "LUOA"
+      ],
+      "headline": "한 명은 태연하게 엉뚱하고 한 명은 신나게 엉뚱하다 머쓱해짐.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "C/U"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ]
+    },
+    "GUMA|GUMA": {
+      "pairId": "GUMA|GUMA",
+      "types": [
+        "GUMA",
+        "GUMA"
+      ],
+      "headline": "둘 다 진심으로 다른 생각을 꺼내다 설명의 연결이 끊기기도 함.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": []
+    },
+    "GUMA|LUMR": {
+      "pairId": "GUMA|LUMR",
+      "types": [
+        "GUMA",
+        "LUMR"
+      ],
+      "headline": "독특한 관점이라는 공통점, 진지하고 서툰 설명과 자연스러운 농담의 차이.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "C/U",
+        "M/O"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "R/A"
+      ]
+    },
+    "GUMA|LUMA": {
+      "pairId": "GUMA|LUMA",
+      "types": [
+        "GUMA",
+        "LUMA"
+      ],
+      "headline": "둘 다 다른 방향으로 생각하다 말이 꼬일 수 있는데 한 명은 장난으로 시작함.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "G/L"
+      ]
+    },
+    "GUMA|GUOR": {
+      "pairId": "GUMA|GUOR",
+      "types": [
+        "GUMA",
+        "GUOR"
+      ],
+      "headline": "둘 다 다른 관점을 발견하는데 취향과 표현의 결은 다름.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U"
+      ],
+      "differentDirectionAxes": [
+        "M/O",
+        "R/A"
+      ]
+    },
+    "GUMA|GUOA": {
+      "pairId": "GUMA|GUOA",
+      "types": [
+        "GUMA",
+        "GUOA"
+      ],
+      "headline": "둘 다 독특한 생각을 진지하게 설명하다 멈칫하고 취향에서는 서로 다른 영역을 즐김.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "M/O"
+      ]
+    },
+    "GUMA|LUOR": {
+      "pairId": "GUMA|LUOR",
+      "types": [
+        "GUMA",
+        "LUOR"
+      ],
+      "headline": "진지한 예상 밖 설명 옆에 독자적인 유머가 자연스럽게 들어옴.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "C/U"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ]
+    },
+    "GUMA|LUOA": {
+      "pairId": "GUMA|LUOA",
+      "types": [
+        "GUMA",
+        "LUOA"
+      ],
+      "headline": "한 명은 진지한 생각을, 한 명은 낯선 밈과 드립을 설명하다 머쓱해짐.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "C/U",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "M/O"
+      ]
+    },
+    "LUMR|LUMR": {
+      "pairId": "LUMR|LUMR",
+      "types": [
+        "LUMR",
+        "LUMR"
+      ],
+      "headline": "서로의 예상 밖 드립에 또 예상 밖의 비유가 붙는 조합.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": []
+    },
+    "LUMA|LUMR": {
+      "pairId": "LUMA|LUMR",
+      "types": [
+        "LUMA",
+        "LUMR"
+      ],
+      "headline": "둘 다 드립의 발상이 독특한데 한 명은 착지가 조금 더 어려움.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ],
+      "differentDirectionAxes": [
+        "R/A"
+      ]
+    },
+    "GUOR|LUMR": {
+      "pairId": "GUOR|LUMR",
+      "types": [
+        "GUOR",
+        "LUMR"
+      ],
+      "headline": "독특한 관점은 공통인데 한 명은 일상 농담, 한 명은 담백한 자기 취향.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "C/U",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "M/O"
+      ]
+    },
+    "GUOA|LUMR": {
+      "pairId": "GUOA|LUMR",
+      "types": [
+        "GUOA",
+        "LUMR"
+      ],
+      "headline": "자연스럽게 엉뚱한 농담을 던지는 쪽과 진지한 생각을 서툴게 전하는 쪽.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "C/U"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ]
+    },
+    "LUMR|LUOR": {
+      "pairId": "LUMR|LUOR",
+      "types": [
+        "LUMR",
+        "LUOR"
+      ],
+      "headline": "둘 다 소재를 비틀 줄 아는데 한 명은 비주류 문화까지 끌어옴.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "M/O"
+      ]
+    },
+    "LUMR|LUOA": {
+      "pairId": "LUMR|LUOA",
+      "types": [
+        "LUMR",
+        "LUOA"
+      ],
+      "headline": "예상 밖 드립을 자연스럽게 하는 쪽과 예상 밖 소재까지 설명하다 머쓱한 쪽.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U"
+      ],
+      "differentDirectionAxes": [
+        "M/O",
+        "R/A"
+      ]
+    },
+    "LUMA|LUMA": {
+      "pairId": "LUMA|LUMA",
+      "types": [
+        "LUMA",
+        "LUMA"
+      ],
+      "headline": "둘 다 발상은 예상 밖인데 설명을 덧붙이다 서로 머쓱해질 수 있음.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": []
+    },
+    "GUOR|LUMA": {
+      "pairId": "GUOR|LUMA",
+      "types": [
+        "GUOR",
+        "LUMA"
+      ],
+      "headline": "돌발 드립과 담담한 독립 세계가 교차하는 조합.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "C/U"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "M/O",
+        "R/A"
+      ]
+    },
+    "GUOA|LUMA": {
+      "pairId": "GUOA|LUMA",
+      "types": [
+        "GUOA",
+        "LUMA"
+      ],
+      "headline": "둘 다 독특한 생각을 말하다 머쓱할 수 있지만 장난과 진중함은 다름.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "C/U",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "M/O"
+      ]
+    },
+    "LUMA|LUOR": {
+      "pairId": "LUMA|LUOR",
+      "types": [
+        "LUMA",
+        "LUOR"
+      ],
+      "headline": "돌발 드립의 어색한 착지와 비주류 유머의 자연스러운 착지.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U"
+      ],
+      "differentDirectionAxes": [
+        "M/O",
+        "R/A"
+      ]
+    },
+    "LUMA|LUOA": {
+      "pairId": "LUMA|LUOA",
+      "types": [
+        "LUMA",
+        "LUOA"
+      ],
+      "headline": "둘 다 드립을 수습할 수 있는데 한쪽은 낯선 소재의 설명까지 더해짐.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "M/O"
+      ]
+    },
+    "GUOR|GUOR": {
+      "pairId": "GUOR|GUOR",
+      "types": [
+        "GUOR",
+        "GUOR"
+      ],
+      "headline": "각자의 독특한 생각과 취향을 담담하게 보여주는 두 개의 독립 행성.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": []
+    },
+    "GUOA|GUOR": {
+      "pairId": "GUOA|GUOR",
+      "types": [
+        "GUOA",
+        "GUOR"
+      ],
+      "headline": "각자의 독특한 세계, 서로 다른 표현 방식",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ],
+      "differentDirectionAxes": [
+        "R/A"
+      ],
+      "legacyRequiresEach": {
+        "GUOR": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "GUOA": {
+          "minLevels": {
+            "G": 3,
+            "U": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        }
+      }
+    },
+    "GUOR|LUOR": {
+      "pairId": "GUOR|LUOR",
+      "types": [
+        "GUOR",
+        "LUOR"
+      ],
+      "headline": "고요한 자기 세계와 장난스러운 자기 세계의 만남.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "G/L"
+      ]
+    },
+    "GUOR|LUOA": {
+      "pairId": "GUOR|LUOA",
+      "types": [
+        "GUOR",
+        "LUOA"
+      ],
+      "headline": "한쪽은 담담하게 자기 세계를 말하고 한쪽은 장난치다 자기 세계를 설명하게 됨.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "C/U",
+        "M/O"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "R/A"
+      ]
+    },
+    "GUOA|GUOA": {
+      "pairId": "GUOA|GUOA",
+      "types": [
+        "GUOA",
+        "GUOA"
+      ],
+      "headline": "둘 다 독특한 생각과 취향이 있는데 말로 풀기까지 시간이 걸림.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": []
+    },
+    "GUOA|LUOR": {
+      "pairId": "GUOA|LUOR",
+      "types": [
+        "GUOA",
+        "LUOR"
+      ],
+      "headline": "한쪽의 서툰 자기 세계 설명과 다른 쪽의 자연스러운 자체 장르 농담.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "C/U",
+        "M/O"
+      ],
+      "differentDirectionAxes": [
+        "G/L",
+        "R/A"
+      ]
+    },
+    "GUOA|LUOA": {
+      "pairId": "GUOA|LUOA",
+      "types": [
+        "GUOA",
+        "LUOA"
+      ],
+      "headline": "둘 다 자기 세계를 설명하다 머쓱한데 한 명은 농담도 섞으려 함.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": [
+        "G/L"
+      ]
+    },
+    "LUOR|LUOR": {
+      "pairId": "LUOR|LUOR",
+      "types": [
+        "LUOR",
+        "LUOR"
+      ],
+      "headline": "각자의 독특한 유머와 취향이 만나 예상 못 한 장난으로 이어짐.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": []
+    },
+    "LUOA|LUOR": {
+      "pairId": "LUOA|LUOR",
+      "types": [
+        "LUOA",
+        "LUOR"
+      ],
+      "headline": "둘 다 엉뚱한데 한 명은 자연스럽고 한 명은 설명하다가 머쓱해짐",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O"
+      ],
+      "differentDirectionAxes": [
+        "R/A"
+      ],
+      "legacyRequiresEach": {
+        "LUOR": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "O": 3,
+            "R": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        },
+        "LUOA": {
+          "minLevels": {
+            "L": 3,
+            "U": 3,
+            "O": 3,
+            "A": 3
+          },
+          "excludePatterns": [
+            "all_neutral",
+            "neutral_heavy",
+            "mixed"
+          ],
+          "questionnaireOnly": true
+        }
+      }
+    },
+    "LUOA|LUOA": {
+      "pairId": "LUOA|LUOA",
+      "types": [
+        "LUOA",
+        "LUOA"
+      ],
+      "headline": "각자 머릿속에서는 웃겼던 드립을 설명하다 둘 다 머쓱해질 수 있음.",
+      "displayMode": "characterJoke",
+      "requiredAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "minLevel": 3,
+      "excludePatterns": [
+        "all_neutral",
+        "neutral_heavy",
+        "mixed"
+      ],
+      "questionnaireOnly": true,
+      "sameDirectionAxes": [
+        "G/L",
+        "C/U",
+        "M/O",
+        "R/A"
+      ],
+      "differentDirectionAxes": []
+    }
+  },
+  "axisCopy": {
+    "G+G": {
+      "description": "둘 다 대화를 굳이 장난으로 채우지 않아도 되는 편일 수 있어요.",
+      "scene": "친구가 오늘 있었던 일을 담담하게 말하면 다른 쪽도 있는 그대로 받아들일 수 있어요.",
+      "caution": "함께 보내는 시간이 반드시 조용하거나 말이 적다는 뜻은 아니에요.",
+      "displayMode": "hypothetical"
+    },
+    "L+L": {
+      "description": "둘 다 평소 대화에서 장난과 농담을 즐기는 편이라 일상의 분위기에 공통점이 있어요.",
+      "scene": "친구가 길을 잘못 들면 서로 그 일을 농담 소재로 삼을 수도 있어요.",
+      "caution": "장난기가 비슷해도 웃음 코드와 농담의 수위는 다를 수 있어요.",
+      "displayMode": "hypothetical"
+    },
+    "G+L": {
+      "description": "한쪽은 담백하게 이야기하고 다른 쪽은 농담을 더하는 편이에요.",
+      "scene": "한 사람은 있었던 일을 말하고 다른 사람은 그 이야기에 가벼운 비유를 붙일 수 있어요.",
+      "caution": "담백한 반응을 재미없음으로, 장난스러운 반응을 가벼운 사람이라는 뜻으로 단정하지 않아요.",
+      "displayMode": "hypothetical"
+    },
+    "C+C": {
+      "description": "두 사람 모두 주변과 익숙한 관점이나 반응을 공유하는 경향이 있어요.",
+      "scene": "같은 일을 겪고 기억에 남은 장면을 이야기할 때 익숙한 맥락이 겹칠 수도 있어요.",
+      "caution": "둘이 모든 판단이나 가치관에서 같다는 뜻은 아니에요.",
+      "displayMode": "hypothetical"
+    },
+    "U+U": {
+      "description": "둘 다 주변과 다른 관점을 보이는 편이라는 공통점이 있어요.",
+      "scene": "같은 영화를 보고 각자 다른 부분이 인상 깊었다고 이야기할 수 있어요.",
+      "caution": "독특함의 방향 자체는 서로 다를 수 있어요.",
+      "displayMode": "hypothetical"
+    },
+    "C+U": {
+      "description": "한쪽은 주변과 비슷한 해석을, 다른 쪽은 예상 밖의 해석을 하는 경향이 있어요.",
+      "scene": "친구들이 같은 장면을 이야기할 때 한쪽은 공통된 감상을, 다른 쪽은 다른 포인트를 꺼낼 수 있어요.",
+      "caution": "누구의 사고방식이 더 좋거나 창의적이라는 평가는 아니에요.",
+      "displayMode": "hypothetical"
+    },
+    "M+M": {
+      "description": "두 사람 모두 비교적 대중적인 문화와 취미를 즐기는 경향이 있어요.",
+      "scene": "화제작이나 인기 있는 노래를 대화의 소재로 삼을 기회가 있을 수 있어요.",
+      "caution": "실제로 같은 노래, 작품, 취미를 좋아한다는 뜻은 아니에요.",
+      "displayMode": "hypothetical"
+    },
+    "O+O": {
+      "description": "두 사람 모두 잘 알려지지 않은 콘텐츠와 취미를 즐기는 면이 있어요.",
+      "scene": "서로 처음 듣는 아티스트나 작품을 추천할 수도 있어요.",
+      "caution": "마이너취향의 방향은 다를 수 있으므로 실제 취미 일치를 단정하지 않아요.",
+      "displayMode": "hypothetical"
+    },
+    "M+O": {
+      "description": "두 사람의 취향이 얼마나 널리 알려져 있는지에서 차이가 있어요.",
+      "scene": "한쪽은 화제작을, 다른 쪽은 상대가 잘 모르는 작품을 소개할 수도 있어요.",
+      "caution": "취향의 깊이, 수준, 유행을 따르는 정도에 대한 평가가 아니에요.",
+      "displayMode": "hypothetical"
+    },
+    "R+R": {
+      "description": "두 사람 모두 말이나 행동을 비교적 자연스럽게 표현하는 경향이 있어요.",
+      "scene": "고마운 일을 표현하거나 대화를 이어갈 때 비교적 편한 모습이 나타날 수 있어요.",
+      "caution": "외향성이나 관계 기술이 더 뛰어나다는 뜻은 아니에요.",
+      "displayMode": "hypothetical"
+    },
+    "A+A": {
+      "description": "두 사람 모두 의도와 실제 표현 사이에 어색함을 경험하는 면이 있어요.",
+      "scene": "칭찬이나 사진 촬영처럼 갑자기 시선이 집중되는 순간이 머쓱할 수도 있어요.",
+      "caution": "어색함을 느끼는 상황이 서로 같다는 의미는 아니에요.",
+      "displayMode": "hypothetical"
+    },
+    "R+A": {
+      "description": "한쪽은 표현이 자연스럽고 다른 쪽은 종종 말투나 몸짓이 어색해지는 편이에요.",
+      "scene": "고마운 말을 전할 때 한 사람은 자연스럽게 표현하고 다른 사람은 잠깐 머쓱해질 수도 있어요.",
+      "caution": "표현의 어색함이 마음의 크기나 상대를 대하는 태도를 뜻하지 않아요.",
+      "displayMode": "hypothetical"
+    }
+  },
+  "typeNeighbors": {
+    "GCMR": {
+      "sameType": "GCMR",
+      "sameGroupCandidates": [
+        "GCMA",
+        "LCMR"
+      ],
+      "adjacentGroupCandidates": [
+        "GCOR",
+        "GUMR"
+      ],
+      "note": "유형만으로 찾은 코드 이웃이며 실제 궁합 또는 친구 관계를 예측하지 않습니다. 실제 점수가 있으면 4축 거리로 다시 비교합니다."
+    },
+    "GCMA": {
+      "sameType": "GCMA",
+      "sameGroupCandidates": [
+        "GCMR",
+        "LCMA"
+      ],
+      "adjacentGroupCandidates": [
+        "GCOA",
+        "GUMA"
+      ],
+      "note": "유형만으로 찾은 코드 이웃이며 실제 궁합 또는 친구 관계를 예측하지 않습니다. 실제 점수가 있으면 4축 거리로 다시 비교합니다."
+    },
+    "LCMR": {
+      "sameType": "LCMR",
+      "sameGroupCandidates": [
+        "GCMR",
+        "LCMA"
+      ],
+      "adjacentGroupCandidates": [
+        "LCOR",
+        "LUMR"
+      ],
+      "note": "유형만으로 찾은 코드 이웃이며 실제 궁합 또는 친구 관계를 예측하지 않습니다. 실제 점수가 있으면 4축 거리로 다시 비교합니다."
+    },
+    "LCMA": {
+      "sameType": "LCMA",
+      "sameGroupCandidates": [
+        "GCMA",
+        "LCMR"
+      ],
+      "adjacentGroupCandidates": [
+        "LCOA",
+        "LUMA"
+      ],
+      "note": "유형만으로 찾은 코드 이웃이며 실제 궁합 또는 친구 관계를 예측하지 않습니다. 실제 점수가 있으면 4축 거리로 다시 비교합니다."
+    },
+    "GCOR": {
+      "sameType": "GCOR",
+      "sameGroupCandidates": [
+        "GCOA",
+        "LCOR"
+      ],
+      "adjacentGroupCandidates": [
+        "GCMR",
+        "GUOR"
+      ],
+      "note": "유형만으로 찾은 코드 이웃이며 실제 궁합 또는 친구 관계를 예측하지 않습니다. 실제 점수가 있으면 4축 거리로 다시 비교합니다."
+    },
+    "GCOA": {
+      "sameType": "GCOA",
+      "sameGroupCandidates": [
+        "GCOR",
+        "LCOA"
+      ],
+      "adjacentGroupCandidates": [
+        "GCMA",
+        "GUOA"
+      ],
+      "note": "유형만으로 찾은 코드 이웃이며 실제 궁합 또는 친구 관계를 예측하지 않습니다. 실제 점수가 있으면 4축 거리로 다시 비교합니다."
+    },
+    "LCOR": {
+      "sameType": "LCOR",
+      "sameGroupCandidates": [
+        "GCOR",
+        "LCOA"
+      ],
+      "adjacentGroupCandidates": [
+        "LCMR",
+        "LUOR"
+      ],
+      "note": "유형만으로 찾은 코드 이웃이며 실제 궁합 또는 친구 관계를 예측하지 않습니다. 실제 점수가 있으면 4축 거리로 다시 비교합니다."
+    },
+    "LCOA": {
+      "sameType": "LCOA",
+      "sameGroupCandidates": [
+        "GCOA",
+        "LCOR"
+      ],
+      "adjacentGroupCandidates": [
+        "LCMA",
+        "LUOA"
+      ],
+      "note": "유형만으로 찾은 코드 이웃이며 실제 궁합 또는 친구 관계를 예측하지 않습니다. 실제 점수가 있으면 4축 거리로 다시 비교합니다."
+    },
+    "GUMR": {
+      "sameType": "GUMR",
+      "sameGroupCandidates": [
+        "GUMA",
+        "LUMR"
+      ],
+      "adjacentGroupCandidates": [
+        "GCMR",
+        "GUOR"
+      ],
+      "note": "유형만으로 찾은 코드 이웃이며 실제 궁합 또는 친구 관계를 예측하지 않습니다. 실제 점수가 있으면 4축 거리로 다시 비교합니다."
+    },
+    "GUMA": {
+      "sameType": "GUMA",
+      "sameGroupCandidates": [
+        "GUMR",
+        "LUMA"
+      ],
+      "adjacentGroupCandidates": [
+        "GCMA",
+        "GUOA"
+      ],
+      "note": "유형만으로 찾은 코드 이웃이며 실제 궁합 또는 친구 관계를 예측하지 않습니다. 실제 점수가 있으면 4축 거리로 다시 비교합니다."
+    },
+    "LUMR": {
+      "sameType": "LUMR",
+      "sameGroupCandidates": [
+        "GUMR",
+        "LUMA"
+      ],
+      "adjacentGroupCandidates": [
+        "LCMR",
+        "LUOR"
+      ],
+      "note": "유형만으로 찾은 코드 이웃이며 실제 궁합 또는 친구 관계를 예측하지 않습니다. 실제 점수가 있으면 4축 거리로 다시 비교합니다."
+    },
+    "LUMA": {
+      "sameType": "LUMA",
+      "sameGroupCandidates": [
+        "GUMA",
+        "LUMR"
+      ],
+      "adjacentGroupCandidates": [
+        "LCMA",
+        "LUOA"
+      ],
+      "note": "유형만으로 찾은 코드 이웃이며 실제 궁합 또는 친구 관계를 예측하지 않습니다. 실제 점수가 있으면 4축 거리로 다시 비교합니다."
+    },
+    "GUOR": {
+      "sameType": "GUOR",
+      "sameGroupCandidates": [
+        "GUOA",
+        "LUOR"
+      ],
+      "adjacentGroupCandidates": [
+        "GCOR",
+        "GUMR"
+      ],
+      "note": "유형만으로 찾은 코드 이웃이며 실제 궁합 또는 친구 관계를 예측하지 않습니다. 실제 점수가 있으면 4축 거리로 다시 비교합니다."
+    },
+    "GUOA": {
+      "sameType": "GUOA",
+      "sameGroupCandidates": [
+        "GUOR",
+        "LUOA"
+      ],
+      "adjacentGroupCandidates": [
+        "GCOA",
+        "GUMA"
+      ],
+      "note": "유형만으로 찾은 코드 이웃이며 실제 궁합 또는 친구 관계를 예측하지 않습니다. 실제 점수가 있으면 4축 거리로 다시 비교합니다."
+    },
+    "LUOR": {
+      "sameType": "LUOR",
+      "sameGroupCandidates": [
+        "GUOR",
+        "LUOA"
+      ],
+      "adjacentGroupCandidates": [
+        "LCOR",
+        "LUMR"
+      ],
+      "note": "유형만으로 찾은 코드 이웃이며 실제 궁합 또는 친구 관계를 예측하지 않습니다. 실제 점수가 있으면 4축 거리로 다시 비교합니다."
+    },
+    "LUOA": {
+      "sameType": "LUOA",
+      "sameGroupCandidates": [
+        "GUOA",
+        "LUOR"
+      ],
+      "adjacentGroupCandidates": [
+        "LCOA",
+        "LUMA"
+      ],
+      "note": "유형만으로 찾은 코드 이웃이며 실제 궁합 또는 친구 관계를 예측하지 않습니다. 실제 점수가 있으면 4축 거리로 다시 비교합니다."
+    }
+  },
+  "fallbacks": {
+    "boundary": "두 성향 중 한쪽으로 뚜렷하게 기울지 않은 축이 있어 대표 캐릭터만으로 관계를 설명하기 어렵습니다.",
+    "insufficient": "일부 축의 판단 근거가 부족해 전체 성향 유사도를 계산하지 않았습니다.",
+    "near": "네 축의 점수가 비교적 가까운 부분이 있습니다. 실제 관계의 궁합이 아니라 응답 결과의 유사성을 뜻합니다.",
+    "different": "서로 다른 방향의 응답도 두 사람의 캐릭터를 이해하는 단서가 될 수 있습니다.",
+    "general": "두 사람의 검사 결과를 비교해 보세요. 실제 경험과 관계의 만족도는 측정하지 않았습니다."
+  },
+  "similarityRule": {
+    "method": "equal_weight_mean_absolute_difference",
+    "weights": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "requireAllFour": true,
+    "withholdPatterns": [
+      "all_neutral",
+      null
+    ],
+    "bands": [
+      {
+        "min": 85,
+        "label": "성향이 매우 가까움"
+      },
+      {
+        "min": 70,
+        "label": "성향이 비교적 가까움"
+      },
+      {
+        "min": 50,
+        "label": "공통점과 차이가 함께 있음"
+      },
+      {
+        "min": 0,
+        "label": "성향 차이가 비교적 큼"
+      }
+    ],
+    "note": "초기 UI 표시 구간이며 경험적 검증된 기준이 아님. 점수는 궁합 확률이 아님."
+  }
+}
